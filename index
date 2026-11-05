@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peta Pendataan Perumahan — Dinas PERKIM Karimun</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<style>
+  :root{--bg:#F4F7F6;--surface:#FFFFFF;--text:#16302D;--text-soft:#5C7572;--primary:#0E6660;--primary-dark:#094D48;--border:#D7E2E0;--good:#2F7D51;--warn:#B97A2A;--bad:#A8402A;--radius:8px;--input-bg:#FFFFFF;--input-border:#AFC4C0;--link:#0E6660;}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1E1C;--surface:#16302D;--text:#E7F0EE;--text-soft:#9FB8B4;--border:#274541;--input-bg:#20403B;--input-border:#457A71;--good:#5BC088;--warn:#E0A94F;--bad:#E58B73;--link:#6FD6CA;}}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+  header{padding:20px 24px 16px;border-bottom:1px solid var(--border);}
+  header h1{margin:0 0 4px;font-size:1.35rem;}
+  header p{margin:0;color:var(--text-soft);font-size:.88rem;}
+  #toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 24px;background:var(--surface);border-bottom:1px solid var(--border);}
+  button{font:inherit;cursor:pointer;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text);padding:9px 14px;}
+  button.primary{background:var(--primary);color:#fff;border-color:var(--primary);}
+  button.primary:hover{background:var(--primary-dark);}
+  button.active{background:var(--primary-dark);color:#fff;border-color:var(--primary-dark);}
+  button.ghost{background:transparent;}
+  button.danger{color:var(--bad);border-color:var(--bad);background:transparent;}
+  #mapStatus{font-size:.85rem;color:var(--text-soft);flex-basis:100%;min-height:1.1em;}
+  #map{height:min(58vh,520px);width:100%;position:relative;z-index:0;}
+  #dataSection{padding:20px 24px 40px;}
+  #dataSection h2{font-size:1.05rem;margin:0 0 4px;}
+  .data-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:12px;}
+  .export-btns{display:flex;gap:8px;}
+  .filterbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+  .filterbar input,.filterbar select{padding:9px 12px;border:1.5px solid var(--input-border);border-radius:var(--radius);background:var(--input-bg);color:var(--text);font:inherit;font-size:.88rem;}
+  #searchInput{flex:1 1 280px;min-width:200px;max-width:440px;}
+  .legend{font-size:.76rem;color:var(--text-soft);margin:0 0 10px;line-height:1.4;}
+  .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);}
+  table{width:100%;min-width:1320px;border-collapse:collapse;}
+  th,td{text-align:left;vertical-align:top;padding:8px 9px;border-bottom:1px solid var(--border);font-size:.85rem;}
+  th{color:var(--text-soft);font-weight:600;background:var(--bg);}
+  tr:last-child td{border-bottom:none;}
+  td button{padding:5px 10px;font-size:.8rem;margin-right:6px;margin-top:2px;white-space:nowrap;}
+  .sticky-col{position:sticky;left:0;z-index:2;background:var(--surface);min-width:170px;max-width:230px;box-shadow:1px 0 0 var(--border);}
+  th.sticky-col{background:var(--bg);}
+  .muted{color:var(--text-soft);}
+  .doctext{max-width:200px;min-width:90px;line-height:1.35;overflow-wrap:break-word;word-break:normal;}
+  .filelink{display:inline-block;margin:3px 6px 0 0;padding:1px 9px;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;border:1px solid var(--border);border-radius:99px;font-size:.76rem;color:var(--link);text-decoration:none;}
+  .filelink:hover{background:var(--bg);}
+  .nofile{margin-top:3px;font-size:.74rem;color:var(--warn);}
+  .folderlink{text-decoration:none;margin-left:2px;font-size:.95rem;vertical-align:baseline;}
+  .picklist{max-height:42vh;overflow-y:auto;border:1px solid var(--border);border-radius:var(--radius);margin:8px 0 4px;background:var(--surface);}
+  .pickgroup{position:sticky;top:0;z-index:1;padding:6px 11px;font-size:.74rem;font-weight:600;color:var(--text-soft);background:var(--bg);border-bottom:1px solid var(--border);}
+  .pickitem{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:9px 11px;border:none;border-bottom:1px solid var(--border);border-radius:0;background:transparent;color:var(--text);}
+  .pickitem:hover,.pickitem:focus{background:var(--bg);outline:none;}
+  .pickitem *{pointer-events:none;}
+  .pickname{display:block;font-weight:600;font-size:.88rem;}
+  .pickmeta{display:block;font-size:.76rem;color:var(--text-soft);margin-top:1px;}
+  .pickwhy{display:block;font-size:.76rem;color:var(--warn);margin-top:2px;}
+  .pickempty{padding:14px;text-align:center;font-size:.84rem;color:var(--text-soft);}
+  .hint{font-size:.78rem;color:var(--text-soft);margin:-6px 0 12px;line-height:1.4;}
+  .hint button{padding:2px 8px;font-size:.75rem;margin-left:6px;}
+  #emptyMsg{display:none;padding:24px;text-align:center;color:var(--text-soft);border:1px dashed var(--border);border-radius:var(--radius);}
+  .overlay{display:none;position:fixed;inset:0;background:rgba(8,16,15,.7);align-items:center;justify-content:center;padding:16px;z-index:99999;isolation:isolate;}
+  .modal{background:var(--surface);border-radius:var(--radius);max-width:560px;width:100%;max-height:88vh;overflow-y:auto;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.45);}
+  .modal h3{margin:0 0 4px;}
+  .modal label{display:block;font-size:.82rem;color:var(--text-soft);margin-bottom:12px;}
+  .modal input,.modal select,.modal textarea{display:block;width:100%;margin-top:4px;padding:9px 11px;border:1.5px solid var(--input-border);border-radius:6px;background:var(--input-bg);color:var(--text);font:inherit;}
+  .modal input:focus,.modal select:focus,.modal textarea:focus{outline:2px solid var(--primary);outline-offset:1px;}
+  .modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:16px;}
+  #geoLabel{font-size:.8rem;color:var(--text-soft);margin-bottom:14px;}
+  .docfield{margin:-6px 0 14px;padding:8px 10px;background:var(--bg);border:1px dashed var(--input-border);border-radius:6px;}
+  .docitem{padding:6px 0;border-bottom:1px solid var(--border);}
+  .docitem:last-child{border-bottom:none;}
+  .docrow{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.8rem;}
+  .docrow a{color:var(--link);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1;}
+  .docbtns{display:flex;gap:4px;flex-shrink:0;}
+  .docbtns button{padding:1px 7px;font-size:.75rem;}
+  .docsummary{font-size:.76rem;color:var(--text-soft);margin-top:2px;word-break:break-word;}
+  .docdetail{margin-top:8px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--surface);}
+  .docdetail label{margin-bottom:8px;font-size:.76rem;}
+  .docdetail .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .doc-upload-label{font-size:.78rem;margin:0;color:var(--text-soft);}
+  .doc-upload-label input{margin-top:4px;font-size:.78rem;padding:4px;}
+  .docstatus{font-size:.78rem;margin-top:6px;line-height:1.35;}
+  .docstatus:empty{display:none;}
+  .docstatus.ok{color:var(--good);}
+  .docstatus.err{color:var(--bad);}
+  button:disabled{opacity:.55;cursor:not-allowed;}
+  #setupTestResult{font-size:.82rem;margin-top:12px;line-height:1.5;word-break:break-word;}
+  #setupTestResult:empty{display:none;}
+  #setupTestResult a{color:var(--link);}
+  .badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:.76rem;white-space:nowrap;}
+  .badge-good{background:rgba(47,125,81,.15);color:var(--good);}
+  .badge-warn{background:rgba(185,122,42,.15);color:var(--warn);}
+  .badge-bad{background:rgba(168,64,42,.15);color:var(--bad);}
+  .badge-neutral{background:rgba(92,117,114,.15);color:var(--text-soft);}
+  .exp-row{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 10px;}
+  .exp-row button{padding:5px 10px;font-size:.8rem;}
+  .exp-grp{font-size:.76rem;font-weight:600;color:var(--text-soft);margin:12px 0 5px;}
+  .exp-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:0 12px;}
+  .modal label.chk{display:flex;align-items:center;gap:7px;margin:0 0 7px;font-size:.84rem;color:var(--text);cursor:pointer;}
+  .modal input[type=checkbox],.modal input[type=radio]{display:inline-block;width:auto;margin:0;padding:0;accent-color:var(--primary);}
+  #exportPdfOpts{margin-top:12px;}
+  #exportWarn:empty{display:none;}
+  .summary{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;}
+  .sumtotal{font-size:.86rem;margin-right:8px;}
+  .sumchip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:.78rem;background:var(--surface);}
+  .sumchip i{display:inline-block;width:9px;height:9px;border-radius:50%;}
+  .sumchip *{pointer-events:none;}
+  .sumchip.on{background:var(--primary);color:#fff;border-color:var(--primary);}
+  .sumchip.clear{color:var(--bad);border-color:var(--bad);background:transparent;}
+  th[data-sort]{cursor:pointer;user-select:none;white-space:nowrap;}
+  th[data-sort]::after{content:" ↕";opacity:.45;}
+  th[data-dir="asc"]::after{content:" ▲";opacity:1;}
+  th[data-dir="desc"]::after{content:" ▼";opacity:1;}
+  .maplabel{visibility:hidden;background:rgba(255,255,255,.88);border:none;box-shadow:none;font-weight:600;font-size:11px;color:#16302D;padding:1px 5px;}
+  .show-labels .maplabel{visibility:visible;}
+  .maplabel::before{display:none!important;}
+  .maplegend{background:var(--surface);color:var(--text);padding:6px 9px;border-radius:6px;font-size:.74rem;line-height:1.55;box-shadow:0 1px 5px rgba(0,0,0,.3);}
+  .maplegend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle;}
+  .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--surface)!important;color:var(--text)!important;}
+  .pop .popname{font-weight:700;font-size:.92rem;margin-bottom:2px;}
+  .pop .popmeta{font-size:.78rem;color:var(--text-soft);margin:2px 0;}
+  .popbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center;}
+  .popbtns button{padding:4px 9px;font-size:.78rem;}
+  .appfooter{padding:0 24px 28px;font-size:.74rem;color:var(--text-soft);}
+  #helpBody{font-size:.86rem;line-height:1.55;}
+  #helpBody h4{margin:14px 0 4px;font-size:.9rem;}
+  #helpBody ul{margin:4px 0 0;padding-left:20px;}
+  #exportModal .modal-actions{position:sticky;bottom:0;background:var(--surface);padding:10px 0 2px;margin-top:12px;border-top:1px solid var(--border);}
+  #printArea{display:none;}
+  @page{size:A4 landscape;margin:8mm;}
+  @media print{
+    :root:not([data-theme="light"]){--bg:#fff;--surface:#fff;--text:#000;--text-soft:#444;--border:#999;}
+    header,#toolbar,#map,.overlay,.export-btns,.filterbar,.legend,.summary,.appfooter,.no-print{display:none!important;}
+    body{padding:0;background:#fff;color:#000;}
+    #dataSection{padding:0;}
+    .table-wrap{overflow:visible;border:none;}
+    table{min-width:0;}
+    th,td{padding:3px 5px;font-size:9px;}
+    .sticky-col{position:static;box-shadow:none;}
+    .filelink{border:none;padding:0;}
+    th[data-sort]::after{content:""!important;}
+    #printArea{display:none;}
+    body.printing-custom header,body.printing-custom #toolbar,body.printing-custom #map,body.printing-custom #dataSection,body.printing-custom .overlay{display:none!important;}
+    body.printing-custom #printArea{display:block;}
+    #printArea h1{font-size:15px;margin:0 0 3px;}
+    #printArea .pmeta{font-size:10px;color:#444;margin:0 0 8px;}
+    .ptable{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;}
+    .ptable th,.ptable td{border:1px solid #888;padding:3px 5px;font-size:inherit;vertical-align:top;text-align:left;background:#fff;color:#000;overflow-wrap:anywhere;word-break:break-word;}
+    .ptable th{background:#e8e8e8;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .ptable thead{display:table-header-group;}
+    .ptable tr{page-break-inside:avoid;}
+  }
+  @media (max-width:560px){header,#toolbar,#dataSection{padding-left:14px;padding-right:14px;}}
+  .leaflet-control-layers{background:var(--surface)!important;color:var(--text)!important;border-radius:6px!important;}
+  .leaflet-control-layers-toggle{filter:none;}
+  @media (prefers-color-scheme:dark){.leaflet-control-layers-toggle{filter:invert(1);}}
+  body.peran-dev #dataTable th:nth-child(5),body.peran-dev #dataTable td:nth-child(5),body.peran-dev #dataTable th:nth-child(6),body.peran-dev #dataTable td:nth-child(6){display:none;}
+  body.peran-dev [data-act="del"]{display:none!important;}
+  .tlbox{margin:-4px 0 6px;}.tlrow{display:grid;grid-template-columns:1.1fr 1fr 1.6fr auto;gap:6px;margin-bottom:6px;align-items:center;}.tlrow input{margin:0;}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0F6B5C;color:#fff;padding:10px 16px;border-radius:8px;font-size:.9rem;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:3000;display:none;max-width:90vw;}
+  .authlinks{display:flex;justify-content:space-between;font-size:.82rem;margin-top:12px;}.authlinks a{color:#0F6B5C;cursor:pointer;text-decoration:underline;}
+  #whoami{font-size:.82rem;color:var(--text-soft);align-self:center;margin-left:4px;}
+  #loginModal{z-index:2000;}
+  .utable{width:100%;border-collapse:collapse;font-size:.82rem;margin:6px 0 12px;}.utable th,.utable td{padding:5px 6px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle;}
+</style>
+</head>
+<body>
+<header>
+  <h1>Peta Pendataan Perumahan</h1>
+  <p>Dinas Perumahan Rakyat, Kawasan Permukiman dan Pertamanan — Kabupaten Karimun</p>
+</header>
+<div id="toolbar">
+  <button id="btnPoint">📍 Tandai Titik</button>
+  <button id="btnPolygon">⬡ Tandai Area</button>
+  <button id="btnFinish" class="primary" style="display:none">✓ Selesai Area</button>
+  <button id="btnCancelMode" class="ghost" style="display:none">✕ Batal</button>
+  <button id="btnLocate" class="ghost">🧭 Lokasi Saya</button>
+  <button id="btnGpsMark" class="ghost">📌 Tandai Posisi Saya</button>
+  <button id="btnAddNew" class="ghost">➕ Perumahan Baru</button>
+  <button id="btnImport" class="ghost">📥 Impor Excel</button>
+  <button id="btnSettings" class="ghost">⚙ Pengaturan</button>
+  <button id="btnRefresh" class="ghost">🔄 Muat Ulang</button>
+  <button id="btnHelp" class="ghost">❓ Panduan</button>
+  <button id="btnUsers" class="ghost" style="display:none">👥 Pengguna</button>
+  <button id="btnPass" class="ghost" style="display:none">🔑 Ganti Sandi</button>
+  <button id="btnLogout" class="ghost" style="display:none">🚪 Keluar</button>
+  <button id="btnNotif" class="ghost" style="display:none;border-color:#D9A21B;font-weight:600"></button>
+  <span id="whoami"></span>
+  <input id="importFile" type="file" accept=".xlsx,.xls" style="display:none">
+  <div id="mapStatus"></div>
+</div>
+<div id="map"></div>
+<div id="dataSection">
+  <div class="data-head">
+    <div>
+      <h2>Daftar Perumahan</h2>
+      <p id="countText" style="margin:0;color:var(--text-soft);font-size:.85rem;"></p>
+    </div>
+    <div class="export-btns">
+      <button id="btnExportExcel">⬇ Excel…</button>
+      <button id="btnExportPdf">🖨 PDF / Cetak…</button>
+    </div>
+  </div>
+  <div id="summary" class="summary"></div>
+  <div class="filterbar">
+    <input id="searchInput" type="text" placeholder="🔍 Cari nama perumahan, pengembang, atau nomor dokumen...">
+    <select id="filterStatus">
+      <option value="">Semua keterangan penyerahan</option>
+      <option>Sudah Penyerahan</option>
+      <option>Proses Penyerahan</option>
+      <option>Masuk Permohonan</option>
+      <option>Tahap Pembangunan</option>
+      <option>Belum Penyerahan</option>
+      <option value="(kosong)">Keterangan belum diisi</option>
+    </select>
+    <select id="filterCek">
+      <option value="">Semua kelengkapan</option>
+      <option value="nofile_any">Ada nomor dokumen tapi file belum diunggah</option>
+      <option value="nofile_kkpr">Belum ada file KKPR</option>
+      <option value="nofile_imb_pbg">Belum ada file IMB/PBG</option>
+      <option value="nofile_nphd">Belum ada file NPHD</option>
+      <option value="nofile_bast">Belum ada file BAST</option>
+      <option value="nofile_sertifikat">Belum ada file Sertifikat</option>
+      <option value="sudah_no_bast">Sudah Penyerahan tetapi nomor BAST kosong</option>
+      <option value="noloc">Belum ditandai di peta</option>
+    </select>
+  </div>
+  <p class="legend">📎 = file dokumen yang sudah diunggah (arahkan kursor untuk melihat nomor, tanggal, dan perihalnya). "belum ada file" = nomornya sudah tercatat tapi filenya belum diunggah. Tanda ~ pada Luas = dihitung otomatis dari gambar area di peta.</p>
+  <div class="table-wrap" id="tableWrap">
+  <table id="dataTable">
+    <thead id="theadMain"><tr><th class="sticky-col" id="th_nama" data-sort="nama">Nama Perumahan</th><th id="th_developer" data-sort="developer">Nama Pengembang</th><th>Tipe Rumah</th><th id="th_jumlah_unit" data-sort="jumlah_unit">Unit</th><th>NPHD</th><th>BAST</th><th>IMB / PBG</th><th>No. KKPR / Izin Lokasi</th><th>Sertifikat Tanah</th><th id="th_status_penyerahan" data-sort="status_penyerahan">Keterangan (Status Penyerahan)</th><th id="th_luas" data-sort="luas">Luas Area (m²)</th><th>Jenis</th><th>Luas PSU (m²)</th><th>Jenis PSU</th><th>Time Line Penyerahan</th><th class="no-print">Aksi</th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  </div>
+  <div id="emptyMsg">Belum ada data. Klik "Tandai Titik"/"Tandai Area" di peta, atau "Impor Excel" untuk memuat data rekap.</div>
+</div>
+
+<div id="formModal" class="overlay">
+  <div id="formCard" class="modal">
+    <h3 id="formTitle">Perumahan Baru</h3>
+    <p id="geoLabel"></p>
+    <p id="lastEdit" class="hint" style="margin:-8px 0 12px;"></p>
+    <label>Nama Perumahan *<input id="f_nama" type="text" placeholder="Contoh: Perumahan Bukit Indah"></label>
+    <div id="dynamicFields"></div>
+    <div class="modal-actions">
+      <button id="formCancel" class="ghost">Batal</button>
+      <button id="formSave" class="primary">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<div id="setupModal" class="overlay">
+  <div class="modal">
+    <h3>Hubungkan ke Google Sheets</h3>
+    <p style="font-size:.85rem;color:var(--text-soft);margin:0 0 14px;">Tempel URL Web App Apps Script. Bisa dilewati dulu untuk coba mode lokal di browser ini.</p>
+    <label>URL Web App<input id="apiUrlInput" type="text" placeholder="https://script.google.com/macros/s/xxxxx/exec"></label>
+    <label>Kode akses <span class="muted">(isi hanya jika Code.gs memakai KODE_AKSES)</span><input id="kodeInput" type="password" autocomplete="off"></label>
+    <label>Nama petugas <span class="muted">(dicatat sebagai pengubah data)</span><input id="petugasInput" type="text" placeholder="Contoh: Budi (Bidang Perumahan)"></label>
+    <div id="setupTestResult"></div>
+    <div class="modal-actions">
+      <button id="setupTest" class="ghost">Tes Koneksi & Folder Drive</button>
+      <button id="setupRapikan" class="ghost">Rapikan Folder Dokumen</button>
+      <button id="setupSkip" class="ghost">Lewati (mode lokal)</button>
+      <button id="setupSave" class="primary">Simpan & Sambungkan</button>
+    </div>
+  </div>
+</div>
+
+<div id="loginModal" class="overlay">
+  <div class="modal" style="max-width:400px">
+    <h3>Masuk</h3>
+    <p style="font-size:.85rem;color:var(--text-soft);margin:0 0 14px;">Peta Pendataan Perumahan — Dinas PERKIM Kabupaten Karimun. Masuk dengan akun admin, atau akun pengembang yang diberikan Dinas.</p>
+    <label>Username<input id="loginUser" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+    <label>Sandi<input id="loginPass" type="password" autocomplete="current-password"></label>
+    <div id="loginErr" style="color:#C0392B;font-size:.85rem;min-height:1.3em;"></div>
+    <div class="modal-actions"><button id="loginGo" class="primary">Masuk</button></div>
+    <div class="authlinks"><a id="goDaftar">Daftar akun pengembang</a><a id="goLupa">Lupa sandi?</a></div>
+  </div>
+</div>
+<div id="regModal" class="overlay"><div class="modal" style="max-width:420px">
+  <h3>Daftar Akun Pengembang</h3>
+  <p style="font-size:.82rem;color:var(--text-soft);margin:0 0 10px;">Buat akun untuk mengajukan permohonan penyerahan PSU perumahan Anda. Kode verifikasi akan dikirim ke email Anda.</p>
+  <label>Nama perusahaan / pengembang<input id="reg_nama" type="text"></label>
+  <label>Email<input id="reg_email" type="email" autocomplete="email"></label>
+  <label>No. telepon / WhatsApp<input id="reg_telp" type="tel"></label>
+  <label>Sandi (minimal 8 karakter)<input id="reg_sandi" type="password" autocomplete="new-password"></label>
+  <label>Ulangi sandi<input id="reg_sandi2" type="password" autocomplete="new-password"></label>
+  <div id="regMsg" style="color:#C0392B;font-size:.85rem;min-height:1.3em;"></div>
+  <div class="modal-actions"><button id="regCancel" class="ghost">Batal</button><button id="regGo" class="primary">Daftar</button></div>
+</div></div>
+<div id="kodeModal" class="overlay"><div class="modal" style="max-width:420px">
+  <h3 id="kodeJudul">Verifikasi Email</h3>
+  <p id="kodeInfo" style="font-size:.82rem;color:var(--text-soft);margin:0 0 10px;"></p>
+  <label>Email<input id="kode_email" type="email"></label>
+  <label>Kode 6 digit dari email<input id="kode_in" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
+  <label id="kodeBaruRow">Sandi baru (minimal 8 karakter)<input id="kode_baru" type="password" autocomplete="new-password"></label>
+  <div id="kodeMsg" style="font-size:.85rem;min-height:1.3em;"></div>
+  <div class="modal-actions"><button id="kodeCancel" class="ghost">Batal</button><button id="kodeSend" class="ghost">Kirim kode</button><button id="kodeOk" class="primary">Konfirmasi</button></div>
+</div></div>
+<div id="toast"></div>
+<div id="pwModal" class="overlay">
+  <div class="modal" style="max-width:400px">
+    <h3>Ganti Sandi</h3>
+    <label>Sandi lama<input id="pw_lama" type="password" autocomplete="current-password"></label>
+    <label>Sandi baru (minimal 8 karakter)<input id="pw_baru" type="password" autocomplete="new-password"></label>
+    <label>Ulangi sandi baru<input id="pw_baru2" type="password" autocomplete="new-password"></label>
+    <div id="pwMsg" style="font-size:.85rem;color:#C0392B;min-height:1.3em;"></div>
+    <div class="modal-actions"><button id="pwCancel" class="ghost">Batal</button><button id="pwSave" class="primary">Simpan Sandi</button></div>
+  </div>
+</div>
+<div id="userModal" class="overlay">
+  <div class="modal" style="max-width:640px">
+    <h3>Akun Pengguna</h3>
+    <p style="font-size:.82rem;color:var(--text-soft);margin:0 0 8px;"><b>Admin</b>: semua fitur. <b>Pengembang</b>: hanya melihat perumahan miliknya, tanpa BAST &amp; NPHD, dan permohonan barunya otomatis berstatus "Masuk Permohonan". Untuk menautkan perumahan lama ke akun pengembang, isi kolom "Akun pengembang pemilik" di form Edit perumahan.</p>
+    <div id="userList"></div>
+    <h4 style="margin:10px 0 6px;">Tambah / ubah akun</h4>
+    <label>Username (huruf kecil/angka, tanpa spasi)<input id="u_username" type="text" autocapitalize="none" spellcheck="false"></label>
+    <label>Nama / perusahaan<input id="u_nama" type="text"></label>
+    <label>Peran<select id="u_peran"><option value="pengembang">Pengembang</option><option value="admin">Admin</option></select></label>
+    <label>Sandi (wajib untuk akun baru; kosongkan bila tidak mengganti)<input id="u_sandi" type="text" autocomplete="off"></label>
+    <div id="userMsg" style="font-size:.85rem;min-height:1.3em;"></div>
+    <div class="modal-actions"><button id="userClose" class="ghost">Tutup</button><button id="userSave" class="primary">Simpan Akun</button></div>
+  </div>
+</div>
+
+<footer id="appFooter" class="appfooter"></footer>
+
+<div id="helpModal" class="overlay">
+  <div class="modal">
+    <h3>Panduan singkat</h3>
+    <div id="helpBody">
+      <h4>1. Menandai lokasi perumahan</h4>
+      <ul>
+        <li>Klik <b>📍 Tandai Titik</b> atau <b>⬡ Tandai Area</b>, lalu klik di peta (untuk area: klik beberapa titik di sekeliling kawasan, lalu <b>✓ Selesai Area</b>).</li>
+        <li>Akan ditanya <b>"Lokasi ini untuk perumahan apa?"</b>: pilih perumahan yang sudah ada di data, atau <b>➕ Perumahan baru</b>. Perumahan yang lokasinya berdekatan atau bertumpuk diberi tanda ⭐ supaya tidak terjadi data ganda.</li>
+        <li>Dari tabel: <b>📍 Tandai</b> (belum punya lokasi) atau <b>📍 Ubah lokasi</b>; <b>🎯 Lihat</b> membawa peta ke lokasinya. <b>📌 Tandai Posisi Saya</b> memakai GPS (untuk survei di lapangan).</li>
+      </ul>
+      <h4>2. Mengisi data dan dokumen</h4>
+      <ul>
+        <li>Tiap kolom dokumen (KKPR, IMB/PBG, NPHD, BAST, Sertifikat) punya tombol unggah. Setelah file terunggah, isi <i>dokumen ini tentang apa</i>, nomor, dan tanggalnya, lalu klik <b>Simpan</b> (file baru tercatat setelah Simpan).</li>
+        <li>File masuk ke Google Drive, satu folder per perumahan. Tombol 📁 di tabel membuka foldernya.</li>
+      </ul>
+      <h4>3. Mencari dan memeriksa data</h4>
+      <ul>
+        <li>Kotak ringkasan di atas tabel bisa diklik untuk menyaring (mis. yang belum punya lokasi, atau nomor dokumen ada tapi file belum diunggah). Klik judul kolom untuk mengurutkan.</li>
+        <li>Warna di peta mengikuti <i>keterangan penyerahan</i>. Peta ikut menampilkan hasil pencarian/filter.</li>
+      </ul>
+      <h4>4. Ekspor dan cetak</h4>
+      <ul><li><b>⬇ Excel…</b> dan <b>🖨 PDF / Cetak…</b>: pilih kolom yang diinginkan (mis. hanya Nama, NPHD, BAST). Yang dimuat = yang tampil di tabel.</li></ul>
+      <h4>5. Bekerja bersama</h4>
+      <ul>
+        <li>Isi <b>Nama petugas</b> di ⚙ Pengaturan supaya tercatat siapa yang mengubah data. Klik <b>🔄 Muat Ulang</b> untuk melihat perubahan rekan (otomatis juga tiap beberapa menit).</li>
+        <li>Kalau dua orang mengubah perumahan yang sama, aplikasi memberi peringatan sebelum menimpa. Data yang dihapus disimpan di sheet <b>Sampah</b> pada Google Sheet.</li>
+      </ul>
+    </div>
+    <div class="modal-actions"><button id="helpClose" class="primary">Tutup</button></div>
+  </div>
+</div>
+
+<div id="printArea"></div>
+
+<div id="exportModal" class="overlay">
+  <div class="modal">
+    <h3>Pilih yang ingin diekspor / dicetak</h3>
+    <p id="exportInfo" class="hint" style="margin:0 0 10px;"></p>
+    <div class="exp-row" id="exportFmtBox">
+      <label class="chk"><input type="radio" name="exportFmt" id="exportFmt_xlsx" value="xlsx"> ⬇ Excel (.xlsx)</label>
+      <label class="chk"><input type="radio" name="exportFmt" id="exportFmt_pdf" value="pdf"> 🖨 Cetak / PDF</label>
+    </div>
+    <div class="exp-row" id="exportPresets">
+      <button type="button" class="ghost" data-preset="all">Semua kolom</button>
+      <button type="button" class="ghost" data-preset="main">Kolom utama</button>
+      <button type="button" class="ghost" data-preset="nphdbast">Contoh: Nama + NPHD + BAST</button>
+      <button type="button" class="ghost" data-preset="none">Kosongkan</button>
+    </div>
+    <div id="exportCols"></div>
+    <p id="exportWarn" class="hint" style="color:var(--warn);margin:8px 0 0;"></p>
+    <div id="exportPdfOpts">
+      <label>Judul cetakan<input type="text" id="exportTitle" value="Daftar Perumahan"></label>
+      <label>Ukuran kertas<select id="exportOrient"><option value="auto">Otomatis (lanskap kalau kolomnya banyak)</option><option value="portrait">A4 Potret</option><option value="landscape">A4 Lanskap</option></select></label>
+    </div>
+    <label id="exportDocSheetRow" class="chk"><input type="checkbox" id="exportDocSheet" checked> Tambahkan lembar "Dokumen": daftar semua file yang diunggah beserta perihal, nomor, tanggal, dan link</label>
+    <div class="modal-actions">
+      <button id="exportCancel" class="ghost">Batal</button>
+      <button id="exportGo" class="primary">⬇ Unduh Excel</button>
+    </div>
+  </div>
+</div>
+
+<div id="pickModal" class="overlay">
+  <div class="modal">
+    <h3>Lokasi ini untuk perumahan apa?</h3>
+    <p id="pickGeoInfo" class="hint" style="margin:0 0 10px;"></p>
+    <input id="pickSearch" type="text" placeholder="🔍 Cari perumahan yang sudah ada (nama atau pengembang)…">
+    <div id="pickList" class="picklist"></div>
+    <p class="hint" style="margin:6px 0 0;">Pilih perumahan yang sudah ada di data, atau tambahkan sebagai perumahan baru.</p>
+    <div class="modal-actions">
+      <button id="pickCancel" class="ghost">Batal</button>
+      <button id="pickNew" class="primary">➕ Perumahan baru</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const STORAGE_KEY='gis_perumahan_karimun_v1';
+const DEFAULT_API_URL='';  // opsional: admin bisa mengisi URL Web App di sini sebelum membagikan file ini ke pengembang
+let API_URL=localStorage.getItem('API_URL')||DEFAULT_API_URL;
+let useRemote=!!API_URL;
+const FIELDS=[
+ {id:'developer',label:'Nama Pengembang',type:'text'},
+ {id:'nib',label:'NIB (Nomor Induk Berusaha)',type:'text'},
+ {id:'alamat',label:'Alamat',type:'text'},
+ {id:'tipe_rumah',label:'Tipe Rumah & Unit',type:'text'},
+ {id:'jumlah_unit',label:'Total Jumlah Unit',type:'number'},
+ {id:'luas',label:'Luas Area Perumahan (m²)',type:'number'},
+ {id:'jenis_perumahan',label:'Jenis Perumahan',type:'select',options:['Subsidi','Non Subsidi']},
+ {id:'luas_psu',label:'Luas PSU yang Diserahkan (m²)',type:'number'},
+ {id:'jenis_psu',label:'Jenis PSU yang Diserahkan (pisahkan dengan koma, mis. Jalan, Drainase, RTH, PJU)',type:'text'},
+ {id:'timeline_penyerahan',label:'Time Line Penyerahan (rencana tahap penyerahan PSU)',type:'timeline'},
+ {id:'no_kkpr',label:'No. KKPR / Izin Lokasi',type:'text',doc:'kkpr',docLabel:'KKPR'},
+ {id:'imb_pbg',label:'No. IMB / PBG',type:'text',doc:'imb_pbg',docLabel:'IMB-PBG'},
+ {id:'nphd',label:'No. NPHD',type:'text',doc:'nphd',docLabel:'NPHD'},
+ {id:'bast',label:'No. BAST',type:'text',doc:'bast',docLabel:'BAST'},
+ {id:'status_penyerahan',label:'Status Penyerahan PSU',type:'select',options:['Sudah Penyerahan','Proses Penyerahan','Masuk Permohonan','Tahap Pembangunan','Belum Penyerahan']},
+ {id:'status_sertifikat',label:'Status Sertifikat Tanah',type:'select',options:['Sudah (SHM/HGB)','Proses','Belum Ada'],doc:'sertifikat',docLabel:'Sertifikat Tanah'},
+ {id:'psu_jalan',label:'Kondisi Jalan Lingkungan',type:'select',options:['Baik','Sedang','Rusak','Belum Ada']},
+ {id:'psu_drainase',label:'Kondisi Drainase',type:'select',options:['Baik','Sedang','Rusak','Belum Ada']},
+ {id:'psu_rth',label:'Kondisi RTH',type:'select',options:['Baik','Sedang','Rusak','Belum Ada']},
+ {id:'psu_pju',label:'Kondisi PJU',type:'select',options:['Baik','Sedang','Rusak','Belum Ada']},
+ {id:'catatan',label:'Catatan',type:'textarea'},
+ {id:'pemilik',label:'Akun pengembang pemilik (username; hanya admin yang melihat kolom ini)',type:'text'}
+];
+const DOC_CATS=FIELDS.filter(f=>f.doc).map(f=>f.doc);
+const DOC_LABELS=Object.fromEntries(FIELDS.filter(f=>f.doc).map(f=>[f.doc,f.docLabel||f.doc]));
+const MAX_UPLOAD_MB=20;
+let entries={};
+let map,entryLayer,mode=null,tempPoints=[],tempPolyline=null,pendingGeo=null,editId=null,meMarker=null,pendingDocs={},attachToId=null,searchTerm='',filterStatus='',filterCek='',formSession=0,uploadsInProgress=0;
+
+let KODE=localStorage.getItem('GIS_KODE')||'',PETUGAS=localStorage.getItem('GIS_PETUGAS')||'';
+let TOKEN=localStorage.getItem('GIS_TOKEN')||'',ME=null;try{ME=JSON.parse(localStorage.getItem('GIS_ME')||'null');}catch(e){ME=null;}
+let sedangKerja=false,formBase='',formSnapshot='',lastLoad=0,lastSig='',layerById={},sortKey='',sortDir='asc';
+const VERSI_APP='3.1';
+function fmtWaktu(iso){const d=new Date(iso);return isNaN(d)?String(iso||''):d.toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});}
+function escapeHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function uid(){return 'p_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);}
+function normName(s){return String(s||'').toLowerCase().trim();}
+function setStatus(t){document.getElementById('mapStatus').textContent=t;}
+function persistLocal(){localStorage.setItem(STORAGE_KEY,JSON.stringify(entries));}
+function statusBadge(s){
+  const cls=s==='Sudah Penyerahan'?'badge-good':s==='Belum Penyerahan'?'badge-bad':(s==='Proses Penyerahan'||s==='Masuk Permohonan'||s==='Tahap Pembangunan')?'badge-warn':'badge-neutral';
+  return s?`<span class="badge ${cls}">${escapeHtml(s)}</span>`:'-';
+}
+function docTotalCount(dok){
+  if(!dok)return 0;
+  return Object.values(dok).reduce((sum,arr)=>sum+(arr?arr.length:0),0);
+}
+const nfId=new Intl.NumberFormat('id-ID',{maximumFractionDigits:0});
+function fmtNum(n){const v=Number(n);return isFinite(v)?nfId.format(v):String(n);}
+function fmtTanggal(iso){
+  const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso||''));
+  if(!m)return String(iso||'');
+  return new Date(Date.UTC(+m[1],+m[2]-1,+m[3])).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+}
+function safeUrl(u){return /^https?:\/\//i.test(String(u||''))?String(u):'#';}
+function truncate(s,n){s=String(s==null?'':s);return s.length>n?s.slice(0,n-1)+'…':s;}
+// Luas poligon di permukaan bumi (m²), rumus yang sama dengan Leaflet.draw (geodesicArea).
+function polygonAreaM2(pts){
+  const n=pts?pts.length:0;
+  if(n<3)return 0;
+  const d2r=Math.PI/180;let area=0;
+  for(let i=0;i<n;i++){
+    const p1=pts[i],p2=pts[(i+1)%n];
+    area+=((p2[1]-p1[1])*d2r)*(2+Math.sin(p1[0]*d2r)+Math.sin(p2[0]*d2r));
+  }
+  return Math.abs(area*6378137*6378137/2);
+}
+const FIELD_OF_CAT=Object.fromEntries(FIELDS.filter(f=>f.doc).map(f=>[f.doc,f.id]));
+function docFiles(d,cat){return(d&&d.dokumen&&Array.isArray(d.dokumen[cat]))?d.dokumen[cat]:[];}
+function docText(d,cat){const v=d[FIELD_OF_CAT[cat]];return String(v==null?'':v).trim();}
+function isBlankDocText(t){const u=t.toUpperCase();return !t||t==='-'||u==='N/A';}
+function needsFile(d,cat){const t=docText(d,cat);return cat==='sertifikat'?t==='Sudah (SHM/HGB)':!isBlankDocText(t);}
+function docCell(d,cat){
+  const t=docText(d,cat),files=docFiles(d,cat);
+  let h='';
+  if(t&&!isBlankDocText(t))h+=`<div class="doctext">${escapeHtml(t)}</div>`;
+  else if(t)h+=`<div class="muted">${escapeHtml(t)}</div>`;
+  files.forEach(f=>{
+    const tip=[f.name,f.nomor&&('No. '+f.nomor),f.tanggal&&fmtTanggal(f.tanggal),f.tentang].filter(Boolean).join(' • ');
+    h+=`<a class="filelink" href="${escapeHtml(safeUrl(f.url))}" target="_blank" rel="noopener" title="${escapeHtml(tip)}">📎 ${escapeHtml(truncate(f.tentang||f.name,26))}</a>`;
+  });
+  if(needsFile(d,cat)&&!files.length)h+='<div class="nofile">belum ada file</div>';
+  return h||'-';
+}
+function folderUrlOf(d){
+  for(const c of DOC_CATS){const f=docFiles(d,c).find(x=>x&&x.folderUrl);if(f)return f.folderUrl;}
+  return '';
+}
+// ===== Mencocokkan tanda baru di peta dengan perumahan yang SUDAH punya lokasi =====
+const JARAK_TITIK_M=100,JARAK_TEPI_M=50;
+function xyM(p,lat0){return[p[1]*Math.cos(lat0*Math.PI/180)*111320,p[0]*110574];}
+function jarakTitikM(a,b){const A=xyM(a,a[0]),B=xyM(b,a[0]);return Math.hypot(A[0]-B[0],A[1]-B[1]);}
+function jarakKeRuasM(p,a,b){
+  const P=xyM(p,p[0]),A=xyM(a,p[0]),B=xyM(b,p[0]);
+  const dx=B[0]-A[0],dy=B[1]-A[1],len2=dx*dx+dy*dy;
+  let t=len2?((P[0]-A[0])*dx+(P[1]-A[1])*dy)/len2:0;
+  t=Math.max(0,Math.min(1,t));
+  return Math.hypot(P[0]-(A[0]+t*dx),P[1]-(A[1]+t*dy));
+}
+function jarakKePoligonM(p,poly){let m=Infinity;for(let i=0;i<poly.length;i++)m=Math.min(m,jarakKeRuasM(p,poly[i],poly[(i+1)%poly.length]));return m;}
+function titikDalamPoligon(p,poly){
+  let inside=false;
+  for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+    const yi=poly[i][0],xi=poly[i][1],yj=poly[j][0],xj=poly[j][1];
+    if(((yi>p[0])!==(yj>p[0]))&&(p[1]<(xj-xi)*(p[0]-yi)/(yj-yi)+xi))inside=!inside;
+  }
+  return inside;
+}
+function ruasBersilang(a,b,c,d){
+  const o=(p,q,r)=>(q[0]-p[0])*(r[1]-q[1])-(q[1]-p[1])*(r[0]-q[0]);
+  const o1=o(a,b,c),o2=o(a,b,d),o3=o(c,d,a),o4=o(c,d,b);
+  return o1!==0&&o2!==0&&o3!==0&&o4!==0&&(o1>0)!==(o2>0)&&(o3>0)!==(o4>0);
+}
+function poligonBertumpuk(A,B){
+  if(A.some(p=>titikDalamPoligon(p,B))||B.some(p=>titikDalamPoligon(p,A)))return true;
+  for(let i=0;i<A.length;i++)for(let j=0;j<B.length;j++)
+    if(ruasBersilang(A[i],A[(i+1)%A.length],B[j],B[(j+1)%B.length]))return true;
+  return false;
+}
+// Hubungan tanda baru (g) dengan lokasi perumahan yang sudah ada (d); null kalau tidak berhubungan.
+function hubunganLokasi(g,d){
+  if(!g||!g.geometri||!g.geometri.length||!d.geometri||!d.geometri.length)return null;
+  const gPoly=g.tipe==='poligon'&&g.geometri.length>=3,ePoly=d.tipe==='poligon'&&d.geometri.length>=3;
+  if(!gPoly&&!ePoly){
+    const m=jarakTitikM(g.geometri[0],d.geometri[0]);
+    return m<=JARAK_TITIK_M?{rank:m,text:'Hanya ±'+fmtNum(m)+' m dari titik yang sudah ditandai untuk perumahan ini'}:null;
+  }
+  if(!gPoly&&ePoly){
+    const p=g.geometri[0];
+    if(titikDalamPoligon(p,d.geometri))return{rank:0,text:'Titik ini berada DI DALAM area yang sudah ditandai untuk perumahan ini'};
+    const m=jarakKePoligonM(p,d.geometri);
+    return m<=JARAK_TEPI_M?{rank:m,text:'Titik ini hanya ±'+fmtNum(m)+' m dari area yang sudah ditandai untuk perumahan ini'}:null;
+  }
+  if(gPoly&&!ePoly){
+    const p=d.geometri[0];
+    if(titikDalamPoligon(p,g.geometri))return{rank:0,text:'Titik yang sudah ditandai untuk perumahan ini berada DI DALAM area ini'};
+    const m=jarakKePoligonM(p,g.geometri);
+    return m<=JARAK_TEPI_M?{rank:m,text:'Titik yang sudah ditandai untuk perumahan ini hanya ±'+fmtNum(m)+' m dari area ini'}:null;
+  }
+  return poligonBertumpuk(g.geometri,d.geometri)?{rank:0,text:'Area ini bertumpuk dengan area yang sudah ditandai untuk perumahan ini'}:null;
+}
+function luasCell(d){
+  const manual=Number(d.luas);
+  if(manual>0)return fmtNum(manual);
+  if(d.tipe==='poligon'&&d.geometri&&d.geometri.length>=3)return `<span class="muted" title="Dihitung otomatis dari gambar area di peta">~${fmtNum(polygonAreaM2(d.geometri))}</span>`;
+  return '-';
+}
+// Salin dokumen untuk disimpan: buang kunci sementara (diawali "_") seperti status buka/tutup detail.
+function cleanDocs(p){
+  const out={};
+  DOC_CATS.forEach(c=>{out[c]=(p[c]||[]).map(d=>{const o={};Object.keys(d).forEach(k=>{if(k[0]!=='_')o[k]=d[k];});return o;});});
+  return out;
+}
+
+const HeaderTileLayer=L.TileLayer.extend({
+  createTile:function(coords,done){
+    const tile=document.createElement('img');
+    fetch(this.getTileUrl(coords),{headers:{'X-Requested-With':'GISPerumahanPERKIMKarimun'}})
+      .then(r=>r.blob())
+      .then(b=>{tile.src=URL.createObjectURL(b);done(null,tile);})
+      .catch(e=>done(e,tile));
+    return tile;
+  }
+});
+// Zoom asli tertinggi citra satelit Esri yang tersedia di area ini. Di atas angka ini
+// gambar hanya diperbesar (tidak diminta ke server), sehingga tidak muncul petak abu-abu
+// "Map data not yet available". Kalau di zoom 18 masih ada petak abu-abu, turunkan jadi 17.
+// Kalau citra di zoom 19 ternyata tajam di lokasi Bapak/Ibu, naikkan jadi 19.
+const SAT_NATIVE_ZOOM=18;
+const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/';
+function esriImagery(){return L.tileLayer(ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:SAT_NATIVE_ZOOM,attribution:'Tiles &copy; Esri'});}
+function initMap(){
+  map=L.map('map').setView([1.05,103.43],12);
+  const streetLayer=new HeaderTileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'});
+  const satelliteLayer=esriImagery();
+  // Hybrid = citra + jalan/nama jalan (World_Transportation) + nama tempat/batas (World_Boundaries_and_Places).
+  // Layer "Boundaries_and_Places" saja TIDAK memuat nama jalan, makanya sebelumnya nama jalan tidak muncul.
+  const hybridLayer=L.layerGroup([
+    esriImagery(),
+    L.tileLayer(ESRI+'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,zIndex:2}),
+    L.tileLayer(ESRI+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,zIndex:3})
+  ]);
+  streetLayer.addTo(map);
+  L.control.layers({'🗺️ Jalan':streetLayer,'🛰️ Satelit':satelliteLayer,'🛰️ Hybrid (Satelit+Jalan)':hybridLayer},null,{position:'topright'}).addTo(map);
+  entryLayer=L.layerGroup().addTo(map);
+  agregarLegenda();
+  map.on('zoomend',perbaruiLabelPeta);perbaruiLabelPeta();
+  map.on('click',onMapClick);
+}
+function onMapClick(e){
+  if(mode==='point'){
+    const geo=[[e.latlng.lat,e.latlng.lng]];
+    const wasAttach=attachToId;
+    setMode(null);
+    if(wasAttach){ attachLocation(wasAttach,'titik',geo); }
+    else { askWhichPerumahan({tipe:'titik',geometri:geo}); }
+  }else if(mode==='polygon'){
+    tempPoints.push([e.latlng.lat,e.latlng.lng]);
+    drawTemp();
+  }
+}
+function drawTemp(){
+  if(tempPolyline)map.removeLayer(tempPolyline);
+  tempPolyline=L.polyline(tempPoints,{color:'#B97A2A',weight:3,dashArray:'6,5'}).addTo(map);
+  document.getElementById('btnFinish').style.display=tempPoints.length>=3?'inline-block':'none';
+}
+function clearTemp(){
+  tempPoints=[];
+  if(tempPolyline){map.removeLayer(tempPolyline);tempPolyline=null;}
+  document.getElementById('btnFinish').style.display='none';
+}
+function setMode(m){
+  mode=m;
+  document.getElementById('btnPoint').classList.toggle('active',m==='point');
+  document.getElementById('btnPolygon').classList.toggle('active',m==='polygon');
+  document.getElementById('btnCancelMode').style.display=m?'inline-block':'none';
+  document.getElementById('mapStatus').textContent=m==='point'?'Klik di peta untuk menandai satu lokasi.':
+    m==='polygon'?'Klik beberapa titik berurutan mengelilingi kawasan, lalu klik "Selesai Area".':'';
+  document.getElementById('map').style.cursor=m?'crosshair':'';
+  if(m!=='polygon')clearTemp();
+}
+document.getElementById('btnPoint').addEventListener('click',()=>setMode(mode==='point'?null:'point'));
+document.getElementById('btnPolygon').addEventListener('click',()=>setMode(mode==='polygon'?null:'polygon'));
+document.getElementById('btnCancelMode').addEventListener('click',()=>{attachToId=null;setMode(null);});
+document.getElementById('btnFinish').addEventListener('click',()=>{
+  const geo=[...tempPoints];
+  const wasAttach=attachToId;
+  clearTemp();setMode(null);
+  if(wasAttach){ attachLocation(wasAttach,'poligon',geo); }
+  else { askWhichPerumahan({tipe:'poligon',geometri:geo}); }
+});
+document.getElementById('btnLocate').addEventListener('click',()=>{
+  if(!navigator.geolocation){alert('Perangkat tidak mendukung geolokasi.');return;}
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const ll=[pos.coords.latitude,pos.coords.longitude];
+    map.setView(ll,15);
+    if(meMarker)map.removeLayer(meMarker);
+    meMarker=L.circleMarker(ll,{radius:8,color:'#0E6660',fillColor:'#0E6660',fillOpacity:.6}).addTo(map).bindPopup('Lokasi Anda').openPopup();
+  },()=>alert('Tidak bisa mengambil lokasi. Pastikan izin lokasi diaktifkan.'));
+});
+async function attachLocation(id,tipe,geometri){
+  attachToId=null;
+  if(sedangKerja)return;
+  const d0=entries[id];
+  if(!d0)return;
+  const dekat=Object.keys(entries).filter(k=>k!==id).map(k=>({k,rel:hubunganLokasi({tipe,geometri},entries[k])})).filter(x=>x.rel);
+  if(dekat.length&&!confirm('Lokasi yang Anda tandai untuk "'+d0.nama+'" berdekatan/bertumpuk dengan:\n• '+dekat.slice(0,4).map(x=>entries[x.k].nama+' — '+x.rel.text).join('\n• ')+'\n\nTetap simpan untuk "'+d0.nama+'"?'))return;
+  const susun=src=>Object.assign({},src,{tipe,geometri,updated_at:new Date().toISOString(),diubah_oleh:PETUGAS});
+  if(useRemote){
+    sedangKerja=true;
+    try{
+      setStatus('Menyimpan lokasi...');
+      let res=await apiCall('save',{data:Object.assign(susun(d0),{baseUpdated:String(d0.updated_at||'')})});
+      if(res&&res.conflict){
+        // Lokasi tidak bentrok dengan isian lain: muat data terbaru lalu pasang lokasinya di atas data terbaru itu.
+        await loadEntries({silent:true});
+        const terbaru=entries[id];
+        if(!terbaru){alert('Perumahan ini sudah dihapus pengguna lain, lokasi tidak disimpan.');return;}
+        res=await apiCall('save',{data:Object.assign(susun(terbaru),{baseUpdated:String(terbaru.updated_at||'')})});
+      }
+      if(!res||!res.ok)alert('Gagal menyimpan lokasi.\n'+((res&&res.error)||''));
+    }catch(err){alert('Gagal menyimpan lokasi.\n'+err.message);}
+    finally{sedangKerja=false;setStatus('');}
+    await loadEntries();
+  }else{
+    entries[id]=susun(d0);persistLocal();renderAll();
+  }
+}
+
+async function apiCall(action,extra){
+  const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,kode:KODE,token:TOKEN,oleh:PETUGAS,...(extra||{})})});
+  const text=await res.text();
+  try{ const j=JSON.parse(text); if(j&&j.auth&&action!=='login')sesiBerakhir(j.error); return j; }
+  catch(err){ throw new Error('Respons server tidak berupa JSON (kemungkinan URL Apps Script belum di-deploy ulang, atau ada error di script). Cuplikan respons: '+text.slice(0,200)); }
+}
+function urlBaca(){const q=[];if(KODE)q.push('kode='+encodeURIComponent(KODE));if(TOKEN)q.push('token='+encodeURIComponent(TOKEN));return API_URL+(q.length?(API_URL.indexOf('?')>=0?'&':'?')+q.join('&'):'');}
+async function loadEntries(opts){
+  const silent=!!(opts&&opts.silent);
+  if(!useRemote){entries=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');renderAll();return;}
+  if(!silent)setStatus('Memuat data dari Google Sheets...');
+  let berubah=true;
+  try{
+    const res=await fetch(urlBaca());
+    const json=await res.json();
+    if(json.auth){setStatus('');sesiBerakhir(json.error);return;}
+    if(!json.ok)throw new Error(json.error||'gagal memuat');
+    const sig=JSON.stringify(json.data||[]);
+    berubah=sig!==lastSig;lastSig=sig;
+    entries={};
+    (json.data||[]).forEach(d=>{entries[d.id]=d;});
+    lastLoad=Date.now();
+  }catch(err){
+    if(silent){setStatus('Gagal memuat ulang otomatis — coba tombol 🔄 Muat Ulang.');return;}
+    alert('Gagal memuat data dari Google Sheets. Periksa koneksi internet, URL Apps Script, dan kode akses di Pengaturan.\n\n'+err.message);
+  }
+  if(!silent)setStatus('');
+  if(silent&&!berubah)return;
+  renderAll();
+}
+function simpanPengaturanLain(){
+  KODE=document.getElementById('kodeInput').value.trim();PETUGAS=document.getElementById('petugasInput').value.trim();
+  localStorage.setItem('GIS_KODE',KODE);localStorage.setItem('GIS_PETUGAS',PETUGAS);
+}
+function openSetup(){
+  document.getElementById('apiUrlInput').value=API_URL;
+  document.getElementById('kodeInput').value=KODE;
+  document.getElementById('petugasInput').value=PETUGAS;
+  document.getElementById('setupModal').style.display='flex';
+}
+document.getElementById('btnSettings').addEventListener('click',openSetup);
+document.getElementById('setupSkip').addEventListener('click',()=>{
+  simpanPengaturanLain();
+  document.getElementById('setupModal').style.display='none';
+  if(!API_URL){useRemote=false;terapkanPeran();loadEntries();}
+});
+document.getElementById('setupSave').addEventListener('click',()=>{
+  const url=document.getElementById('apiUrlInput').value.trim();
+  if(!url){alert('URL tidak boleh kosong. Klik "Lewati" kalau mau pakai mode lokal dulu.');return;}
+  API_URL=url;localStorage.setItem('API_URL',url);useRemote=true;simpanPengaturanLain();
+  document.getElementById('setupModal').style.display='none';
+  terapkanPeran();
+  if(TOKEN&&ME)loadEntries();else tampilLogin('');
+});
+
+document.getElementById('setupTest').addEventListener('click',async()=>{
+  const out=document.getElementById('setupTestResult');
+  const base=document.getElementById('apiUrlInput').value.trim()||API_URL;
+  if(!base){out.textContent='Isi URL Web App dulu, baru klik Tes Koneksi.';return;}
+  out.textContent='⏳ Menguji koneksi ke Google Sheets & Drive…';
+  try{
+    const kd=document.getElementById('kodeInput').value.trim();
+    const res=await fetch(base+(base.includes('?')?'&':'?')+'cek=1'+(kd?'&kode='+encodeURIComponent(kd):''));
+    const text=await res.text();
+    let j;
+    try{j=JSON.parse(text);}catch(_){throw new Error('Respons server bukan JSON — URL salah, atau Web App belum di-deploy ulang / belum diizinkan. Cuplikan: '+text.slice(0,150));}
+    if(j.ok===false&&j.error)throw new Error(j.error);
+    if(j.versi===undefined)throw new Error('Script yang ter-deploy masih versi lama (belum punya fitur tes koneksi). Tempel Code.gs terbaru, lalu Deploy > Manage deployments > ikon pensil > New version > Deploy.');
+    const parts=['✓ Terhubung ke Google Sheets'+(j.spreadsheet?' "'+escapeHtml(j.spreadsheet)+'"':'')+' · versi script '+escapeHtml(j.versi)];
+    if(j.folder&&j.folder.ok)parts.push('✓ Folder dokumen: "'+escapeHtml(j.folder.nama)+'" ('+escapeHtml(j.folder.mode)+') — bisa ditulisi. <a href="'+escapeHtml(j.folder.url)+'" target="_blank" rel="noopener">Buka folder</a>');
+    else parts.push('✗ Folder dokumen BELUM bisa dipakai ('+escapeHtml((j.folder&&j.folder.mode)||'')+'):<br>'+escapeHtml((j.folder&&j.folder.error)||'penyebab tidak diketahui'));
+    if(Number(j.versi)<11)parts.push('⚠ Script Anda masih versi '+escapeHtml(j.versi)+'. Fitur baru (daftar akun & unggah dokumen pengembang, notifikasi email) butuh Code.gs versi 11: tempel Code.gs terbaru lalu Deploy > Manage deployments > New version.');
+    if(j.aksesKode!==undefined){
+      parts.push(j.aksesKode?'🔒 Kode akses aktif: hanya perangkat yang mengisi kode yang benar yang bisa membaca/mengubah data.':'⚠ Kode akses belum dipakai: siapa pun yang tahu URL Web App bisa membaca dan mengubah data. Disarankan mengisi KODE_AKSES di Code.gs (opsional).');
+      parts.push(j.berbagiPublik?'ℹ File yang diunggah bisa dibuka siapa saja yang memegang link-nya (ubah di Code.gs: FILE_BISA_DIBUKA_DENGAN_LINK).':'🔒 File yang diunggah hanya bisa dibuka orang yang punya akses ke folder Drive.');
+    }
+    out.innerHTML=parts.join('<br>');
+  }catch(err){out.textContent='✗ '+err.message;}
+});
+
+document.getElementById('setupRapikan').addEventListener('click',async()=>{
+  const out=document.getElementById('setupTestResult');
+  if(!API_URL){out.textContent='Sambungkan ke Google Sheets dulu (isi URL Web App, klik Simpan & Sambungkan), baru rapikan folder.';return;}
+  if(!confirm('Semua file dokumen yang tercatat di aplikasi akan DIPINDAHKAN ke subfolder per perumahan di Google Drive (satu folder untuk satu perumahan).\n\nLink dokumen di aplikasi tidak berubah dan tidak ada file yang dihapus. Boleh dijalankan berulang kali.\n\nLanjutkan?'))return;
+  out.textContent='⏳ Merapikan folder Drive… bisa beberapa menit kalau filenya banyak. Jangan tutup halaman ini.';
+  try{
+    const res=await apiCall('rapikanFolder');
+    if(!res.ok)throw new Error(res.error||'gagal');
+    await loadEntries();
+    const parts=['✓ '+(res.selesai?'Selesai':'Sebagian selesai')+': '+res.dipindah+' file dipindahkan ke folder perumahan, '+res.sudahRapi+' sudah rapi sebelumnya, '+res.gagal+' gagal (dari '+res.perumahan+' perumahan yang punya dokumen).'];
+    if(!res.selesai)parts.push('⚠ Waktu kerja Google habis sebelum semua file terproses. Klik "Rapikan Folder Dokumen" sekali lagi untuk melanjutkan.');
+    if(res.dipindah+res.sudahRapi>0)parts.push('📁 Tombol folder per perumahan sekarang tampil di tabel, di sebelah nama perumahan.');
+    (res.galat||[]).forEach(g=>parts.push('✗ '+escapeHtml(g)));
+    out.innerHTML=parts.join('<br>');
+  }catch(err){
+    out.textContent='✗ '+(/Aksi tidak dikenal/.test(err.message)?'Script di Google masih versi lama (belum bisa merapikan folder). Tempel Code.gs terbaru lalu Deploy > Manage deployments > ikon pensil > New version > Deploy.':err.message);
+  }
+});
+
+// ===== Setelah menandai titik/area: "Lokasi ini untuk perumahan apa?" =====
+let pickGeo=null;
+function describeGeo(g){
+  const gps=g.akurasi?' (posisi GPS Anda, akurasi ±'+fmtNum(g.akurasi)+' m)':'';
+  return g.tipe==='titik'?'Yang baru ditandai: sebuah titik lokasi'+gps+'.':'Yang baru ditandai: sebuah area dengan '+g.geometri.length+' titik batas (± '+fmtNum(polygonAreaM2(g.geometri))+' m²).';
+}
+function askWhichPerumahan(geo){
+  if(!Object.keys(entries).length){pendingGeo=geo;editId=null;openForm();return;}   // belum ada data sama sekali: langsung perumahan baru
+  pickGeo=geo;
+  document.getElementById('pickSearch').value='';
+  document.getElementById('pickGeoInfo').textContent=describeGeo(geo);
+  renderPickList();
+  document.getElementById('pickModal').style.display='flex';
+  if(window.matchMedia&&window.matchMedia('(pointer:fine)').matches)setTimeout(()=>document.getElementById('pickSearch').focus(),50);
+}
+function renderPickList(){
+  const term=document.getElementById('pickSearch').value.toLowerCase().trim();
+  const allIds=Object.keys(entries),noOf={};
+  allIds.forEach((id,i)=>{noOf[id]=i+1;});
+  const suggest=[],noLoc=[],hasLoc=[];
+  allIds.forEach(id=>{
+    const d=entries[id];
+    if(term&&![d.nama,d.developer].join(' ').toLowerCase().includes(term))return;
+    const rel=hubunganLokasi(pickGeo,d);
+    if(rel)suggest.push({id,rel});
+    else if(d.geometri&&d.geometri.length)hasLoc.push({id});
+    else noLoc.push({id});
+  });
+  suggest.sort((a,b)=>a.rel.rank-b.rel.rank);
+  const chip=d=>(d.geometri&&d.geometri.length)?'<span class="badge badge-neutral">sudah ada lokasi</span>':'<span class="badge badge-warn">belum ada lokasi</span>';
+  const item=(id,why)=>{
+    const d=entries[id];
+    return `<button type="button" class="pickitem" data-id="${escapeHtml(id)}"><span><span class="pickname">${noOf[id]}. ${escapeHtml(d.nama)}</span><span class="pickmeta">${escapeHtml([d.developer,d.status_penyerahan].filter(Boolean).join(' · ')||'—')}</span>${why?`<span class="pickwhy">⚠ ${escapeHtml(why)}</span>`:''}</span>${chip(d)}</button>`;
+  };
+  const group=(title,arr,withWhy)=>arr.length?`<div class="pickgroup">${title} (${arr.length})</div>`+arr.map(x=>item(x.id,withWhy?x.rel.text:'')).join(''):'';
+  const html=group('⭐ Kemungkinan cocok — lokasinya berdekatan / bertumpuk',suggest,true)+group('Belum ada lokasi di peta',noLoc,false)+group('Sudah ada lokasi di peta',hasLoc,false);
+  document.getElementById('pickList').innerHTML=html||'<div class="pickempty">Tidak ada perumahan yang cocok. Kalau memang belum ada di data, pakai tombol ➕ Perumahan baru.</div>';
+}
+function choosePerumahan(id){
+  const d=entries[id];
+  if(d.geometri&&d.geometri.length&&!confirm('Perumahan "'+d.nama+'" sudah punya lokasi di peta ('+(d.tipe==='poligon'?'area':'titik')+').\n\nGanti dengan lokasi yang baru ditandai?'))return;
+  pendingGeo=pickGeo;editId=id;pickGeo=null;
+  document.getElementById('pickModal').style.display='none';
+  openForm();
+}
+document.getElementById('pickSearch').addEventListener('input',renderPickList);
+document.getElementById('pickList').addEventListener('click',e=>{
+  const id=e.target.dataset&&e.target.dataset.id;
+  if(id&&entries[id])choosePerumahan(id);
+});
+document.getElementById('pickNew').addEventListener('click',()=>{
+  pendingGeo=pickGeo;editId=null;pickGeo=null;
+  document.getElementById('pickModal').style.display='none';
+  openForm();
+});
+document.getElementById('pickCancel').addEventListener('click',()=>{
+  pickGeo=null;
+  document.getElementById('pickModal').style.display='none';
+});
+
+function buildFormFields(){
+  document.getElementById('dynamicFields').innerHTML=FIELDS.map(f=>{
+    let html;
+    if(f.type==='select')html=`<label>${f.label}<select id="f_${f.id}"><option value="">-</option>${f.options.map(o=>`<option value="${o}">${o}</option>`).join('')}</select></label>`;
+    else if(f.type==='timeline')html=`<label>${f.label}<input id="f_${f.id}" type="hidden"></label><div class="tlbox" id="tlBox"></div><button type="button" class="ghost" id="tlAdd">+ Tambah tahap</button>`;
+    else if(f.type==='textarea')html=`<label>${f.label}<textarea id="f_${f.id}" rows="2"></textarea></label>`;
+    else html=`<label>${f.label}<input id="f_${f.id}" type="${f.type}"${f.type==='number'?' step="any" min="0"':''}></label>`;
+    if(f.doc){
+      html+=`<div class="docfield"><div class="doclist" id="doclist_${f.doc}"></div><label class="doc-upload-label">📎 Unggah dokumen ${f.docLabel||f.doc} (PDF/foto, maks ${MAX_UPLOAD_MB} MB)<input type="file" data-doccat="${f.doc}" class="docfile-input"></label><div class="docstatus" id="docstatus_${f.doc}"></div></div>`;
+    }
+    if(f.id==='luas')html+='<div class="hint" id="luasHint"></div>';
+    return html;
+  }).join('');
+}
+function tlParse(v){
+  const s=String(v||'').trim();if(!s)return[];
+  try{const a=JSON.parse(s);if(Array.isArray(a))return a.map(x=>({tahap:String(x.tahap||''),tanggal:String(x.tanggal||''),ket:String(x.ket||'')}));}catch(e){}
+  return[{tahap:s,tanggal:'',ket:''}];
+}
+function tlText(v){return tlParse(v).map(x=>[x.tahap,x.tanggal?x.tanggal.split('-').reverse().join('/'):'',x.ket].filter(Boolean).join(' – ')).join('; ');}
+function tlRender(){
+  document.getElementById('tlBox').innerHTML=tlParse(document.getElementById('f_timeline_penyerahan').value).map((x,i)=>`<div class="tlrow"><input data-k="tahap" placeholder="Tahap (mis. Tahap I)" value="${escapeHtml(x.tahap)}"><input data-k="tanggal" type="date" value="${escapeHtml(x.tanggal)}"><input data-k="ket" placeholder="Keterangan (mis. jalan & drainase)" value="${escapeHtml(x.ket)}"><button type="button" class="ghost" data-tldel="${i}">✕</button></div>`).join('');
+}
+function tlSync(){
+  const rows=[...document.querySelectorAll('#tlBox .tlrow')].map(r=>({tahap:r.querySelector('[data-k=tahap]').value.trim(),tanggal:r.querySelector('[data-k=tanggal]').value,ket:r.querySelector('[data-k=ket]').value.trim()})).filter(x=>x.tahap||x.tanggal||x.ket);
+  document.getElementById('f_timeline_penyerahan').value=rows.length?JSON.stringify(rows):'';
+}
+function safeName(s){return String(s).replace(/[\\/:*?"<>|\r\n]+/g,'-').replace(/\s+/g,' ').trim().slice(0,180);}
+function updateSaveBtn(){
+  const b=document.getElementById('formSave');
+  b.disabled=uploadsInProgress>0||sedangKerja;
+  b.textContent=sedangKerja?'Menyimpan…':(uploadsInProgress>0?'Menunggu unggahan…':'Simpan');
+}
+document.getElementById('dynamicFields').addEventListener('change',async e=>{
+  const input=e.target;
+  if(!input.classList.contains('docfile-input'))return;
+  const cat=input.dataset.doccat;
+  const file=input.files[0];
+  if(!file)return;
+  const st=document.getElementById('docstatus_'+cat);
+  const show=(msg,cls)=>{st.textContent=msg;st.className='docstatus'+(cls?' '+cls:'');};
+  if(!useRemote){show('Unggah dokumen hanya aktif saat tersambung ke Google Sheets/Drive. Buka ⚙ Pengaturan untuk menyambungkan.','err');input.value='';return;}
+  const mb=file.size/1048576;
+  if(mb>MAX_UPLOAD_MB){show('File terlalu besar ('+mb.toFixed(1)+' MB). Maksimal '+MAX_UPLOAD_MB+' MB — kompres dulu file-nya.','err');input.value='';return;}
+  const nama=document.getElementById('f_nama').value.trim();
+  if(!nama){show('Isi Nama Perumahan di bagian atas form dulu — dokumen akan disimpan di folder Drive sesuai nama perumahannya.','err');input.value='';return;}
+  const sess=formSession;
+  uploadsInProgress++;updateSaveBtn();
+  const t0=Date.now();
+  let timer=null;
+  const tick=()=>{
+    if(sess!==formSession){clearInterval(timer);return;}
+    show('⏳ Mengunggah "'+file.name+'" ('+mb.toFixed(1)+' MB)… '+Math.round((Date.now()-t0)/1000)+' dtk. Jangan tutup form ini.');
+  };
+  tick();
+  timer=setInterval(tick,1000);
+  try{
+    const base64=await fileToBase64(file);
+    const filename=safeName([DOC_LABELS[cat]||cat,nama,file.name].filter(Boolean).join(' - '));
+    const res=await apiCall('uploadDoc',{base64,filename,mimeType:file.type,perumahan:nama,kategori:cat});
+    if(sess!==formSession)return;
+    if(!res.ok)throw new Error(res.error||'server menolak unggahan');
+    (pendingDocs[cat]=pendingDocs[cat]||[]).push({name:res.name,url:res.url,folderUrl:res.folderUrl||'',tentang:'',nomor:'',tanggal:'',_open:true});
+    renderDocLists();
+    show('✓ Terunggah ke Google Drive'+(res.folderName?' (folder "'+(res.indukName?res.indukName+' › ':'')+res.folderName+'")':'')+'. Isi detail dokumen di bawah (tentang apa, nomor, tanggal), lalu klik Simpan.','ok');
+  }catch(err){
+    if(sess===formSession)show('✗ Gagal mengunggah: '+err.message,'err');
+  }finally{
+    clearInterval(timer);
+    if(sess===formSession){uploadsInProgress--;updateSaveBtn();}
+    input.value='';
+  }
+});
+document.getElementById('dynamicFields').addEventListener('click',e=>{
+  const t=e.target;
+  if(t.id==='useMapArea'){document.getElementById('f_luas').value=t.dataset.area;return;}
+  const cat=t.dataset&&t.dataset.cat,i=Number(t.dataset&&t.dataset.i);
+  if(t.classList.contains('doc-remove')){pendingDocs[cat].splice(i,1);renderDocLists();}
+  else if(t.classList.contains('doc-toggle')){const d=pendingDocs[cat][i];d._open=!d._open;renderDocLists();}
+});
+document.getElementById('dynamicFields').addEventListener('input',e=>{
+  const t=e.target,k=t.dataset&&t.dataset.k;
+  if(!k)return;
+  const cat=t.dataset.cat,i=Number(t.dataset.i),doc=(pendingDocs[cat]||[])[i];
+  if(!doc)return;
+  doc[k]=t.value;
+  const el=document.getElementById('docsum_'+cat+'_'+i);
+  if(el)el.innerHTML=docSummaryHtml(doc);
+});
+function docSummary(d){return [d.nomor&&('No. '+d.nomor),d.tanggal&&fmtTanggal(d.tanggal),d.tentang].filter(Boolean).join(' · ');}
+function docSummaryHtml(d){const s=docSummary(d);return s?escapeHtml(s):'<i>Detail dokumen belum diisi — klik ✎ Detail</i>';}
+function docItemHtml(cat,d,i){
+  const a=`data-cat="${cat}" data-i="${i}"`;
+  return `<div class="docitem"><div class="docrow"><a href="${escapeHtml(safeUrl(d.url))}" target="_blank" rel="noopener">📎 ${escapeHtml(d.name)}</a><span class="docbtns"><button type="button" class="ghost doc-toggle" ${a}>${d._open?'▲ Tutup':'✎ Detail'}</button><button type="button" class="danger doc-remove" ${a}>✕</button></span></div>`
+    +`<div class="docsummary" id="docsum_${cat}_${i}">${docSummaryHtml(d)}</div>`
+    +(d._open?`<div class="docdetail"><label>Dokumen ini tentang apa (perihal)<input type="text" data-k="tentang" ${a} value="${escapeHtml(d.tentang||'')}" placeholder="Contoh: Berita Acara Serah Terima Hibah PSU Tahap I"></label><div class="grid2"><label>Nomor dokumen<input type="text" data-k="nomor" ${a} value="${escapeHtml(d.nomor||'')}"></label><label>Tanggal dokumen<input type="date" data-k="tanggal" ${a} value="${escapeHtml(d.tanggal||'')}"></label></div></div>`:'')
+    +`</div>`;
+}
+function renderDocLists(){
+  DOC_CATS.forEach(cat=>{
+    const el=document.getElementById('doclist_'+cat);
+    if(!el)return;
+    el.innerHTML=(pendingDocs[cat]||[]).map((d,i)=>docItemHtml(cat,d,i)).join('');
+  });
+}
+function currentGeo(){const d=editId?entries[editId]:null;return pendingGeo||(d?{tipe:d.tipe,geometri:d.geometri}:null);}
+function updateLuasHint(){
+  const el=document.getElementById('luasHint');
+  if(!el)return;
+  const g=currentGeo();
+  if(g&&g.tipe==='poligon'&&g.geometri&&g.geometri.length>=3){
+    const a=polygonAreaM2(g.geometri);
+    el.innerHTML='Luas dari gambar area di peta: <b>'+fmtNum(a)+' m²</b> ('+(a/10000).toLocaleString('id-ID',{maximumFractionDigits:2})+' ha) <button type="button" class="ghost" id="useMapArea" data-area="'+Math.round(a)+'">Pakai angka ini</button>';
+  }else{
+    el.textContent='Tandai area (poligon) di peta untuk menghitung luas otomatis, atau isi manual sesuai dokumen.';
+  }
+}
+function formSnap(){
+  const o={nama:document.getElementById('f_nama').value};
+  FIELDS.forEach(f=>{o[f.id]=document.getElementById('f_'+f.id).value;});
+  o.dokumen=JSON.stringify(cleanDocs(pendingDocs));
+  return JSON.stringify(o);
+}
+function openForm(){
+  const d=editId?entries[editId]:{};
+  document.getElementById('f_nama').value=d.nama||'';
+  FIELDS.forEach(f=>{document.getElementById('f_'+f.id).value=d[f.id]||'';});
+  if(!editId&&useRemote&&ME&&ME.peran==='pengembang'&&!document.getElementById('f_developer').value)document.getElementById('f_developer').value=ME.nama;
+  tlRender();
+  document.getElementById('formTitle').textContent=editId?(pendingGeo?'Pasang Lokasi ke Perumahan':'Edit Perumahan'):'Perumahan Baru';
+  const geo=pendingGeo||(editId?d:null);
+  const geoKet=(geo&&geo.tipe==='titik')?'Geometri: Titik lokasi':(geo&&geo.geometri&&geo.geometri.length)?'Geometri: Area/poligon ('+geo.geometri.length+' titik batas)':'Geometri: belum ada lokasi di peta';
+  document.getElementById('geoLabel').textContent=(editId&&pendingGeo)?'Lokasi baru dari peta ('+(pendingGeo.tipe==='titik'?'titik lokasi':'area dengan '+pendingGeo.geometri.length+' titik batas')+') akan dipasang ke perumahan ini saat Anda klik Simpan'+((d.geometri&&d.geometri.length)?' dan menggantikan lokasi lamanya.':'.'):geoKet;
+  pendingDocs={};
+  DOC_CATS.forEach(c=>{pendingDocs[c]=docFiles(d,c).map(x=>Object.assign({},x));});
+  renderDocLists();
+  updateLuasHint();
+  formSession++;uploadsInProgress=0;updateSaveBtn();
+  DOC_CATS.forEach(c=>{const s=document.getElementById('docstatus_'+c);if(s){s.textContent='';s.className='docstatus';}});
+  formBase=editId&&entries[editId]?String(entries[editId].updated_at||''):'';
+  document.getElementById('lastEdit').textContent=(editId&&entries[editId]&&entries[editId].updated_at)?'Terakhir diubah: '+fmtWaktu(entries[editId].updated_at)+(entries[editId].diubah_oleh?' oleh '+entries[editId].diubah_oleh:''):'';
+  formSnapshot=formSnap();
+  document.getElementById('formModal').style.display='flex';
+}
+function closeForm(){document.getElementById('formModal').style.display='none';pendingGeo=null;editId=null;pendingDocs={};formSession++;uploadsInProgress=0;updateSaveBtn();}
+function batalForm(){
+  if(sedangKerja)return;
+  if(uploadsInProgress>0&&!confirm('Unggahan dokumen masih berjalan. Tutup form dan batalkan?'))return;
+  if((formSnap()!==formSnapshot||pendingGeo)&&!confirm('Ada isian atau lokasi yang belum disimpan. Tutup tanpa menyimpan?'))return;
+  closeForm();
+}
+document.getElementById('formCancel').addEventListener('click',batalForm);
+function fileToBase64(file){
+  return new Promise((resolve,reject)=>{
+    const r=new FileReader();
+    r.onload=()=>resolve(r.result.split(',')[1]);
+    r.onerror=reject;
+    r.readAsDataURL(file);
+  });
+}
+async function simpanKeServer(data,base){
+  sedangKerja=true;updateSaveBtn();
+  try{
+    setStatus('Menyimpan...');
+    let res;
+    try{res=await apiCall('save',{data:Object.assign({},data,{baseUpdated:base})});}
+    catch(err){alert('Gagal menyimpan ke Sheets.\n'+err.message);return false;}
+    if(res&&res.conflict){
+      const pesan=res.deleted
+        ?'Perumahan "'+data.nama+'" sudah DIHAPUS pengguna lain saat Anda mengeditnya.\n\nOK = simpan lagi sebagai data baru.\nBatal = batalkan penyimpanan.'
+        :'Perumahan "'+data.nama+'" sudah diubah oleh '+((res.current&&res.current.diubah_oleh)||'pengguna lain')+((res.current&&res.current.updated_at)?' pada '+fmtWaktu(res.current.updated_at):'')+' setelah Anda membukanya.\n\nOK = TIMPA dengan isian Anda (perubahan orang itu akan hilang).\nBatal = jangan simpan; data terbaru dimuat ulang supaya bisa dilihat dulu.';
+      if(!confirm(pesan)){
+        await loadEntries();closeForm();
+        alert('Data terbaru sudah dimuat. Buka lagi perumahan itu untuk melihat perubahan terbaru, lalu edit ulang.');
+        return false;
+      }
+      try{res=await apiCall('save',{data:Object.assign({},data,{force:true})});}
+      catch(err){alert('Gagal menyimpan ke Sheets.\n'+err.message);return false;}
+    }
+    if(!res||!res.ok){alert('Gagal menyimpan ke Sheets.\n'+((res&&res.error)||''));return false;}
+    await loadEntries();
+    return true;
+  }finally{sedangKerja=false;updateSaveBtn();setStatus('');}
+}
+document.getElementById('formSave').addEventListener('click',async()=>{
+  if(sedangKerja)return;
+  if(uploadsInProgress>0){alert('Tunggu unggahan dokumen selesai dulu.');return;}
+  const nama=document.getElementById('f_nama').value.trim();
+  if(!nama){alert('Nama perumahan wajib diisi.');return;}
+  const id=editId||uid();
+  const namaLama=editId&&entries[editId]?entries[editId].nama:null;
+  const adaDok=docTotalCount(cleanDocs(pendingDocs))>0;
+  if(!editId||normName(namaLama)!==normName(nama)){
+    const kembar=Object.keys(entries).find(k=>k!==editId&&normName(entries[k].nama)===normName(nama));
+    if(kembar&&!confirm('Sudah ada perumahan bernama "'+entries[kembar].nama+'" di daftar'+((entries[kembar].geometri&&entries[kembar].geometri.length)?' (sudah punya lokasi di peta)':' (belum punya lokasi di peta)')+'.\n\nKalau ini perumahan yang sama, jangan disimpan sebagai data baru: tutup form ini, lalu tandai lokasinya lagi dan pilih perumahan itu di langkah "Lokasi ini untuk perumahan apa?".\n\nTetap simpan sebagai perumahan baru?'))return;
+  }
+  const data={id,nama};
+  FIELDS.forEach(f=>{data[f.id]=document.getElementById('f_'+f.id).value;});
+  data.jumlah_unit=Number(data.jumlah_unit)||0;
+  data.luas=data.luas===''?'':(Number(data.luas)||'');
+  data.luas_psu=data.luas_psu===''?'':(Number(data.luas_psu)||'');
+  if(pendingGeo){data.tipe=pendingGeo.tipe;data.geometri=pendingGeo.geometri;}
+  else if(editId){data.tipe=entries[editId].tipe||'';data.geometri=entries[editId].geometri||null;}
+  else{data.tipe='';data.geometri=null;}
+  data.dokumen=cleanDocs(pendingDocs);
+  data.updated_at=new Date().toISOString();
+  data.diubah_oleh=PETUGAS;
+  if(useRemote){
+    if(!await simpanKeServer(data,formBase))return;
+  }else{
+    entries[id]=data;persistLocal();renderAll();
+  }
+  closeForm();
+  if(namaLama&&namaLama!==nama&&adaDok)alert('Nama perumahan diubah ("'+namaLama+'" → "'+nama+'").\n\nFile dokumennya di Google Drive masih ada di folder dengan nama lama. Buka ⚙ Pengaturan > Rapikan Folder Dokumen supaya file dipindahkan ke folder dengan nama baru.');
+});
+
+document.getElementById('searchInput').addEventListener('input',e=>{searchTerm=e.target.value.toLowerCase().trim();searchRaw=e.target.value.trim();renderAll();});
+document.getElementById('filterStatus').addEventListener('change',e=>{filterStatus=e.target.value;renderAll();});
+document.getElementById('filterCek').addEventListener('change',e=>{filterCek=e.target.value;renderAll();});
+
+// Daftar id yang lolos pencarian + filter (lalu diurutkan kalau ada kolom urutan). Dipakai tabel, peta, cetak, dan ekspor.
+function filteredIds(){
+  let ids=Object.keys(entries).filter(id=>{
+    const d=entries[id];
+    if(searchTerm){
+      const files=DOC_CATS.flatMap(c=>docFiles(d,c)).map(f=>[f.name,f.nomor,f.tentang].join(' ')).join(' ');
+      const hay=[d.nama,d.developer,d.nib,d.alamat,d.tipe_rumah,d.nphd,d.bast,d.imb_pbg,d.no_kkpr,files].join(' ').toLowerCase();
+      if(!hay.includes(searchTerm))return false;
+    }
+    if(filterStatus==='(kosong)'){if(d.status_penyerahan)return false;}
+    else if(filterStatus&&(d.status_penyerahan||'')!==filterStatus)return false;
+    if(filterCek==='noloc'&&d.geometri&&d.geometri.length)return false;
+    if(filterCek==='nofile_any'&&!DOC_CATS.some(c=>needsFile(d,c)&&!docFiles(d,c).length))return false;
+    if(filterCek==='sudah_no_bast'&&!(d.status_penyerahan==='Sudah Penyerahan'&&isBlankDocText(docText(d,'bast'))))return false;
+    if(filterCek.indexOf('nofile_')===0&&filterCek!=='nofile_any'&&docFiles(d,filterCek.slice(7)).length)return false;
+    return true;
+  });
+  if(sortKey){
+    const dir=sortDir==='desc'?-1:1;
+    const nilai=id=>{
+      const d=entries[id];
+      if(sortKey==='jumlah_unit')return Number(d.jumlah_unit)||0;
+      if(sortKey==='luas')return Number(d.luas)||(d.tipe==='poligon'&&d.geometri&&d.geometri.length>=3?polygonAreaM2(d.geometri):0);
+      return String(d[sortKey]||'').toLowerCase();
+    };
+    ids=ids.slice().sort((a,b)=>{
+      const va=nilai(a),vb=nilai(b),ka=(va===''||va===0),kb=(vb===''||vb===0);
+      if(ka!==kb)return ka?1:-1;
+      if(ka)return 0;
+      return(typeof va==='number'?va-vb:String(va).localeCompare(String(vb),'id',{numeric:true}))*dir;
+    });
+  }
+  return ids;
+}
+const KOLOM_URUT=['nama','developer','jumlah_unit','status_penyerahan','luas'];
+function updateSortHeaders(){KOLOM_URUT.forEach(k=>{const th=document.getElementById('th_'+k);if(th)th.dataset.dir=(sortKey===k?sortDir:'');});}
+document.getElementById('theadMain').addEventListener('click',e=>{
+  const k=e.target.dataset&&e.target.dataset.sort;
+  if(!k)return;
+  if(sortKey!==k){sortKey=k;sortDir='asc';}
+  else if(sortDir==='asc')sortDir='desc';
+  else{sortKey='';sortDir='asc';}
+  renderAll();
+});
+
+// ===== Peta: warna menurut keterangan penyerahan, label nama, legenda, popup rincian =====
+const WARNA_STATUS={'Sudah Penyerahan':'#2F7D51','Proses Penyerahan':'#D9A21B','Masuk Permohonan':'#E08A1E','Tahap Pembangunan':'#3B82C4','Belum Penyerahan':'#C0392B'};
+const WARNA_KOSONG='#7A8B89';
+function warnaStatus(s){return WARNA_STATUS[s]||WARNA_KOSONG;}
+function agregarLegenda(){
+  const c=L.control({position:'bottomleft'});
+  c.onAdd=()=>{
+    const div=L.DomUtil.create('div','maplegend');
+    div.innerHTML='<b>Keterangan penyerahan</b>'+Object.keys(WARNA_STATUS).map(s=>`<div><i style="background:${WARNA_STATUS[s]}"></i>${s}</div>`).join('')+`<div><i style="background:${WARNA_KOSONG}"></i>Belum diisi</div>`;
+    return div;
+  };
+  c.addTo(map);
+}
+function perbaruiLabelPeta(){map.getContainer().classList.toggle('show-labels',map.getZoom()>=15);}
+function popupHtml(id){
+  const d=entries[id];
+  if(!d)return '';
+  const fu=folderUrlOf(d);
+  return '<div class="pop"><div class="popname">'+escapeHtml(d.nama)+'</div>'
+    +(d.developer?'<div class="popmeta">'+escapeHtml(d.developer)+'</div>':'')
+    +'<div class="popmeta">'+statusBadge(d.status_penyerahan)+(d.jumlah_unit?' · '+escapeHtml(d.jumlah_unit)+' unit':'')+'</div>'
+    +'<div class="popmeta">'+escapeHtml(kelengkapanText(d))+'</div>'
+    +'<div class="popbtns"><button type="button" data-pop="edit">✏ Edit data</button><button type="button" class="ghost" data-pop="loc">📍 Ubah lokasi</button>'
+    +(fu?'<a class="folderlink" href="'+escapeHtml(safeUrl(fu))+'" target="_blank" rel="noopener" title="Buka folder Google Drive perumahan ini">📁</a>':'')+'</div></div>';
+}
+function sambungPopup(popup,id){
+  const el=popup&&popup.getElement?popup.getElement():null;
+  if(!el)return;
+  el.querySelectorAll('[data-pop]').forEach(b=>b.addEventListener('click',()=>aksiPopup(id,b.dataset.pop)));
+}
+function aksiPopup(id,act){
+  map.closePopup();
+  if(act==='edit'){editId=id;pendingGeo=null;openForm();}
+  else if(act==='loc')mulaiUbahLokasi(id);
+}
+function mulaiUbahLokasi(id){
+  const d=entries[id];
+  if(!d)return;
+  if(d.geometri&&d.geometri.length&&!confirm('Perumahan "'+d.nama+'" sudah punya lokasi di peta ('+(d.tipe==='poligon'?'area':'titik')+').\n\nTandai lokasi baru di peta? Lokasi lamanya akan diganti setelah Anda menandai.'))return;
+  attachToId=id;
+  setStatus('Pilih "📍 Tandai Titik" atau "⬡ Tandai Area" di atas, lalu klik di peta untuk menandai lokasi "'+d.nama+'".');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function lihatDiPeta(id){
+  const d=entries[id];
+  if(!d||!d.geometri||!d.geometri.length)return;
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(d.tipe==='poligon'&&d.geometri.length>=3)map.fitBounds(d.geometri,{maxZoom:18,padding:[30,30]});
+  else map.setView(d.geometri[0],17);
+  const l=layerById[id];
+  if(l&&l.openPopup)l.openPopup();
+}
+function tambahLapisPeta(id,d){
+  const col=warnaStatus(d.status_penyerahan),titik=d.tipe==='titik'||d.geometri.length<3;
+  const layer=titik
+    ?L.circleMarker(d.geometri[0],{radius:9,color:'#fff',weight:2,fillColor:col,fillOpacity:.95})
+    :L.polygon(d.geometri,{color:col,weight:2,fillColor:col,fillOpacity:.28});
+  layer.bindTooltip(escapeHtml(d.nama),{permanent:true,direction:titik?'top':'center',className:'maplabel',opacity:1});
+  layer.bindPopup(()=>popupHtml(id),{maxWidth:290});
+  layer.on('popupopen',e=>sambungPopup(e.popup,id));
+  layer.addTo(entryLayer);
+  layerById[id]=layer;
+}
+
+// ===== Ringkasan di atas tabel (bisa diklik untuk menyaring) =====
+function renderSummary(){
+  const el=document.getElementById('summary');
+  const all=Object.values(entries);
+  if(!all.length){el.innerHTML='';return;}
+  const cnt={};let unit=0,tanpaLokasi=0,fileBelum=0,sudahTanpaBast=0;
+  all.forEach(d=>{
+    const s=d.status_penyerahan||'';cnt[s]=(cnt[s]||0)+1;
+    unit+=Number(d.jumlah_unit)||0;
+    if(!(d.geometri&&d.geometri.length))tanpaLokasi++;
+    if(DOC_CATS.some(c=>needsFile(d,c)&&!docFiles(d,c).length))fileBelum++;
+    if(s==='Sudah Penyerahan'&&isBlankDocText(docText(d,'bast')))sudahTanpaBast++;
+  });
+  const chip=(attr,val,label,n,color,on)=>`<button type="button" class="sumchip${on?' on':''}" ${attr}="${escapeHtml(val)}">${color?`<i style="background:${color}"></i>`:''}${label} <b>${fmtNum(n)}</b></button>`;
+  let h=`<span class="sumtotal"><b>${fmtNum(all.length)}</b> perumahan · <b>${fmtNum(unit)}</b> unit rumah</span>`;
+  Object.keys(WARNA_STATUS).forEach(s=>{if(cnt[s])h+=chip('data-fs',s,s,cnt[s],WARNA_STATUS[s],filterStatus===s);});
+  if(cnt[''])h+=chip('data-fs','(kosong)','Keterangan belum diisi',cnt[''],WARNA_KOSONG,filterStatus==='(kosong)');
+  if(tanpaLokasi)h+=chip('data-fc','noloc','📍 Belum ada lokasi',tanpaLokasi,'',filterCek==='noloc');
+  if(fileBelum)h+=chip('data-fc','nofile_any','📎 Nomor ada, file belum diunggah',fileBelum,'',filterCek==='nofile_any');
+  if(sudahTanpaBast&&!(ME&&ME.peran==='pengembang'))h+=chip('data-fc','sudah_no_bast','⚠ Sudah Penyerahan, nomor BAST kosong',sudahTanpaBast,'',filterCek==='sudah_no_bast');
+  if(searchTerm||filterStatus||filterCek)h+='<button type="button" class="sumchip clear" data-clear="1">✕ Hapus semua filter</button>';
+  el.innerHTML=h;
+}
+document.getElementById('summary').addEventListener('click',e=>{
+  const ds=e.target.dataset||{};
+  if(ds.clear){filterStatus='';filterCek='';searchTerm='';searchRaw='';document.getElementById('searchInput').value='';}
+  else if(ds.fs!==undefined)filterStatus=filterStatus===ds.fs?'':ds.fs;
+  else if(ds.fc!==undefined)filterCek=filterCek===ds.fc?'':ds.fc;
+  else return;
+  document.getElementById('filterStatus').value=filterStatus;
+  document.getElementById('filterCek').value=filterCek;
+  renderAll();
+});
+
+function rowHtml(id,d,no){
+  const hasGeo=d.geometri&&d.geometri.length;
+  const locBtn=hasGeo
+    ?`<button data-id="${id}" data-act="goto" title="Tampilkan lokasinya di peta">🎯 Lihat</button><button data-id="${id}" data-act="loc" class="ghost">📍 Ubah lokasi</button>`
+    :`<button data-id="${id}" data-act="loc">📍 Tandai</button>`;
+  const fu=folderUrlOf(d);
+  const folderBtn=fu?` <a class="folderlink" href="${escapeHtml(safeUrl(fu))}" target="_blank" rel="noopener" title="Buka folder Google Drive perumahan ini (semua file dokumennya)">📁</a>`:'';
+  return `<td class="sticky-col"><span class="muted">${no}.</span> <b>${escapeHtml(d.nama)}</b>${folderBtn}</td>`
+    +`<td>${escapeHtml(d.developer)||'-'}</td>`
+    +`<td class="doctext">${escapeHtml(d.tipe_rumah)||'-'}</td>`
+    +`<td>${d.jumlah_unit?escapeHtml(d.jumlah_unit):'-'}</td>`
+    +`<td>${docCell(d,'nphd')}</td>`
+    +`<td>${docCell(d,'bast')}</td>`
+    +`<td>${docCell(d,'imb_pbg')}</td>`
+    +`<td>${docCell(d,'kkpr')}</td>`
+    +`<td>${docCell(d,'sertifikat')}</td>`
+    +`<td>${statusBadge(d.status_penyerahan)}</td>`
+    +`<td>${luasCell(d)}</td>`
+    +`<td>${escapeHtml(d.jenis_perumahan)||'-'}</td>`
+    +`<td>${d.luas_psu?fmtNum(d.luas_psu):'-'}</td>`
+    +`<td class="doctext">${escapeHtml(d.jenis_psu)||'-'}</td>`
+    +`<td class="doctext">${escapeHtml(tlText(d.timeline_penyerahan))||'-'}</td>`
+    +`<td class="no-print">${locBtn}<button data-id="${id}" data-act="edit">Edit</button><button data-id="${id}" data-act="del" class="danger">Hapus</button></td>`;
+}
+function renderAll(){
+  entryLayer.clearLayers();layerById={};
+  const tbody=document.getElementById('tbody');
+  tbody.innerHTML='';
+  const allIds=Object.keys(entries);
+  const ids=filteredIds();
+  const filtering=!!(searchTerm||filterStatus||filterCek);
+  document.getElementById('emptyMsg').textContent=filtering?'Tidak ada perumahan yang cocok dengan pencarian/filter.':'Belum ada data. Klik "Tandai Titik"/"Tandai Area" di peta, atau "Impor Excel" untuk memuat data rekap.';
+  document.getElementById('emptyMsg').style.display=ids.length?'none':'block';
+  document.getElementById('tableWrap').style.display=ids.length?'block':'none';
+  const sumber=useRemote?'tersambung ke Google Sheets'+(lastLoad?' · diperbarui '+new Date(lastLoad).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):''):'tersimpan di browser ini';
+  document.getElementById('countText').textContent=(filtering?(ids.length+' dari '+allIds.length):allIds.length)+' perumahan tercatat · '+sumber;
+  renderSummary();updateSortHeaders();
+  ids.forEach(id=>{const d=entries[id];if(d.geometri&&d.geometri.length)tambahLapisPeta(id,d);});   // peta ikut pencarian/filter
+  const noOf={};allIds.forEach((id,i)=>{noOf[id]=i+1;});
+  ids.forEach(id=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=rowHtml(id,entries[id],noOf[id]);
+    tbody.appendChild(tr);
+  });
+}
+document.getElementById('tbody').addEventListener('click',async e=>{
+  const id=e.target.dataset&&e.target.dataset.id,act=e.target.dataset&&e.target.dataset.act;
+  if(!id||!entries[id])return;
+  if(act==='edit'){editId=id;pendingGeo=null;openForm();}
+  else if(act==='loc')mulaiUbahLokasi(id);
+  else if(act==='goto')lihatDiPeta(id);
+  else if(act==='del')await hapusPerumahan(id);
+});
+async function hapusPerumahan(id){
+  if(sedangKerja)return;
+  const d=entries[id];
+  if(!confirm('Hapus data "'+d.nama+'"?\n\n'+(useRemote?'Salinan datanya disimpan di sheet "Sampah" pada Google Sheet (bisa dikembalikan). ':'')+'File dokumen di Google Drive tidak ikut dihapus.'))return;
+  if(useRemote){
+    sedangKerja=true;
+    try{
+      setStatus('Menghapus...');
+      const res=await apiCall('delete',{id});
+      if(!res||!res.ok)alert('Gagal menghapus di Sheets.\n'+((res&&res.error)||''));
+    }catch(err){alert('Gagal menghapus di Sheets.\n'+err.message);}
+    finally{sedangKerja=false;setStatus('');}
+    await loadEntries();
+  }else{delete entries[id];persistLocal();renderAll();}
+}
+
+// ===== Tandai posisi sekarang (GPS), muat ulang, panduan, tombol Esc, muat ulang otomatis =====
+document.getElementById('btnGpsMark').addEventListener('click',()=>{
+  if(!navigator.geolocation){alert('Perangkat tidak mendukung GPS/geolokasi.');return;}
+  setStatus('Mengambil posisi GPS…');
+  navigator.geolocation.getCurrentPosition(pos=>{
+    setStatus('');
+    const ll=[pos.coords.latitude,pos.coords.longitude];
+    map.setView(ll,18);
+    if(attachToId)attachLocation(attachToId,'titik',[ll]);
+    else askWhichPerumahan({tipe:'titik',geometri:[ll],akurasi:pos.coords.accuracy});
+  },()=>{setStatus('');alert('Tidak bisa mengambil posisi. Pastikan GPS dan izin lokasi aktif.');},{enableHighAccuracy:true,timeout:15000});
+});
+document.getElementById('btnRefresh').addEventListener('click',async()=>{
+  if(!useRemote){alert('Tombol ini untuk mode tersambung ke Google Sheets. Di mode lokal, data hanya ada di browser ini.');return;}
+  if(sedangKerja)return;
+  await loadEntries();
+});
+document.getElementById('btnHelp').addEventListener('click',()=>{document.getElementById('helpModal').style.display='flex';});
+document.getElementById('helpClose').addEventListener('click',()=>{document.getElementById('helpModal').style.display='none';});
+if(document.addEventListener)document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  const buka=id=>document.getElementById(id).style.display==='flex';
+  if(buka('exportModal'))document.getElementById('exportModal').style.display='none';
+  else if(buka('pickModal')){pickGeo=null;document.getElementById('pickModal').style.display='none';}
+  else if(buka('helpModal'))document.getElementById('helpModal').style.display='none';
+  else if(buka('userModal'))document.getElementById('userModal').style.display='none';
+  else if(buka('pwModal'))document.getElementById('pwModal').style.display='none';
+  else if(buka('setupModal'))document.getElementById('setupModal').style.display='none';
+  else if(buka('formModal'))batalForm();
+});
+function adaOverlayTerbuka(){return['formModal','pickModal','exportModal','setupModal','helpModal','loginModal','userModal','pwModal'].some(id=>document.getElementById(id).style.display==='flex');}
+async function autoRefresh(){
+  if(!useRemote||!TOKEN||sedangKerja||adaOverlayTerbuka()||mode||attachToId)return;
+  if(document.visibilityState==='hidden')return;
+  if(Date.now()-lastLoad<90000)return;
+  await loadEntries({silent:true});
+}
+setInterval(autoRefresh,30000);
+if(document.addEventListener)document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')autoRefresh();});
+document.getElementById('appFooter').textContent='Peta Pendataan Perumahan · aplikasi v'+VERSI_APP+' · Dinas PERKIM Kabupaten Karimun';
+// ===== Ekspor Excel / cetak PDF dengan kolom pilihan =====
+let exportPrefs=null,exportFmt='xlsx',searchRaw='';
+const INSTANSI='Dinas Perumahan Rakyat, Kawasan Permukiman dan Pertamanan — Kabupaten Karimun';
+const lokasiTxt=d=>(d.geometri&&d.geometri.length)?(d.tipe==='poligon'?'Area':'Titik'):'Belum';
+const luasPeta=d=>(d.tipe==='poligon'&&d.geometri&&d.geometri.length>=3)?Math.round(polygonAreaM2(d.geometri)):'';
+function dokumenLines(d){
+  const out=[];
+  DOC_CATS.forEach(c=>docFiles(d,c).forEach(f=>{
+    const det=[f.nomor&&('No. '+f.nomor),f.tanggal&&fmtTanggal(f.tanggal)].filter(Boolean).join(', ');
+    out.push(DOC_LABELS[c]+': '+(f.tentang||f.name||'(tanpa nama)')+(det?' ('+det+')':''));
+  }));
+  return out;
+}
+function kelengkapanText(d){
+  return DOC_CATS.map(c=>DOC_LABELS[c]+' '+(docFiles(d,c).length?'✓':(needsFile(d,c)?'✗':'–'))).join(' · ');
+}
+// Daftar kolom yang bisa dipilih. Urutan di file/cetakan selalu mengikuti urutan daftar ini.
+// label = judul kolom (di Excel & cetakan); val = isi untuk Excel; txt (opsional) = isi untuk cetakan (HTML aman).
+const EXPORT_COLS=[
+  {k:'no',label:'No',grp:'utama',val:(d,no)=>no},
+  {k:'developer',label:'Nama Pengembang',grp:'utama',val:d=>d.developer||''},
+  {k:'nama',label:'Nama Perumahan',grp:'utama',val:d=>d.nama||''},
+  {k:'tipe_rumah',label:'Tipe Rumah',grp:'utama',val:d=>d.tipe_rumah||''},
+  {k:'jumlah_unit',label:'Jumlah Rumah (Unit)',grp:'utama',val:d=>d.jumlah_unit||''},
+  {k:'nphd',label:'NPHD',grp:'utama',val:d=>d.nphd||''},
+  {k:'bast',label:'BAST',grp:'utama',val:d=>d.bast||''},
+  {k:'imb_pbg',label:'IMB/PBG',grp:'utama',val:d=>d.imb_pbg||''},
+  {k:'no_kkpr',label:'NO KKPR/IZIN LOKASI',grp:'utama',val:d=>d.no_kkpr||''},
+  {k:'status_penyerahan',label:'KETERANGAN',grp:'utama',val:d=>d.status_penyerahan||''},
+  {k:'luas',label:'LUAS (m2)',grp:'utama',val:d=>d.luas||'',txt:d=>{const m=Number(d.luas);if(m>0)return fmtNum(m);const a=luasPeta(d);return a?'~'+fmtNum(a):'-';}},
+  {k:'nib',label:'NIB',grp:'tambahan',val:d=>d.nib||''},
+  {k:'alamat',label:'Alamat',grp:'tambahan',val:d=>d.alamat||''},
+  {k:'status_sertifikat',label:'Status Sertifikat',grp:'tambahan',val:d=>d.status_sertifikat||''},
+  {k:'psu_jalan',label:'Kondisi Jalan',grp:'tambahan',val:d=>d.psu_jalan||''},
+  {k:'psu_drainase',label:'Kondisi Drainase',grp:'tambahan',val:d=>d.psu_drainase||''},
+  {k:'psu_rth',label:'Kondisi RTH',grp:'tambahan',val:d=>d.psu_rth||''},
+  {k:'psu_pju',label:'Kondisi PJU',grp:'tambahan',val:d=>d.psu_pju||''},
+  {k:'lokasi',label:'Lokasi di Peta',grp:'tambahan',val:lokasiTxt},
+  {k:'luas_peta',label:'Luas dari Peta (m2)',grp:'tambahan',val:luasPeta,txt:d=>{const a=luasPeta(d);return a?fmtNum(a):'-';}},
+  ...DOC_CATS.map(c=>({k:'file_'+c,label:'File '+DOC_LABELS[c],grp:'tambahan',val:d=>docFiles(d,c).length})),
+  {k:'kelengkapan',label:'Kelengkapan File',grp:'tambahan',val:kelengkapanText},
+  {k:'dokumen',label:'Dokumen yang Diunggah',grp:'tambahan',val:d=>dokumenLines(d).join('\n'),txt:d=>{const l=dokumenLines(d);return l.length?l.map(escapeHtml).join('<br>'):'-';}},
+  {k:'folder',label:'Folder Drive',grp:'tambahan',excelOnly:true,val:d=>folderUrlOf(d)},
+  {k:'catatan',label:'Catatan',grp:'tambahan',val:d=>d.catatan||''},
+  {k:'diubah_oleh',label:'Terakhir Diubah Oleh',grp:'tambahan',val:d=>d.diubah_oleh||''},
+  {k:'updated_at',label:'Terakhir Diubah',grp:'tambahan',val:d=>d.updated_at?fmtWaktu(d.updated_at):''}
+];
+// Lebar relatif tiap kolom di kertas (kolom nomor sempit, kolom nomor dokumen lebar, dst.).
+EXPORT_COLS.push(
+  {k:'jenis_perumahan',label:'Jenis Perumahan',grp:'tambahan',val:d=>d.jenis_perumahan||''},
+  {k:'luas_psu',label:'Luas PSU yang Diserahkan (m²)',grp:'tambahan',val:d=>d.luas_psu||''},
+  {k:'jenis_psu',label:'Jenis PSU yang Diserahkan',grp:'tambahan',val:d=>d.jenis_psu||''},
+  {k:'timeline_penyerahan',label:'Time Line Penyerahan',grp:'tambahan',val:d=>tlText(d.timeline_penyerahan)},
+  {k:'pemilik',label:'Akun Pengembang',grp:'tambahan',val:d=>d.pemilik||''});
+const EXPORT_COLS_ALL=EXPORT_COLS.slice();
+const COL_W={no:.4,developer:1.3,nama:1.4,tipe_rumah:1.6,jumlah_unit:.7,nphd:1.9,bast:1.9,imb_pbg:1.7,no_kkpr:1.4,status_penyerahan:1.1,luas:.8,nib:1.2,alamat:1.6,status_sertifikat:1.1,psu_jalan:.9,psu_drainase:.9,psu_rth:.9,psu_pju:.9,lokasi:.8,luas_peta:.9,kelengkapan:2,dokumen:2.6,catatan:1.8,diubah_oleh:1.2,updated_at:1.3};
+Object.assign(COL_W,{jenis_perumahan:.9,luas_psu:.9,jenis_psu:1.5,timeline_penyerahan:1.6,pemilik:1});
+function colWeight(c){return c.k.indexOf('file_')===0?.6:(COL_W[c.k]||1);}
+function printFontPx(n){return n<=6?11:n<=9?10:n<=12?9:n<=16?8:n<=20?7:6;}
+const KOLOM_CETAK_MAKS=12;
+function colTxt(c,d,no){
+  if(c.txt)return c.txt(d,no);
+  const v=c.val(d,no);
+  return(v===''||v==null)?'-':escapeHtml(String(v));
+}
+const PRESET_KOLOM={
+  all:fmt=>EXPORT_COLS.filter(c=>!(fmt==='pdf'&&c.excelOnly)).map(c=>c.k),
+  main:()=>EXPORT_COLS.filter(c=>c.grp==='utama').map(c=>c.k),
+  nphdbast:()=>['nama','nphd','bast'],
+  none:()=>[]
+};
+// Pilihan kolom diingat terpisah untuk Excel dan untuk cetak. Bawaan: Excel = semua kolom, cetak = kolom utama.
+const EXPORT_PREF_KEY='gis_export_prefs_v1';
+function defaultCols(fmt){return fmt==='xlsx'?PRESET_KOLOM.all('xlsx'):PRESET_KOLOM.main();}
+function loadExportPrefs(){
+  let p={};
+  try{p=JSON.parse(localStorage.getItem(EXPORT_PREF_KEY)||'{}')||{};}catch(_){p={};}
+  const valid=new Set(EXPORT_COLS.map(c=>c.k));
+  const pick=fmt=>{const a=Array.isArray(p[fmt])?p[fmt].filter(k=>valid.has(k)):[];return a.length?a:defaultCols(fmt);};
+  return{xlsx:pick('xlsx'),pdf:pick('pdf'),orient:['portrait','landscape'].includes(p.orient)?p.orient:'auto',docSheet:p.docSheet!==false};
+}
+function saveExportPrefs(){try{localStorage.setItem(EXPORT_PREF_KEY,JSON.stringify(exportPrefs));}catch(_){}}
+function filterDesc(){
+  const parts=[];
+  if(searchRaw)parts.push('Pencarian: "'+searchRaw+'"');
+  if(filterStatus)parts.push('Keterangan: '+filterStatus);
+  if(filterCek){
+    const sel=document.getElementById('filterCek');
+    const t=sel&&sel.selectedOptions&&sel.selectedOptions[0]?sel.selectedOptions[0].textContent:filterCek;
+    parts.push('Filter: '+t);
+  }
+  return parts.join(' · ');
+}
+function openExport(fmt){
+  exportPrefs=loadExportPrefs();
+  exportFmt=fmt;
+  document.getElementById('exportOrient').value=exportPrefs.orient;
+  document.getElementById('exportDocSheet').checked=exportPrefs.docSheet;
+  renderExportModal();
+  document.getElementById('exportModal').style.display='flex';
+}
+function updateExportWarn(){
+  const n=exportPrefs[exportFmt].filter(k=>EXPORT_COLS.some(c=>c.k===k&&!(exportFmt==='pdf'&&c.excelOnly))).length;
+  document.getElementById('exportWarn').textContent=(exportFmt==='pdf'&&n>KOLOM_CETAK_MAKS)?'⚠ '+n+' kolom dipilih — di kertas A4 cetakannya akan sangat padat dengan huruf kecil. Sebaiknya pilih sekitar '+KOLOM_CETAK_MAKS+' kolom atau kurang; selebihnya lebih enak dilihat di Excel.':'';
+}
+function renderExportModal(){
+  const fmt=exportFmt,sel=new Set(exportPrefs[fmt]);
+  document.getElementById('exportFmt_'+fmt).checked=true;
+  const box=c=>`<label class="chk"><input type="checkbox" data-k="${c.k}"${sel.has(c.k)?' checked':''}> ${escapeHtml(c.label)}</label>`;
+  const cols=EXPORT_COLS.filter(c=>!(fmt==='pdf'&&c.excelOnly));
+  document.getElementById('exportCols').innerHTML=
+    '<div class="exp-grp">Kolom utama (sama dengan file Excel rekap)</div><div class="exp-cols">'+cols.filter(c=>c.grp==='utama').map(box).join('')+'</div>'+
+    '<div class="exp-grp">Kolom tambahan</div><div class="exp-cols">'+cols.filter(c=>c.grp==='tambahan').map(box).join('')+'</div>';
+  document.getElementById('exportPdfOpts').style.display=fmt==='pdf'?'block':'none';
+  document.getElementById('exportDocSheetRow').style.display=fmt==='xlsx'?'flex':'none';
+  document.getElementById('exportGo').textContent=fmt==='xlsx'?'⬇ Unduh Excel':'🖨 Cetak / Simpan PDF';
+  updateExportWarn();
+  const total=Object.keys(entries).length,n=filteredIds().length,fd=filterDesc();
+  document.getElementById('exportInfo').textContent=!total?'Belum ada data.':(fd?`Akan memuat ${n} dari ${total} perumahan sesuai pencarian/filter di tabel (${fd}). Kosongkan pencarian/filter di tabel kalau ingin semuanya.`:`Akan memuat semua ${total} perumahan. Mau sebagian saja? Gunakan pencarian/filter di atas tabel dulu.`);
+}
+document.getElementById('btnExportExcel').addEventListener('click',()=>openExport('xlsx'));
+document.getElementById('btnExportPdf').addEventListener('click',()=>openExport('pdf'));
+document.getElementById('exportFmtBox').addEventListener('change',e=>{
+  if(!e.target||e.target.name!=='exportFmt')return;
+  exportFmt=e.target.value==='pdf'?'pdf':'xlsx';
+  renderExportModal();
+});
+document.getElementById('exportPresets').addEventListener('click',e=>{
+  const p=e.target.dataset&&e.target.dataset.preset;
+  if(!p||!PRESET_KOLOM[p])return;
+  exportPrefs[exportFmt]=PRESET_KOLOM[p](exportFmt);
+  renderExportModal();
+});
+document.getElementById('exportCols').addEventListener('change',e=>{
+  const k=e.target.dataset&&e.target.dataset.k;
+  if(!k)return;
+  const set=new Set(exportPrefs[exportFmt]);
+  if(e.target.checked)set.add(k);else set.delete(k);
+  exportPrefs[exportFmt]=[...set];
+  updateExportWarn();
+});
+document.getElementById('exportCancel').addEventListener('click',()=>{document.getElementById('exportModal').style.display='none';});
+document.getElementById('exportGo').addEventListener('click',()=>{
+  const keys=new Set(exportPrefs[exportFmt]);
+  const cols=EXPORT_COLS.filter(c=>keys.has(c.k)&&!(exportFmt==='pdf'&&c.excelOnly));
+  if(!cols.length){alert('Pilih minimal satu kolom dulu.');return;}
+  const ids=filteredIds();
+  if(!ids.length){alert('Tidak ada data untuk '+(exportFmt==='xlsx'?'diekspor':'dicetak')+'. Kosongkan pencarian/filter di tabel kalau ingin semuanya.');return;}
+  const ori=document.getElementById('exportOrient').value;
+  exportPrefs.orient=['portrait','landscape'].includes(ori)?ori:'auto';
+  exportPrefs.docSheet=!!document.getElementById('exportDocSheet').checked;
+  saveExportPrefs();
+  document.getElementById('exportModal').style.display='none';
+  if(exportFmt==='xlsx')doExportExcel(cols,ids,exportPrefs.docSheet);
+  else doPrint(cols,ids,document.getElementById('exportTitle').value.trim()||'Daftar Perumahan',exportPrefs.orient);
+});
+function doExportExcel(cols,ids,withDocSheet){
+  const allIds=Object.keys(entries);
+  const rows=ids.map(id=>{
+    const d=entries[id],no=allIds.indexOf(id)+1,row={};
+    cols.forEach(c=>{row[c.label]=c.val(d,no);});
+    return row;
+  });
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),'Perumahan');
+  if(withDocSheet){
+    const docs=[];
+    ids.forEach(id=>{
+      const d=entries[id],no=allIds.indexOf(id)+1;
+      DOC_CATS.forEach(c=>docFiles(d,c).forEach(f=>docs.push({'No':no,'Nama Perumahan':d.nama||'','Jenis Dokumen':DOC_LABELS[c],'Tentang / Perihal':f.tentang||'','Nomor':f.nomor||'','Tanggal':f.tanggal||'','Nama File':f.name||'','Link':f.url||'','Folder Perumahan':f.folderUrl||''})));
+    });
+    if(docs.length)XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(docs),'Dokumen');
+  }
+  XLSX.writeFile(wb,'data-perumahan-karimun.xlsx');
+}
+function doPrint(cols,ids,title,orient){
+  const allIds=Object.keys(entries);
+  const head='<tr>'+cols.map(c=>'<th>'+escapeHtml(c.label)+'</th>').join('')+'</tr>';
+  const tw=cols.reduce((s,c)=>s+colWeight(c),0);
+  const colgroup='<colgroup>'+cols.map(c=>'<col style="width:'+(colWeight(c)/tw*100).toFixed(2)+'%">').join('')+'</colgroup>';
+  const body=ids.map(id=>{
+    const d=entries[id],no=allIds.indexOf(id)+1;
+    return '<tr>'+cols.map(c=>'<td>'+colTxt(c,d,no)+'</td>').join('')+'</tr>';
+  }).join('');
+  const meta=[INSTANSI,'Dicetak '+new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}),ids.length+(ids.length<allIds.length?' dari '+allIds.length:'')+' perumahan'];
+  const fd=filterDesc();
+  if(fd)meta.push(fd);
+  document.getElementById('printArea').innerHTML=`<h1>${escapeHtml(title)}</h1><p class="pmeta">${meta.map(escapeHtml).join(' · ')}</p><table class="ptable" style="font-size:${printFontPx(cols.length)}px">${colgroup}<thead>${head}</thead><tbody>${body}</tbody></table>`;
+  const land=orient==='landscape'||(orient!=='portrait'&&cols.length>5);
+  let st=document.getElementById('printPageStyle');
+  if(!st){st=document.createElement('style');st.id='printPageStyle';document.head.appendChild(st);}
+  st.textContent='@page{size:A4 '+(land?'landscape':'portrait')+';margin:10mm;}';
+  document.body.classList.add('printing-custom');
+  setTimeout(()=>window.print(),80);
+}
+if(window.addEventListener)window.addEventListener('afterprint',()=>{
+  document.body.classList.remove('printing-custom');
+  const a=document.getElementById('printArea');if(a)a.innerHTML='';
+  const st=document.getElementById('printPageStyle');if(st)st.textContent='';
+});
+
+// ===== Impor dari file Excel rekap =====
+const STATUS_MAP={'belum penyerahan':'Belum Penyerahan','belum menyerahkan':'Belum Penyerahan','proses penyerahan':'Proses Penyerahan','sudah penyerahan':'Sudah Penyerahan','masuk permohonan':'Masuk Permohonan','sudah masuk permohonan':'Masuk Permohonan','tahap pembangunan':'Tahap Pembangunan'};
+function normStatus(v){const c=String(v||'').trim().toLowerCase();if(!c)return '';return STATUS_MAP[c]||String(v).trim();}
+function firstNonEmpty(vals){for(const v of vals){const c=String(v==null?'':v).trim();if(c&&c!=='-')return c;}return '';}
+// Gabungkan isi sel antar-baris dalam satu perumahan tanpa ada yang hilang. Teks yang terpotong ke baris
+// berikutnya ("... Tanggal 11 Oktober 2016") disambung dengan spasi; nomor berbeda dipisah " | ".
+function joinDistinct(vals){
+  const out=[],seen=new Set();
+  vals.forEach(v=>{
+    const c=String(v==null?'':v).trim();
+    if(!c||c==='-'||seen.has(c))return;
+    seen.add(c);
+    if(out.length&&/^(tanggal|tgl)\b/i.test(c))out[out.length-1]+=' '+c;
+    else out.push(c);
+  });
+  return out.join(' | ');
+}
+const IMPORT_KEYS=['developer','tipe_rumah','jumlah_unit','nphd','bast','imb_pbg','no_kkpr','status_penyerahan'];
+
+document.getElementById('btnImport').addEventListener('click',()=>document.getElementById('importFile').click());
+document.getElementById('importFile').addEventListener('change',async e=>{
+  const file=e.target.files[0];
+  e.target.value='';
+  if(!file)return;
+  setStatus('Membaca file Excel...');
+  try{
+    const buf=await file.arrayBuffer();
+    const wb=XLSX.read(buf,{type:'array'});
+    const ws=wb.Sheets[wb.SheetNames[0]];
+    const range=XLSX.utils.decode_range(ws['!ref']);
+    const nRows=range.e.r+1,nCols=range.e.c+1;
+    const grid=Array.from({length:nRows},()=>Array(nCols).fill(''));
+    for(let R=range.s.r;R<=range.e.r;R++)for(let C=range.s.c;C<=range.e.c;C++){
+      const cell=ws[XLSX.utils.encode_cell({r:R,c:C})];
+      grid[R][C]=cell?(cell.v!==undefined?cell.v:''):'';
+    }
+    (ws['!merges']||[]).forEach(m=>{
+      const val=grid[m.s.r][m.s.c];
+      for(let R=m.s.r;R<=m.e.r;R++)for(let C=m.s.c;C<=m.e.c;C++)grid[R][C]=val;
+    });
+    const wanted={no:'no',developer:'nama pengembang',nama:'nama perumahan',tipe:'tipe rumah',unit:'jumlah rumah',nphd:'nphd',bast:'bast',imb:'imb/pbg',kkpr:'kkpr',ket:'keterangan'};
+    let headerRow=-1,cols={};
+    for(let R=0;R<nRows;R++){
+      const rowText=grid[R].map(v=>String(v).toLowerCase().trim());
+      if(rowText.some(t=>t.includes('nama perumahan'))){
+        headerRow=R;
+        rowText.forEach((t,C)=>{for(const k in wanted){if(cols[k]===undefined&&t.includes(wanted[k]))cols[k]=C;}});
+        break;
+      }
+    }
+    if(headerRow===-1)throw new Error('Kolom "Nama Perumahan" tidak ditemukan. Pastikan file sesuai format rekap KKPR.');
+
+    const groups=[];let current=null;
+    for(let R=headerRow+1;R<nRows;R++){
+      const noStr=String(cols.no!==undefined?grid[R][cols.no]:'').trim();
+      if(!/^\d+$/.test(noStr))continue;
+      if(!current||current.no!==noStr){current={no:noStr,rows:[]};groups.push(current);}
+      current.rows.push(R);
+    }
+    const records=groups.map(g=>{
+      const rows=g.rows;
+      const developer=firstNonEmpty(rows.map(r=>cols.developer!==undefined?grid[r][cols.developer]:''));
+      const nama=firstNonEmpty(rows.map(r=>cols.nama!==undefined?grid[r][cols.nama]:''));
+      let tipeParts=[],totalUnit=0;
+      rows.forEach(r=>{
+        const tipe=String(cols.tipe!==undefined?(grid[r][cols.tipe]||''):'').trim();
+        const unitRaw=cols.unit!==undefined?grid[r][cols.unit]:'';
+        const unit=String(unitRaw==null?'':unitRaw).trim();
+        if(tipe&&tipe!=='-')tipeParts.push(unit&&unit!=='-'?`${tipe} (${unit} unit)`:tipe);
+        const n=parseFloat(unit);if(!isNaN(n))totalUnit+=n;
+      });
+      return{
+        nama,developer,tipe_rumah:tipeParts.join(', '),jumlah_unit:totalUnit,
+        nphd:firstNonEmpty(rows.map(r=>cols.nphd!==undefined?grid[r][cols.nphd]:'')),
+        bast:firstNonEmpty(rows.map(r=>cols.bast!==undefined?grid[r][cols.bast]:'')),
+        imb_pbg:joinDistinct(rows.map(r=>cols.imb!==undefined?grid[r][cols.imb]:'')),
+        no_kkpr:firstNonEmpty(rows.map(r=>cols.kkpr!==undefined?grid[r][cols.kkpr]:'')),
+        status_penyerahan:normStatus(firstNonEmpty(rows.map(r=>cols.ket!==undefined?grid[r][cols.ket]:'')))
+      };
+    }).filter(r=>r.nama);
+
+    if(!records.length)throw new Error('Tidak ada baris data yang terbaca dari file ini.');
+    setStatus('');
+    const existingNames=new Set(Object.values(entries).map(x=>normName(x.nama)));
+    const dupCount=records.filter(r=>existingNames.has(normName(r.nama))).length;
+    if(!confirm(`Ditemukan ${records.length} data perumahan di file ini (${records.length-dupCount} baru, ${dupCount} namanya sudah ada di daftar).\n\nData baru ditambahkan TANPA lokasi peta — tandai belakangan lewat tombol "📍 Tandai" di tabel.\n\nLanjutkan impor?`))return;
+    let importMode='skip';
+    if(dupCount>0&&confirm(`${dupCount} perumahan di Excel namanya sudah ada di daftar.\n\nOK = PERBARUI isinya dari Excel: pengembang, tipe rumah, unit, NPHD, BAST, IMB/PBG, KKPR, dan keterangan. Lokasi peta, dokumen yang sudah diunggah, NIB, alamat, luas, kondisi PSU, dan catatan TIDAK ditimpa.\n\nBatal = lewati yang sudah ada (tidak diubah).`))importMode='update';
+
+    records.forEach(r=>{r.id=uid();r.tipe='';r.geometri=null;r.dokumen={};r.updated_at=new Date().toISOString();r.diubah_oleh=PETUGAS;});
+    const ringkas=(a,u,s)=>`${a} data baru ditambahkan, ${u} diperbarui, ${s} dilewati.`;
+
+    if(useRemote){
+      setStatus(`Mengimpor ${records.length} data ke Google Sheets...`);
+      try{
+        const res=await apiCall('bulkSave',{records,mode:importMode});
+        if(!res.ok)throw new Error(res.error||'');
+        setStatus('');
+        await loadEntries();
+        const lama=(importMode==='update'&&res.updated===undefined)?'\n\nCatatan: Apps Script di Google masih versi lama, jadi data yang sudah ada belum diperbarui. Tempel Code.gs terbaru lalu Deploy > Manage deployments > New version, kemudian impor ulang.':'';
+        alert('Impor selesai. '+ringkas(res.added,res.updated||0,res.skipped)+lama);
+      }catch(err){setStatus('');alert('Gagal mengimpor ke Sheets.\n'+err.message);}
+    }else{
+      const byName={};Object.values(entries).forEach(x=>{byName[normName(x.nama)]=x;});
+      let added=0,updated=0,skipped=0;
+      records.forEach(r=>{
+        const key=normName(r.nama),ex=byName[key];
+        if(ex){
+          if(importMode==='update'){IMPORT_KEYS.forEach(k=>{if(r[k]!==undefined)ex[k]=r[k];});ex.updated_at=r.updated_at;ex.diubah_oleh=PETUGAS;updated++;}
+          else skipped++;
+          return;
+        }
+        entries[r.id]=r;byName[key]=r;added++;
+      });
+      persistLocal();renderAll();
+      alert('Impor selesai (mode lokal). '+ringkas(added,updated,skipped));
+    }
+  }catch(err){
+    setStatus('');
+    alert('Gagal membaca file Excel.\n'+err.message);
+  }
+});
+
+// ===== Login & peran =====
+const ADM_COLS=['nphd','bast','diubah_oleh','updated_at','pemilik','file_nphd','file_bast','catatan'];
+function terapkanPeran(){
+  const dev=useRemote&&!!ME&&ME.peran==='pengembang',adm=!useRemote||(!!ME&&ME.peran==='admin');
+  document.body.classList.toggle('peran-dev',dev);
+  const tampil=(id,v)=>{const e=document.getElementById(id);if(e)e.style.display=v?'':'none';};
+  tampil('btnImport',adm);tampil('setupRapikan',adm);tampil('btnUsers',useRemote&&adm&&!!ME);tampil('btnPass',useRemote&&!!ME);tampil('btnLogout',useRemote&&!!ME);
+  document.getElementById('whoami').textContent=(useRemote&&ME)?'👤 '+ME.nama+' ('+(ME.peran==='admin'?'Admin':'Pengembang')+')':'';
+  ['bast','nphd','status_penyerahan','catatan','pemilik'].forEach(k=>{
+    const el=document.getElementById('f_'+k);if(!el)return;
+    const sembunyi=k==='pemilik'?!(useRemote&&adm):dev;
+    const lab=el.closest('label');if(lab)lab.style.display=sembunyi?'none':'';
+    const nx=lab&&lab.nextElementSibling;if(nx&&nx.classList&&nx.classList.contains('docfield'))nx.style.display=sembunyi?'none':'';
+  });
+  document.querySelectorAll('#filterCek option').forEach(o=>{if(['nofile_nphd','nofile_bast','sudah_no_bast'].indexOf(o.value)>=0)o.hidden=dev;});
+  document.querySelectorAll('[data-preset="nphdbast"]').forEach(e=>{e.style.display=dev?'none':'';});
+  document.querySelectorAll('.docfile-input').forEach(i=>{i.accept=dev?'application/pdf,image/*':'';});
+  EXPORT_COLS.length=0;EXPORT_COLS_ALL.filter(c=>!dev||ADM_COLS.indexOf(c.k)<0).forEach(c=>EXPORT_COLS.push(c));
+}
+function tampilLogin(msg,baik){const le=document.getElementById('loginErr');le.style.color=baik?'#0F6B5C':'#C0392B';le.textContent=msg||'';document.getElementById('loginModal').style.display='flex';setTimeout(()=>document.getElementById('loginUser').focus(),50);}
+function sesiBerakhir(msg){
+  TOKEN='';ME=null;localStorage.removeItem('GIS_TOKEN');localStorage.removeItem('GIS_ME');entries={};lastSig='';
+  ['formModal','pickModal','exportModal','userModal','pwModal'].forEach(id=>{document.getElementById(id).style.display='none';});
+  terapkanPeran();renderAll();tampilLogin(msg);
+}
+async function prosesLogin(){
+  const u=document.getElementById('loginUser').value.trim(),p=document.getElementById('loginPass').value,err=document.getElementById('loginErr'),btn=document.getElementById('loginGo');
+  if(!u||!p){err.textContent='Isi username dan sandi.';return;}
+  btn.disabled=true;err.textContent='⏳ Memeriksa…';
+  try{
+    const r=await apiCall('login',{username:u,sandi:p});
+    if(r.belumVerifikasi){err.textContent='';kodeSandi=p;bukaKode('verifikasi',r.email,'Email Anda belum diverifikasi. Klik "Kirim kode" bila belum menerima kodenya, lalu masukkan kodenya di bawah.');return;}
+    if(!r.ok){err.textContent=/Aksi tidak dikenal/.test(r.error||'')?'Script Apps Script Anda belum diperbarui ke versi 11. Tempel Code.gs terbaru lalu Deploy > Manage deployments > New version.':(r.error||'Gagal masuk.');return;}
+    TOKEN=r.token;ME={username:r.username,nama:r.nama,peran:r.peran};
+    localStorage.setItem('GIS_TOKEN',TOKEN);localStorage.setItem('GIS_ME',JSON.stringify(ME));
+    document.getElementById('loginPass').value='';document.getElementById('loginModal').style.display='none';
+    terapkanPeran();await loadEntries();
+  }catch(e){err.textContent=e.message;}
+  finally{btn.disabled=false;}
+}
+document.getElementById('loginGo').addEventListener('click',prosesLogin);
+document.getElementById('loginPass').addEventListener('keydown',e=>{if(e.key==='Enter')prosesLogin();});
+document.getElementById('btnLogout').addEventListener('click',async()=>{
+  if(!confirm('Keluar dari akun ini?'))return;
+  try{await apiCall('logout');}catch(e){}
+  sesiBerakhir('');
+});
+document.getElementById('btnPass').addEventListener('click',()=>{['pw_lama','pw_baru','pw_baru2'].forEach(i=>{document.getElementById(i).value='';});document.getElementById('pwMsg').textContent='';document.getElementById('pwModal').style.display='flex';});
+document.getElementById('pwCancel').addEventListener('click',()=>{document.getElementById('pwModal').style.display='none';});
+document.getElementById('pwSave').addEventListener('click',async()=>{
+  const g=i=>document.getElementById(i).value,m=document.getElementById('pwMsg');
+  if(g('pw_baru')!==g('pw_baru2')){m.textContent='Sandi baru dan pengulangannya tidak sama.';return;}
+  m.textContent='⏳ Menyimpan…';
+  try{const r=await apiCall('gantiSandi',{sandiLama:g('pw_lama'),sandiBaru:g('pw_baru')});
+    if(!r.ok){m.textContent=r.error||'Gagal.';return;}
+    document.getElementById('pwModal').style.display='none';alert('Sandi berhasil diganti.');
+  }catch(e){m.textContent=e.message;}
+});
+let daftarUser=[];
+async function muatUser(){
+  const el=document.getElementById('userList');el.textContent='⏳ Memuat…';
+  try{const r=await apiCall('userList');if(!r.ok){el.textContent=r.error||'Gagal memuat.';return;}daftarUser=r.data;
+    el.innerHTML='<table class="utable"><tr><th>Username</th><th>Nama / perusahaan</th><th>Peran</th><th>Status</th><th></th></tr>'+daftarUser.map(u=>`<tr><td>${escapeHtml(u.username)}</td><td>${escapeHtml(u.nama)}</td><td>${u.peran==='admin'?'Admin':'Pengembang'}</td><td>${u.aktif?'Aktif':'<b>Nonaktif</b>'}${u.terverifikasi===false?' · <i>belum verifikasi</i>':''}</td><td><button class="ghost" data-uact="edit" data-u="${escapeHtml(u.username)}">Edit</button> <button class="ghost" data-uact="toggle" data-u="${escapeHtml(u.username)}">${u.aktif?'Nonaktifkan':'Aktifkan'}</button></td></tr>`).join('')+'</table>';
+  }catch(e){el.textContent=e.message;}
+}
+function kosongkanFormUser(){['u_username','u_nama','u_sandi'].forEach(i=>{document.getElementById(i).value='';});document.getElementById('u_username').disabled=false;}
+document.getElementById('btnUsers').addEventListener('click',()=>{kosongkanFormUser();document.getElementById('userMsg').textContent='';document.getElementById('userModal').style.display='flex';muatUser();});
+document.getElementById('userClose').addEventListener('click',()=>{document.getElementById('userModal').style.display='none';});
+async function simpanUser(d){
+  const m=document.getElementById('userMsg');m.textContent='⏳ Menyimpan…';
+  try{const r=await apiCall('userSave',{data:d});
+    m.textContent=r.ok?(r.dibuat?'Akun dibuat. Berikan username & sandi awal itu ke penggunanya.':'Akun diperbarui.'):(r.error||'Gagal.');
+    if(r.ok){kosongkanFormUser();muatUser();}
+  }catch(e){m.textContent=e.message;}
+}
+document.getElementById('userSave').addEventListener('click',()=>{
+  const g=i=>document.getElementById(i).value.trim(),lama=daftarUser.find(u=>u.username===g('u_username').toLowerCase());
+  simpanUser({username:g('u_username'),nama:g('u_nama'),peran:document.getElementById('u_peran').value,sandi:document.getElementById('u_sandi').value,aktif:lama?lama.aktif:true});
+});
+document.getElementById('userList').addEventListener('click',e=>{
+  const b=e.target.closest?e.target.closest('button[data-uact]'):null;if(!b)return;
+  const u=daftarUser.find(x=>x.username===b.dataset.u);if(!u)return;
+  if(b.dataset.uact==='edit'){
+    document.getElementById('u_username').value=u.username;document.getElementById('u_username').disabled=true;document.getElementById('u_nama').value=u.nama;document.getElementById('u_peran').value=u.peran;document.getElementById('u_sandi').value='';
+    document.getElementById('userMsg').textContent='Mengedit akun '+u.username+'. Kosongkan sandi bila tidak ingin menggantinya.';
+  }else simpanUser({username:u.username,nama:u.nama,peran:u.peran,aktif:!u.aktif});
+});
+
+let kodeMode='verifikasi',kodeSandi='';
+function bukaKode(mode,email,info){
+  kodeMode=mode;['loginModal','regModal'].forEach(i=>{document.getElementById(i).style.display='none';});
+  document.getElementById('kodeJudul').textContent=mode==='reset'?'Lupa Sandi':'Verifikasi Email';
+  document.getElementById('kodeInfo').textContent=info||(mode==='reset'?'Masukkan email akun Anda dan klik "Kirim kode". Lalu isi kode dari email dan sandi baru.':'');
+  document.getElementById('kode_email').value=email||'';document.getElementById('kode_in').value='';document.getElementById('kode_baru').value='';
+  document.getElementById('kodeBaruRow').style.display=mode==='reset'?'':'none';
+  document.getElementById('kodeMsg').textContent='';document.getElementById('kodeModal').style.display='flex';
+}
+document.getElementById('goDaftar').addEventListener('click',()=>{['reg_nama','reg_email','reg_telp','reg_sandi','reg_sandi2'].forEach(i=>{document.getElementById(i).value='';});document.getElementById('regMsg').textContent='';document.getElementById('loginModal').style.display='none';document.getElementById('regModal').style.display='flex';});
+document.getElementById('goLupa').addEventListener('click',()=>bukaKode('reset',document.getElementById('loginUser').value.trim(),''));
+document.getElementById('regCancel').addEventListener('click',()=>{document.getElementById('regModal').style.display='none';tampilLogin('');});
+document.getElementById('kodeCancel').addEventListener('click',()=>{document.getElementById('kodeModal').style.display='none';kodeSandi='';tampilLogin('');});
+document.getElementById('regGo').addEventListener('click',async()=>{
+  const g=i=>document.getElementById(i).value,m=document.getElementById('regMsg'),btn=document.getElementById('regGo');
+  if(g('reg_sandi')!==g('reg_sandi2')){m.textContent='Sandi dan pengulangannya tidak sama.';return;}
+  btn.disabled=true;m.textContent='⏳ Mendaftar…';
+  try{const r=await apiCall('daftar',{nama:g('reg_nama').trim(),email:g('reg_email').trim(),telepon:g('reg_telp').trim(),sandi:g('reg_sandi')});
+    if(!r.ok){m.textContent=/Aksi tidak dikenal/.test(r.error||'')?'Script Apps Script belum diperbarui ke versi 11.':(r.error||'Gagal mendaftar.');return;}
+    kodeSandi=g('reg_sandi');bukaKode('verifikasi',g('reg_email').trim().toLowerCase(),'Kode verifikasi 6 digit sudah dikirim ke email Anda (cek juga folder Spam). Masukkan kodenya di bawah.');
+  }catch(e){m.textContent=e.message;}finally{btn.disabled=false;}
+});
+document.getElementById('kodeSend').addEventListener('click',async()=>{
+  const m=document.getElementById('kodeMsg');m.style.color='';m.textContent='⏳ Mengirim…';
+  try{const r=await apiCall('kirimKode',{email:document.getElementById('kode_email').value.trim(),tujuan:kodeMode});
+    m.textContent=r.ok?'Jika email terdaftar, kode sudah dikirim (cek juga folder Spam).':(r.error||'Gagal.');
+  }catch(e){m.textContent=e.message;}
+});
+document.getElementById('kodeOk').addEventListener('click',async()=>{
+  const g=i=>document.getElementById(i).value.trim(),m=document.getElementById('kodeMsg');m.style.color='#C0392B';m.textContent='⏳ Memeriksa…';
+  try{
+    if(kodeMode==='reset'){
+      const r=await apiCall('resetSandi',{email:g('kode_email'),kode:g('kode_in'),sandiBaru:document.getElementById('kode_baru').value});
+      if(!r.ok){m.textContent=r.error||'Gagal.';return;}
+      document.getElementById('kodeModal').style.display='none';tampilLogin('Sandi berhasil diganti. Silakan masuk dengan sandi baru.',true);document.getElementById('loginUser').value=g('kode_email');
+    }else{
+      const r=await apiCall('verifikasi',{email:g('kode_email'),kode:g('kode_in')});
+      if(!r.ok){m.textContent=r.error||'Gagal.';return;}
+      document.getElementById('kodeModal').style.display='none';
+      if(kodeSandi){document.getElementById('loginUser').value=g('kode_email');document.getElementById('loginPass').value=kodeSandi;kodeSandi='';tampilLogin('');await prosesLogin();}
+      else tampilLogin('Email terverifikasi. Silakan masuk.',true);
+    }
+  }catch(e){m.textContent=e.message;}
+});
+let notifLihat=null;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(()=>{t.style.display='none';},9000);}
+function perbaruiNotif(){
+  const b=document.getElementById('btnNotif');
+  if(!(useRemote&&ME&&ME.peran==='admin')){b.style.display='none';notifLihat=null;return;}
+  const a=Object.values(entries).filter(d=>d.status_penyerahan==='Masuk Permohonan'&&d.pemilik);
+  b.style.display=a.length?'':'none';b.textContent='🔔 '+a.length+' permohonan masuk';
+  if(notifLihat){const baru=a.filter(d=>!notifLihat.has(d.id));if(baru.length)toast('🔔 Permohonan baru masuk: '+baru.slice(0,3).map(d=>d.nama).join(', '));}
+  notifLihat=new Set(a.map(d=>d.id));
+}
+document.getElementById('btnNotif').addEventListener('click',()=>{filterStatus='Masuk Permohonan';document.getElementById('filterStatus').value=filterStatus;renderAll();document.getElementById('dataSection').scrollIntoView();});
+const _renderAll=renderAll;renderAll=function(){_renderAll();perbaruiNotif();};
+document.getElementById('btnAddNew').addEventListener('click',()=>{editId=null;pendingGeo=null;openForm();});
+initMap();buildFormFields();terapkanPeran();
+document.getElementById('tlBox').addEventListener('input',tlSync);
+document.getElementById('tlBox').addEventListener('click',e=>{const b=e.target.closest?e.target.closest('[data-tldel]'):null;if(!b)return;b.parentNode.remove();tlSync();});
+document.getElementById('tlAdd').addEventListener('click',()=>{tlSync();const a=tlParse(document.getElementById('f_timeline_penyerahan').value);a.push({tahap:'Tahap '+(a.length+1),tanggal:'',ket:''});document.getElementById('f_timeline_penyerahan').value=JSON.stringify(a);tlRender();});
+if(API_URL){if(TOKEN&&ME)loadEntries();else{renderAll();tampilLogin('');}}else{renderAll();openSetup();}
+</script>
+</body>
+</html>
