@@ -403,7 +403,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 const STORAGE_KEY='gis_perumahan_karimun_v1';
-const DEFAULT_API_URL='';  // opsional: admin bisa mengisi URL Web App di sini sebelum membagikan file ini ke pengembang
+const DEFAULT_API_URL='https://script.google.com/macros/s/AKfycbxXKnlop1_VyVF32cDBStVbUi3qpA5yxNoBJ7fuN_y7CDK45A_E52T3nrr2EnzF3s31uw/exec';  // URL Web App Apps Script (otomatis dipakai; pengguna tidak perlu mengisi apa pun)
 let API_URL=localStorage.getItem('API_URL')||DEFAULT_API_URL;
 let useRemote=!!API_URL;
 const FIELDS=[
@@ -439,7 +439,7 @@ let map,entryLayer,mode=null,tempPoints=[],tempPolyline=null,pendingGeo=null,edi
 let KODE=localStorage.getItem('GIS_KODE')||'',PETUGAS=localStorage.getItem('GIS_PETUGAS')||'';
 let TOKEN=localStorage.getItem('GIS_TOKEN')||'',ME=null;try{ME=JSON.parse(localStorage.getItem('GIS_ME')||'null');}catch(e){ME=null;}
 let sedangKerja=false,formBase='',formSnapshot='',lastLoad=0,lastSig='',layerById={},sortKey='',sortDir='asc';
-const VERSI_APP='3.1';
+const VERSI_APP='3.2';
 function fmtWaktu(iso){const d=new Date(iso);return isNaN(d)?String(iso||''):d.toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});}
 function escapeHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function uid(){return 'p_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);}
@@ -747,7 +747,7 @@ document.getElementById('setupTest').addEventListener('click',async()=>{
     const parts=['✓ Terhubung ke Google Sheets'+(j.spreadsheet?' "'+escapeHtml(j.spreadsheet)+'"':'')+' · versi script '+escapeHtml(j.versi)];
     if(j.folder&&j.folder.ok)parts.push('✓ Folder dokumen: "'+escapeHtml(j.folder.nama)+'" ('+escapeHtml(j.folder.mode)+') — bisa ditulisi. <a href="'+escapeHtml(j.folder.url)+'" target="_blank" rel="noopener">Buka folder</a>');
     else parts.push('✗ Folder dokumen BELUM bisa dipakai ('+escapeHtml((j.folder&&j.folder.mode)||'')+'):<br>'+escapeHtml((j.folder&&j.folder.error)||'penyebab tidak diketahui'));
-    if(Number(j.versi)<11)parts.push('⚠ Script Anda masih versi '+escapeHtml(j.versi)+'. Fitur baru (daftar akun & unggah dokumen pengembang, notifikasi email) butuh Code.gs versi 11: tempel Code.gs terbaru lalu Deploy > Manage deployments > New version.');
+    if(Number(j.versi)<12)parts.push('⚠ Script Anda masih versi '+escapeHtml(j.versi)+'. Fitur baru (daftar akun & unggah dokumen pengembang, notifikasi email) butuh Code.gs versi 12: tempel Code.gs terbaru lalu Deploy > Manage deployments > New version.');
     if(j.aksesKode!==undefined){
       parts.push(j.aksesKode?'🔒 Kode akses aktif: hanya perangkat yang mengisi kode yang benar yang bisa membaca/mengubah data.':'⚠ Kode akses belum dipakai: siapa pun yang tahu URL Web App bisa membaca dan mengubah data. Disarankan mengisi KODE_AKSES di Code.gs (opsional).');
       parts.push(j.berbagiPublik?'ℹ File yang diunggah bisa dibuka siapa saja yang memegang link-nya (ubah di Code.gs: FILE_BISA_DIBUKA_DENGAN_LINK).':'🔒 File yang diunggah hanya bisa dibuka orang yang punya akses ke folder Drive.');
@@ -1637,7 +1637,7 @@ function terapkanPeran(){
   const dev=useRemote&&!!ME&&ME.peran==='pengembang',adm=!useRemote||(!!ME&&ME.peran==='admin');
   document.body.classList.toggle('peran-dev',dev);
   const tampil=(id,v)=>{const e=document.getElementById(id);if(e)e.style.display=v?'':'none';};
-  tampil('btnImport',adm);tampil('setupRapikan',adm);tampil('btnUsers',useRemote&&adm&&!!ME);tampil('btnPass',useRemote&&!!ME);tampil('btnLogout',useRemote&&!!ME);
+  tampil('btnImport',adm);tampil('setupRapikan',adm);tampil('btnSettings',!dev);tampil('btnUsers',useRemote&&adm&&!!ME);tampil('btnPass',useRemote&&!!ME);tampil('btnLogout',useRemote&&!!ME);
   document.getElementById('whoami').textContent=(useRemote&&ME)?'👤 '+ME.nama+' ('+(ME.peran==='admin'?'Admin':'Pengembang')+')':'';
   ['bast','nphd','status_penyerahan','catatan','pemilik'].forEach(k=>{
     const el=document.getElementById('f_'+k);if(!el)return;
@@ -1663,7 +1663,7 @@ async function prosesLogin(){
   try{
     const r=await apiCall('login',{username:u,sandi:p});
     if(r.belumVerifikasi){err.textContent='';kodeSandi=p;bukaKode('verifikasi',r.email,'Email Anda belum diverifikasi. Klik "Kirim kode" bila belum menerima kodenya, lalu masukkan kodenya di bawah.');return;}
-    if(!r.ok){err.textContent=/Aksi tidak dikenal/.test(r.error||'')?'Script Apps Script Anda belum diperbarui ke versi 11. Tempel Code.gs terbaru lalu Deploy > Manage deployments > New version.':(r.error||'Gagal masuk.');return;}
+    if(!r.ok){err.textContent=/Aksi tidak dikenal/.test(r.error||'')?'Script Apps Script Anda belum diperbarui ke versi 12. Tempel Code.gs terbaru lalu Deploy > Manage deployments > New version.':(r.error||'Gagal masuk.');return;}
     TOKEN=r.token;ME={username:r.username,nama:r.nama,peran:r.peran};
     localStorage.setItem('GIS_TOKEN',TOKEN);localStorage.setItem('GIS_ME',JSON.stringify(ME));
     document.getElementById('loginPass').value='';document.getElementById('loginModal').style.display='none';
@@ -1737,7 +1737,7 @@ document.getElementById('regGo').addEventListener('click',async()=>{
   if(g('reg_sandi')!==g('reg_sandi2')){m.textContent='Sandi dan pengulangannya tidak sama.';return;}
   btn.disabled=true;m.textContent='⏳ Mendaftar…';
   try{const r=await apiCall('daftar',{nama:g('reg_nama').trim(),email:g('reg_email').trim(),telepon:g('reg_telp').trim(),sandi:g('reg_sandi')});
-    if(!r.ok){m.textContent=/Aksi tidak dikenal/.test(r.error||'')?'Script Apps Script belum diperbarui ke versi 11.':(r.error||'Gagal mendaftar.');return;}
+    if(!r.ok){m.textContent=/Aksi tidak dikenal/.test(r.error||'')?'Script Apps Script belum diperbarui ke versi 12.':(r.error||'Gagal mendaftar.');return;}
     kodeSandi=g('reg_sandi');bukaKode('verifikasi',g('reg_email').trim().toLowerCase(),'Kode verifikasi 6 digit sudah dikirim ke email Anda (cek juga folder Spam). Masukkan kodenya di bawah.');
   }catch(e){m.textContent=e.message;}finally{btn.disabled=false;}
 });
