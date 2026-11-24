@@ -1,12 +1,15 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Peta Pendataan Perumahan — Dinas PERKIM Karimun</title>
+<title>ASET PSU DISPERKIM</title>
+<meta name="theme-color" content="#1F5FBF">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231F5FBF%27/%3E%3Cpath d=%27M7 15 16 7l9 8M10 14v10h12V14M14 24v-6h4v6%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <style>
-  :root{--bg:#F4F7F6;--surface:#FFFFFF;--text:#16302D;--text-soft:#5C7572;--primary:#0E6660;--primary-dark:#094D48;--border:#D7E2E0;--good:#2F7D51;--warn:#B97A2A;--bad:#A8402A;--radius:8px;--input-bg:#FFFFFF;--input-border:#AFC4C0;--link:#0E6660;}
+  :root{--bg:#F3F6FB;--surface:#FFFFFF;--text:#14233D;--text-soft:#5A6B85;--primary:#1F5FBF;--primary-dark:#164A99;--border:#D9E2F0;--good:#2F7D51;--warn:#B97A2A;--bad:#A8402A;--radius:8px;--input-bg:#FFFFFF;--input-border:#B7C5DC;--link:#1F5FBF;}
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1E1C;--surface:#16302D;--text:#E7F0EE;--text-soft:#9FB8B4;--border:#274541;--input-bg:#20403B;--input-border:#457A71;--good:#5BC088;--warn:#E0A94F;--bad:#E58B73;--link:#6FD6CA;}}
   *{box-sizing:border-box;}
   body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
@@ -151,39 +154,248 @@
   @media (max-width:560px){header,#toolbar,#dataSection{padding-left:14px;padding-right:14px;}}
   .leaflet-control-layers{background:var(--surface)!important;color:var(--text)!important;border-radius:6px!important;}
   .leaflet-control-layers-toggle{filter:none;}
-  @media (prefers-color-scheme:dark){.leaflet-control-layers-toggle{filter:invert(1);}}
+  @media (min-width:99999px){.leaflet-control-layers-toggle{filter:invert(1);}}
   body.peran-dev #dataTable th:nth-child(5),body.peran-dev #dataTable td:nth-child(5),body.peran-dev #dataTable th:nth-child(6),body.peran-dev #dataTable td:nth-child(6){display:none;}
   body.peran-dev [data-act="del"]{display:none!important;}
   .tlbox{margin:-4px 0 6px;}.tlrow{display:grid;grid-template-columns:1.1fr 1fr 1.6fr auto;gap:6px;margin-bottom:6px;align-items:center;}.tlrow input{margin:0;}
-  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0F6B5C;color:#fff;padding:10px 16px;border-radius:8px;font-size:.9rem;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:3000;display:none;max-width:90vw;}
-  .authlinks{display:flex;justify-content:space-between;font-size:.82rem;margin-top:12px;}.authlinks a{color:#0F6B5C;cursor:pointer;text-decoration:underline;}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1F5FBF;color:#fff;padding:10px 16px;border-radius:8px;font-size:.9rem;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:3000;display:none;max-width:90vw;}
+  .authlinks{display:flex;justify-content:space-between;font-size:.82rem;margin-top:12px;}.authlinks a{color:#1F5FBF;cursor:pointer;text-decoration:underline;}
   #whoami{font-size:.82rem;color:var(--text-soft);align-self:center;margin-left:4px;}
   #loginModal{z-index:2000;}
   .utable{width:100%;border-collapse:collapse;font-size:.82rem;margin:6px 0 12px;}.utable th,.utable td{padding:5px 6px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle;}
+/* ===== v4: sistem tampilan baru ===== */
+:root{--accent:#E8A33D;--primary-soft:#E8F0FD;--shadow:0 1px 2px rgba(16,32,64,.06),0 8px 24px rgba(16,32,64,.08);--r:12px;--r-lg:16px;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--primary-soft:#173A36;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);}}
+body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased;}
+button{border-radius:10px;font-weight:500;transition:background .15s,border-color .15s,box-shadow .15s;}
+button:hover:not(:disabled){border-color:var(--primary);}
+button.primary:hover:not(:disabled){background:var(--primary-dark);}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--primary);outline-offset:2px;}
+button.block{width:100%;padding:12px 16px;font-size:1rem;}
+button.big{padding:13px 22px;font-size:1rem;border-radius:12px;}
+/* --- bilah atas --- */
+.topbar{position:sticky;top:0;z-index:1100;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 24px;background:var(--surface);border-bottom:1px solid var(--border);}
+.brand{display:flex;align-items:center;gap:11px;min-width:0;}
+.logo{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--primary);color:#fff;flex:none;}
+.brand-t b{display:block;font-size:1.02rem;letter-spacing:.01em;}
+.brand-t small{display:block;color:var(--text-soft);font-size:.72rem;line-height:1.25;max-width:52ch;}
+.top-actions{display:flex;align-items:center;gap:8px;}
+.iconbtn{border:none;background:transparent;display:flex;align-items:center;gap:6px;padding:8px 10px;color:var(--text-soft);}
+.iconbtn:hover:not(:disabled){background:var(--bg);}
+.notifpill{background:#FFF4DC;border-color:var(--accent);color:#7A4B00;border-radius:99px;font-weight:600;padding:7px 14px;}
+.usermenu{position:relative;}
+.userbtn{display:flex;align-items:center;gap:9px;padding:4px 12px 4px 4px;border-radius:99px;background:var(--surface);}
+.avatar{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--primary);color:#fff;font-weight:700;flex:none;}
+.um-txt{text-align:left;line-height:1.15;}.um-txt b{display:block;font-size:.86rem;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.um-txt small{color:var(--text-soft);font-size:.72rem;}
+.chev{color:var(--text-soft);font-size:.8rem;}
+.menu{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:6px;z-index:1200;}
+.menuitem{display:block;width:100%;text-align:left;border:none;background:transparent;padding:10px 12px;border-radius:9px;}
+.menuitem:hover:not(:disabled){background:var(--bg);}.menuitem.danger{color:var(--bad);}
+@media (max-width:700px){.brand-t small,.um-txt,.iconbtn span,.chev{display:none;}.topbar{padding:8px 14px;}.userbtn{padding:3px;}}
+/* --- area admin --- */
+#adminArea{max-width:1700px;margin:0 auto;}
+.actionbar{display:flex;flex-wrap:wrap;gap:10px 6px;align-items:center;padding:12px 24px;background:var(--surface);border-bottom:1px solid var(--border);}
+.agroup{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-right:16px;margin-right:8px;border-right:1px solid var(--border);}
+.agroup+.agroup{border-right:none;}
+.glabel{font-size:.64rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-soft);font-weight:700;margin-right:2px;}
+#mapStatus{padding-left:2px;}
+#map{border-bottom:1px solid var(--border);}
+#dataSection{padding:22px 24px 48px;}
+.table-wrap{border-radius:var(--r);box-shadow:var(--shadow);}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;}
+tbody tr:hover td{background:rgba(31,95,191,.045);}
+tbody tr:hover td.sticky-col{background:var(--surface);}
+/* --- layar masuk --- */
+#authScreen{position:fixed;inset:0;z-index:5000;display:none;background:var(--surface);}
+.auth-brand{flex:1 1 46%;position:relative;overflow:hidden;color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:center;gap:18px;background:linear-gradient(155deg,#0F3A85 0%,#1F5FBF 48%,#1B9BB0 100%);}
+.auth-brand::before,.auth-brand::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07);}
+.auth-brand::before{width:440px;height:440px;right:-150px;top:-130px;}.auth-brand::after{width:300px;height:300px;left:-100px;bottom:-110px;}
+.auth-brand>*{position:relative;z-index:1;}
+.ab-top{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.03em;}
+.logo.big{width:48px;height:48px;background:rgba(255,255,255,.16);}
+.auth-brand h1{font-size:2.2rem;line-height:1.15;margin:8px 0 0;}
+.auth-brand>p{margin:0;max-width:44ch;color:rgba(255,255,255,.86);}
+.ab-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:15px;}
+.ab-list li{display:flex;gap:14px;align-items:flex-start;}
+.ab-list li>span{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.14);font-size:1.2rem;flex:none;}
+.ab-list b{display:block;font-size:.98rem;}.ab-list small{color:rgba(255,255,255,.78);font-size:.85rem;}
+.ab-foot{margin-top:16px;font-size:.78rem;color:rgba(255,255,255,.7);}
+.auth-side{flex:1 1 54%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 24px;overflow-y:auto;background:var(--surface);}
+.am-brand{display:none;align-items:center;gap:10px;font-weight:700;}
+.authpanel{display:none;flex-direction:column;width:100%;max-width:410px;}
+.atabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border-radius:12px;padding:4px;margin-bottom:22px;}
+.atabs button{border:none;background:transparent;padding:10px;border-radius:9px;font-weight:600;color:var(--text-soft);}
+.atabs button.on{background:var(--surface);color:var(--primary);box-shadow:0 1px 4px rgba(0,0,0,.14);}
+.authpanel h2{margin:0 0 4px;font-size:1.5rem;}
+.asub{margin:0 0 20px;color:var(--text-soft);font-size:.92rem;}
+.authpanel label{display:block;font-size:.84rem;font-weight:600;margin-bottom:14px;}
+.authpanel input{display:block;width:100%;margin-top:6px;padding:12px 13px;border:1.5px solid var(--input-border);border-radius:10px;background:var(--input-bg);color:var(--text);font:inherit;font-weight:400;}
+.authpanel input:focus{border-color:var(--primary);outline:3px solid rgba(31,95,191,.2);outline-offset:0;}
+.pwrow{position:relative;}.pwrow input{padding-right:46px;}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-35%);border:none;background:transparent;padding:6px 9px;font-size:1rem;}
+.aerr{min-height:1.3em;font-size:.86rem;margin:-4px 0 10px;color:#C0392B;}
+.authlinks{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.86rem;margin-top:16px;}
+.authlinks a{color:var(--primary);cursor:pointer;text-decoration:none;font-weight:600;}.authlinks a:hover{text-decoration:underline;}
+.arow{display:flex;gap:8px;margin-top:4px;}.arow button{flex:1;padding:11px 12px;}
+@media (max-width:860px){.auth-brand{display:none;}.am-brand{display:flex;}.auth-side{justify-content:flex-start;padding-top:40px;}}
+/* --- portal pengembang --- */
+body.peran-dev #adminArea{display:none!important;}
+body.peran-dev #devHome{display:block!important;}
+#devHome{max-width:1100px;margin:0 auto;padding:26px 24px 56px;}
+.dh-hero{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:26px 28px;border-radius:var(--r-lg);color:#fff;background:linear-gradient(135deg,#164A99,#2F7BDD);box-shadow:var(--shadow);}
+.dh-hero h1{margin:0 0 4px;font-size:1.55rem;}.dh-hero p{margin:0;opacity:.92;}
+.dh-hero button.big{background:#fff;color:var(--primary-dark);border-color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.18);}
+.dh-hero button.big:hover:not(:disabled){background:#EEF4FE;border-color:#fff;}
+.dh-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:18px 0;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow);}
+.stat i{font-style:normal;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;font-size:1.25rem;background:var(--primary-soft);flex:none;}
+.stat b{display:block;font-size:1.55rem;line-height:1.1;}.stat small{color:var(--text-soft);font-size:.8rem;}
+.dh-guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:6px 0 22px;}
+.dh-guide>div{background:var(--surface);border:1px dashed var(--input-border);border-radius:var(--r);padding:16px;}
+.dh-guide span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;font-weight:700;margin-bottom:8px;}
+.dh-guide b{display:block;margin-bottom:2px;}.dh-guide p{margin:0;color:var(--text-soft);font-size:.86rem;}
+.dh-sec{display:flex;justify-content:space-between;align-items:center;margin:10px 0 12px;}.dh-sec h2{margin:0;font-size:1.15rem;}
+.dh-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;}
+.dcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;}
+.dc-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;}
+.dc-top h3{margin:0;font-size:1.05rem;}.dc-top p{margin:2px 0 0;font-size:.82rem;color:var(--text-soft);}
+.stbadge{padding:4px 10px;border-radius:99px;font-size:.76rem;font-weight:600;white-space:nowrap;}
+.st-wait{background:#FFF1D6;color:#8A5A00;}.st-proc{background:#DCEBFF;color:#1B4F9C;}.st-done{background:#DDF3E6;color:#1F6B42;}.st-other{background:var(--bg);color:var(--text-soft);border:1px solid var(--border);}
+.stepper{display:flex;}
+.stepper .s{flex:1;text-align:center;font-size:.72rem;color:var(--text-soft);position:relative;}
+.stepper .s i{display:grid;place-items:center;width:24px;height:24px;margin:0 auto 4px;border-radius:50%;background:var(--bg);border:2px solid var(--border);font-style:normal;font-size:.7rem;font-weight:700;position:relative;z-index:1;}
+.stepper .s::before{content:"";position:absolute;top:11px;left:-50%;width:100%;height:2px;background:var(--border);}
+.stepper .s:first-child::before{display:none;}
+.stepper .s.on i{background:var(--primary);border-color:var(--primary);color:#fff;}.stepper .s.on{color:var(--text);font-weight:600;}
+.stepper .s.done i{background:var(--good);border-color:var(--good);color:#fff;}.stepper .s.done::before,.stepper .s.on::before{background:var(--primary);}
+.dc-note{font-size:.84rem;color:var(--text-soft);margin:0;}
+.dc-prog{display:flex;align-items:center;gap:10px;font-size:.8rem;color:var(--text-soft);}
+.bar{flex:1;height:8px;border-radius:99px;background:var(--bg);overflow:hidden;border:1px solid var(--border);}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),#5AA4F2);border-radius:99px;}
+.dc-todo{margin:0;padding-left:18px;font-size:.82rem;color:var(--warn);}
+.dc-actions{display:flex;gap:8px;margin-top:auto;}.dc-actions button{flex:1;padding:10px;}
+.dc-empty{grid-column:1/-1;text-align:center;padding:38px 20px;background:var(--surface);border:1px dashed var(--input-border);border-radius:var(--r-lg);color:var(--text-soft);}
+/* --- form & wizard --- */
+#formCard{max-width:660px;}
+.wizbar{margin:2px 0 16px;}
+.wizbar ol{display:flex;gap:6px;list-style:none;margin:0 0 10px;padding:0;}
+.wizbar li{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.72rem;color:var(--text-soft);text-align:center;}
+.wizbar li i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--border);font-style:normal;font-weight:700;background:var(--bg);}
+.wizbar li.on{color:var(--text);font-weight:600;}.wizbar li.on i{background:var(--primary);border-color:var(--primary);color:#fff;}
+.wizbar li.done{cursor:pointer;}.wizbar li.done i{background:var(--good);border-color:var(--good);color:#fff;}
+.wizprog{height:4px;border-radius:99px;background:var(--border);overflow:hidden;}.wizprog i{display:block;height:100%;width:0;background:var(--primary);transition:width .25s;}
+.fhint{display:block;font-size:.76rem;font-weight:400;color:var(--text-soft);margin-top:4px;line-height:1.35;}
+.ferr{display:block;font-size:.78rem;color:#C0392B;margin-top:4px;font-weight:500;}
+.invalid{border-color:#C0392B!important;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 14px;}
+.chip{padding:8px 13px;border-radius:99px;border:1.5px solid var(--input-border);background:var(--surface);font-size:.86rem;}
+.chip.on{background:var(--primary);color:#fff;border-color:var(--primary);}
+.banner{padding:10px 13px;border-radius:10px;font-size:.84rem;margin:8px 0 12px;}
+.banner.warn{background:#FFF4DC;color:#7A4B00;}.banner.info{background:var(--primary-soft);color:var(--primary-dark);}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .banner.warn{background:#3B2F12;color:#F0CE86;}:root:not([data-theme="light"]) .banner.info{color:#A8E6DC;}:root:not([data-theme="light"]) .notifpill{background:#3B2F12;color:#F0CE86;}:root:not([data-theme="light"]) .st-wait{background:#3B2F12;color:#F0CE86;}:root:not([data-theme="light"]) .st-proc{background:#14305B;color:#A9CBFF;}:root:not([data-theme="light"]) .st-done{background:#14382A;color:#9BE0B8;}}
+.sumbox{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:12px;}
+.sumrow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:9px 13px;border-bottom:1px solid var(--border);font-size:.86rem;}
+.sumrow:last-child{border-bottom:none;}.sumrow span{color:var(--text-soft);flex:none;}.sumrow b{text-align:right;font-weight:600;word-break:break-word;}
+.sumrow button{padding:3px 10px;font-size:.76rem;}
+#wizSummary{display:none;}
+body.peran-dev #formCard:not(.ro) [data-step="0"]{display:none!important;}
+body.peran-dev #formCard[data-cur="1"]:not(.ro) :is([data-step="2"],[data-step="3"]),body.peran-dev #formCard[data-cur="2"]:not(.ro) :is([data-step="1"],[data-step="3"]),body.peran-dev #formCard[data-cur="3"]:not(.ro) :is([data-step="1"],[data-step="2"]),body.peran-dev #formCard[data-cur="4"]:not(.ro) [data-step]{display:none!important;}
+body.peran-dev #geoLabel{display:none;}
+.ro .docbtns,.ro .doc-upload-label,.ro #tlAdd,.ro [data-tldel],.ro .chips{pointer-events:none;}.ro .doc-upload-label,.ro #tlAdd,.ro [data-tldel]{display:none!important;}
+@media (max-width:640px){#formModal{padding:0;}#formCard{max-width:none;height:100%;max-height:100%;border-radius:0;}}
+@media print{.topbar,#devHome,#authScreen,.actionbar{display:none!important;}body.printing-custom #appShell,body.printing-custom #authScreen{display:none!important;}}
+/* --- pemolesan --- */
+#formActions{position:sticky;bottom:-22px;z-index:5;background:var(--surface);margin:16px -22px 0;padding:12px 22px;border-top:1px solid var(--border);}
+.wizbar li.done i{font-size:0;}.wizbar li.done i::after{content:"✓";font-size:.95rem;}
+body.peran-dev #luasHint{display:none;}
+.actionbar button{padding:7px 11px;font-size:.88rem;}
+.docfield{background:transparent;border:none;padding:0;margin:-4px 0 18px;}
+.modal label.doc-upload-label{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 4px;padding:12px 14px;border:1.5px dashed var(--input-border);border-radius:10px;cursor:pointer;background:var(--surface);color:var(--text);font-weight:500;font-size:.86rem;}
+.modal label.doc-upload-label:hover{border-color:var(--primary);background:var(--primary-soft);}
+.modal label.doc-upload-label::after{content:"Pilih file";background:var(--primary);color:#fff;border-radius:8px;padding:6px 13px;font-size:.78rem;font-weight:600;flex:none;}
+.modal label.doc-upload-label input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;}
+.dh-help{margin-top:26px;padding:14px 18px;border-radius:var(--r);background:var(--primary-soft);color:var(--primary-dark);font-size:.86rem;}
+.dh-help a{color:inherit;font-weight:600;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dh-help{color:#A8E6DC;}}
+@media (max-width:640px){.dh-stats{grid-template-columns:1fr 1fr;gap:10px;}.stat{padding:12px;gap:10px;}.stat i{width:36px;height:36px;font-size:1.05rem;}.stat b{font-size:1.3rem;}.dh-hero{padding:20px;}.dh-hero h1{font-size:1.3rem;}.dh-cards{grid-template-columns:1fr;}}
+
+/* --- tabel admin --- */
+td{padding:10px 10px;}
+td.no-print{white-space:nowrap;min-width:120px;}
+td.no-print button{margin:0 4px 4px 0;padding:4px 9px;font-size:.78rem;}
+tr.newreq td{background:#FFFBEF;}
+tr.newreq td.sticky-col{background:#FFFBEF;box-shadow:inset 3px 0 0 var(--accent);}
+tr.newreq:hover td,tr.newreq:hover td.sticky-col{background:#FFF5DD;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) tr.newreq td,:root:not([data-theme="light"]) tr.newreq td.sticky-col{background:#2A2414;}}
+
+/* --- nama aplikasi / instansi --- */
+.ab-top{align-items:flex-start;}
+.ab-inst{font-size:.74rem;letter-spacing:.05em;line-height:1.35;max-width:36ch;font-weight:600;opacity:.95;padding-top:2px;}
+.auth-brand h1{letter-spacing:.01em;}
+.auth-brand>p{font-size:1.02rem;line-height:1.45;}
+.am-brand{align-items:flex-start;}.am-brand b{display:block;font-size:1.05rem;}
+.am-brand small{display:block;font-weight:500;font-size:.66rem;line-height:1.3;color:var(--text-soft);max-width:300px;margin-top:2px;}
+.brand-t small{letter-spacing:.02em;}
+/* --- penyesuaian layar sempit / mode "situs desktop" --- */
+html.zoomvis .auth-brand,html.zoomvis .auth-side{min-width:0;}
+html.zoomvis .auth-brand{flex-basis:42%;padding:32px 22px;}
+html.zoomvis .auth-brand h1{font-size:1.7rem;}
+html.zoomvis .auth-side{padding:24px 14px;}
+html.zoomvis,html.zoomvis body{max-width:var(--vw);overflow-x:hidden;}
+html.zoomvis #authScreen,html.zoomvis .overlay{right:auto;width:var(--vw);}
+html.zoomvis .topbar{max-width:var(--vw);}
+
 </style>
 </head>
 <body>
-<header>
-  <h1>Peta Pendataan Perumahan</h1>
-  <p>Dinas Perumahan Rakyat, Kawasan Permukiman dan Pertamanan — Kabupaten Karimun</p>
+<div id="appShell">
+<header class="topbar">
+  <div class="brand"><span class="logo"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M6 14.5 16 6l10 8.5M9 13v13h14V13M13.5 26v-7h5v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="brand-t"><b>ASET PSU DISPERKIM</b><small>DINAS PERUMAHAN RAKYAT DAN KAWASAN PERMUKIMAN KABUPATEN KARIMUN</small></div></div>
+  <div class="top-actions">
+    <button id="btnNotif" class="notifpill" style="display:none"></button>
+    <button id="btnHelp" class="iconbtn" title="Panduan">❓<span>Panduan</span></button>
+    <div class="usermenu">
+      <button id="userMenuBtn" class="userbtn" style="display:none"><span id="umAvatar" class="avatar">?</span><span class="um-txt"><b id="umName">—</b><small id="umRole"></small></span><span class="chev">▾</span></button>
+      <div id="userMenu" class="menu" style="display:none">
+        <button id="btnUsers" class="menuitem" style="display:none">👥 Kelola Pengguna</button>
+        <button id="btnSettings" class="menuitem">⚙ Pengaturan</button>
+        <button id="btnPass" class="menuitem" style="display:none">🔑 Ganti Sandi</button>
+        <button id="btnLogout" class="menuitem danger" style="display:none">🚪 Keluar</button>
+      </div>
+    </div>
+  </div>
+  <span id="whoami" style="display:none"></span>
 </header>
-<div id="toolbar">
-  <button id="btnPoint">📍 Tandai Titik</button>
-  <button id="btnPolygon">⬡ Tandai Area</button>
-  <button id="btnFinish" class="primary" style="display:none">✓ Selesai Area</button>
-  <button id="btnCancelMode" class="ghost" style="display:none">✕ Batal</button>
-  <button id="btnLocate" class="ghost">🧭 Lokasi Saya</button>
-  <button id="btnGpsMark" class="ghost">📌 Tandai Posisi Saya</button>
-  <button id="btnAddNew" class="ghost">➕ Perumahan Baru</button>
-  <button id="btnImport" class="ghost">📥 Impor Excel</button>
-  <button id="btnSettings" class="ghost">⚙ Pengaturan</button>
-  <button id="btnRefresh" class="ghost">🔄 Muat Ulang</button>
-  <button id="btnHelp" class="ghost">❓ Panduan</button>
-  <button id="btnUsers" class="ghost" style="display:none">👥 Pengguna</button>
-  <button id="btnPass" class="ghost" style="display:none">🔑 Ganti Sandi</button>
-  <button id="btnLogout" class="ghost" style="display:none">🚪 Keluar</button>
-  <button id="btnNotif" class="ghost" style="display:none;border-color:#D9A21B;font-weight:600"></button>
-  <span id="whoami"></span>
+<main id="mainArea">
+<section id="devHome" style="display:none">
+  <div class="dh-hero">
+    <div><h1 id="dhHello">Selamat datang</h1><p>Ajukan permohonan penyerahan PSU perumahan Anda dan pantau prosesnya di sini.</p></div>
+    <button id="dhNew" class="big">➕ Ajukan Permohonan Baru</button>
+  </div>
+  <div id="dhStats" class="dh-stats"></div>
+  <div id="dhGuide" class="dh-guide">
+    <div><span>1</span><b>Isi data perumahan</b><p>Nama, jumlah unit, luas, jenis PSU, dan rencana penyerahan.</p></div>
+    <div><span>2</span><b>Unggah dokumen</b><p>KKPR, IMB/PBG, dan sertifikat dalam bentuk PDF atau foto.</p></div>
+    <div><span>3</span><b>Pantau statusnya</b><p>Anda mendapat email setiap kali status permohonan berubah.</p></div>
+  </div>
+  <div class="dh-sec"><h2>Permohonan Anda</h2><button id="dhRefresh" class="ghost">🔄 Muat ulang</button></div>
+  <div id="dhCards" class="dh-cards"><div class="dc-empty">Memuat data…</div></div>
+  <div class="dh-help">Butuh bantuan? Hubungi Bidang PSU &amp; Pertanahan Dinas Perumahan Rakyat dan Kawasan Permukiman Kabupaten Karimun di <a href="mailto:bidangpsupertanahan@gmail.com">bidangpsupertanahan@gmail.com</a>.</div>
+</section>
+<div id="adminArea">
+<div id="toolbar" class="actionbar">
+  <div class="agroup"><span class="glabel">Tandai di peta</span>
+    <button id="btnPoint">📍 Tandai Titik</button>
+    <button id="btnPolygon">⬡ Tandai Area</button>
+    <button id="btnFinish" class="primary" style="display:none">✓ Selesai Area</button>
+    <button id="btnCancelMode" class="ghost" style="display:none">✕ Batal</button>
+    <button id="btnLocate" class="ghost">🧭 Lokasi Saya</button>
+    <button id="btnGpsMark" class="ghost">📌 Tandai Posisi Saya</button>
+  </div>
+  <div class="agroup"><span class="glabel">Data</span>
+    <button id="btnAddNew" class="primary">➕ Perumahan Baru</button>
+    <button id="btnImport" class="ghost">📥 Impor Excel</button>
+    <button id="btnRefresh" class="ghost">🔄 Muat Ulang</button>
+  </div>
   <input id="importFile" type="file" accept=".xlsx,.xls" style="display:none">
   <div id="mapStatus"></div>
 </div>
@@ -226,22 +438,28 @@
   <p class="legend">📎 = file dokumen yang sudah diunggah (arahkan kursor untuk melihat nomor, tanggal, dan perihalnya). "belum ada file" = nomornya sudah tercatat tapi filenya belum diunggah. Tanda ~ pada Luas = dihitung otomatis dari gambar area di peta.</p>
   <div class="table-wrap" id="tableWrap">
   <table id="dataTable">
-    <thead id="theadMain"><tr><th class="sticky-col" id="th_nama" data-sort="nama">Nama Perumahan</th><th id="th_developer" data-sort="developer">Nama Pengembang</th><th>Tipe Rumah</th><th id="th_jumlah_unit" data-sort="jumlah_unit">Unit</th><th>NPHD</th><th>BAST</th><th>IMB / PBG</th><th>No. KKPR / Izin Lokasi</th><th>Sertifikat Tanah</th><th id="th_status_penyerahan" data-sort="status_penyerahan">Keterangan (Status Penyerahan)</th><th id="th_luas" data-sort="luas">Luas Area (m²)</th><th>Jenis</th><th>Luas PSU (m²)</th><th>Jenis PSU</th><th>Time Line Penyerahan</th><th class="no-print">Aksi</th></tr></thead>
+    <thead id="theadMain"><tr><th class="sticky-col" id="th_nama" data-sort="nama">Nama Perumahan</th><th id="th_developer" data-sort="developer">Nama Pengembang</th><th>Tipe Rumah</th><th id="th_jumlah_unit" data-sort="jumlah_unit">Unit</th><th>NPHD</th><th>BAST</th><th>IMB / PBG</th><th>No. KKPR / Izin Lokasi</th><th>Sertifikat Tanah</th><th id="th_status_penyerahan" data-sort="status_penyerahan">Keterangan</th><th id="th_luas" data-sort="luas">Luas Area (m²)</th><th>Jenis</th><th>Luas PSU (m²)</th><th>Jenis PSU</th><th>Time Line Penyerahan</th><th class="no-print">Aksi</th></tr></thead>
     <tbody id="tbody"></tbody>
   </table>
   </div>
   <div id="emptyMsg">Belum ada data. Klik "Tandai Titik"/"Tandai Area" di peta, atau "Impor Excel" untuk memuat data rekap.</div>
 </div>
+</div></main></div>
 
 <div id="formModal" class="overlay">
   <div id="formCard" class="modal">
     <h3 id="formTitle">Perumahan Baru</h3>
+    <div id="wizBar" class="wizbar" style="display:none"><ol><li><i>1</i>Data Perumahan</li><li><i>2</i>Rencana PSU</li><li><i>3</i>Perizinan &amp; Dokumen</li><li><i>4</i>Tinjau &amp; Kirim</li></ol><div class="wizprog"><i id="wizFill"></i></div></div>
+    <div id="roBanner" class="banner warn" style="display:none"></div>
     <p id="geoLabel"></p>
     <p id="lastEdit" class="hint" style="margin:-8px 0 12px;"></p>
     <label>Nama Perumahan *<input id="f_nama" type="text" placeholder="Contoh: Perumahan Bukit Indah"></label>
     <div id="dynamicFields"></div>
-    <div class="modal-actions">
+    <div id="wizSummary"><div id="wizSumBody"></div><div id="wizSumNote" class="banner info"></div><p class="hint">Setelah dikirim, permohonan berstatus <b>Masuk Permohonan</b>. Dinas akan memeriksa data Anda, dan Anda mendapat email setiap status berubah.</p></div>
+    <div class="modal-actions" id="formActions">
       <button id="formCancel" class="ghost">Batal</button>
+      <button id="wizBack" class="ghost" style="display:none">← Kembali</button>
+      <button id="wizNext" class="primary" style="display:none">Lanjut →</button>
       <button id="formSave" class="primary">Simpan</button>
     </div>
   </div>
@@ -264,37 +482,55 @@
   </div>
 </div>
 
-<div id="loginModal" class="overlay">
-  <div class="modal" style="max-width:400px">
-    <h3>Masuk</h3>
-    <p style="font-size:.85rem;color:var(--text-soft);margin:0 0 14px;">Peta Pendataan Perumahan — Dinas PERKIM Kabupaten Karimun. Masuk dengan akun admin, atau akun pengembang yang diberikan Dinas.</p>
-    <label>Username<input id="loginUser" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
-    <label>Sandi<input id="loginPass" type="password" autocomplete="current-password"></label>
-    <div id="loginErr" style="color:#C0392B;font-size:.85rem;min-height:1.3em;"></div>
-    <div class="modal-actions"><button id="loginGo" class="primary">Masuk</button></div>
-    <div class="authlinks"><a id="goDaftar">Daftar akun pengembang</a><a id="goLupa">Lupa sandi?</a></div>
+<div id="authScreen">
+  <div class="auth-brand">
+    <div class="ab-top"><span class="logo big"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M6 14.5 16 6l10 8.5M9 13v13h14V13M13.5 26v-7h5v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ab-inst">DINAS PERUMAHAN RAKYAT DAN KAWASAN PERMUKIMAN KABUPATEN KARIMUN</span></div>
+    <h1>ASET PSU DISPERKIM</h1>
+    <p>APLIKASI LAYANAN SERAH TERIMA PRASARANA, SARANA DAN UTILITAS UMUM DISPERKIM</p>
+    <ul class="ab-list">
+      <li><span>📝</span><div><b>Ajukan penyerahan PSU secara online</b></div></li>
+      <li><span>📎</span><div><b>Unggah dokumen perizinan tanpa ribet</b></div></li>
+      <li><span>🔔</span><div><b>Pantau status dan terima notifikasi</b></div></li>
+    </ul>
+    <div class="ab-foot">© ASET PSU DISPERKIM</div>
+  </div>
+  <div class="auth-side">
+    <div class="am-brand"><span class="logo"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M6 14.5 16 6l10 8.5M9 13v13h14V13M13.5 26v-7h5v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>ASET PSU DISPERKIM</b><small>APLIKASI LAYANAN SERAH TERIMA PRASARANA, SARANA DAN UTILITAS UMUM DISPERKIM</small><small>DINAS PERUMAHAN RAKYAT DAN KAWASAN PERMUKIMAN KABUPATEN KARIMUN</small></div></div>
+    <div id="loginModal" class="authpanel">
+      <div class="atabs"><button type="button" class="on">Masuk</button><button type="button" id="tabDaftar">Daftar</button></div>
+      <h2>Selamat datang</h2>
+      <p class="asub">Masuk untuk mengelola permohonan penyerahan PSU perumahan.</p>
+      <label>Email atau username<input id="loginUser" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="nama@perusahaan.com"></label>
+      <label>Sandi<div class="pwrow"><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan sandi"><button type="button" class="eye" data-eye="loginPass" aria-label="Tampilkan sandi">👁</button></div></label>
+      <div id="loginErr" class="aerr"></div>
+      <button id="loginGo" class="primary block">Masuk</button>
+      <div class="authlinks"><a id="goDaftar">Belum punya akun? Daftar</a><a id="goLupa">Lupa sandi?</a></div>
+    </div>
+    <div id="regModal" class="authpanel">
+      <div class="atabs"><button type="button" id="tabMasuk">Masuk</button><button type="button" class="on">Daftar</button></div>
+      <h2>Buat akun pengembang</h2>
+      <p class="asub">Gratis dan hanya butuh email aktif. Kode verifikasi dikirim ke email Anda.</p>
+      <label>Nama perusahaan / pengembang<input id="reg_nama" type="text" placeholder="PT Contoh Jaya Propertindo"></label>
+      <label>Email<input id="reg_email" type="email" autocomplete="email" placeholder="nama@perusahaan.com"></label>
+      <label>No. telepon / WhatsApp<input id="reg_telp" type="tel" placeholder="08xxxxxxxxxx"></label>
+      <label>Sandi (minimal 8 karakter)<div class="pwrow"><input id="reg_sandi" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="reg_sandi" aria-label="Tampilkan sandi">👁</button></div></label>
+      <label>Ulangi sandi<div class="pwrow"><input id="reg_sandi2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="reg_sandi2" aria-label="Tampilkan sandi">👁</button></div></label>
+      <div id="regMsg" class="aerr"></div>
+      <button id="regGo" class="primary block">Daftar</button>
+      <div class="authlinks"><a id="regCancel">Sudah punya akun? Masuk</a></div>
+    </div>
+    <div id="kodeModal" class="authpanel">
+      <h2 id="kodeJudul">Verifikasi Email</h2>
+      <p id="kodeInfo" class="asub"></p>
+      <label>Email<input id="kode_email" type="email"></label>
+      <label>Kode 6 digit dari email<input id="kode_in" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="123456" style="letter-spacing:.35em;font-size:1.25rem;text-align:center"></label>
+      <label id="kodeBaruRow">Sandi baru (minimal 8 karakter)<div class="pwrow"><input id="kode_baru" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="kode_baru" aria-label="Tampilkan sandi">👁</button></div></label>
+      <div id="kodeMsg" class="aerr"></div>
+      <div class="arow"><button id="kodeSend" class="ghost">Kirim kode</button><button id="kodeOk" class="primary">Konfirmasi</button></div>
+      <div class="authlinks"><a id="kodeCancel">← Kembali ke halaman masuk</a></div>
+    </div>
   </div>
 </div>
-<div id="regModal" class="overlay"><div class="modal" style="max-width:420px">
-  <h3>Daftar Akun Pengembang</h3>
-  <p style="font-size:.82rem;color:var(--text-soft);margin:0 0 10px;">Buat akun untuk mengajukan permohonan penyerahan PSU perumahan Anda. Kode verifikasi akan dikirim ke email Anda.</p>
-  <label>Nama perusahaan / pengembang<input id="reg_nama" type="text"></label>
-  <label>Email<input id="reg_email" type="email" autocomplete="email"></label>
-  <label>No. telepon / WhatsApp<input id="reg_telp" type="tel"></label>
-  <label>Sandi (minimal 8 karakter)<input id="reg_sandi" type="password" autocomplete="new-password"></label>
-  <label>Ulangi sandi<input id="reg_sandi2" type="password" autocomplete="new-password"></label>
-  <div id="regMsg" style="color:#C0392B;font-size:.85rem;min-height:1.3em;"></div>
-  <div class="modal-actions"><button id="regCancel" class="ghost">Batal</button><button id="regGo" class="primary">Daftar</button></div>
-</div></div>
-<div id="kodeModal" class="overlay"><div class="modal" style="max-width:420px">
-  <h3 id="kodeJudul">Verifikasi Email</h3>
-  <p id="kodeInfo" style="font-size:.82rem;color:var(--text-soft);margin:0 0 10px;"></p>
-  <label>Email<input id="kode_email" type="email"></label>
-  <label>Kode 6 digit dari email<input id="kode_in" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
-  <label id="kodeBaruRow">Sandi baru (minimal 8 karakter)<input id="kode_baru" type="password" autocomplete="new-password"></label>
-  <div id="kodeMsg" style="font-size:.85rem;min-height:1.3em;"></div>
-  <div class="modal-actions"><button id="kodeCancel" class="ghost">Batal</button><button id="kodeSend" class="ghost">Kirim kode</button><button id="kodeOk" class="primary">Konfirmasi</button></div>
-</div></div>
 <div id="toast"></div>
 <div id="pwModal" class="overlay">
   <div class="modal" style="max-width:400px">
@@ -327,6 +563,18 @@
   <div class="modal">
     <h3>Panduan singkat</h3>
     <div id="helpBody">
+      <div id="helpDev" style="display:none">
+        <h4>Cara mengajukan permohonan</h4>
+        <ol><li>Klik <b>Ajukan Permohonan Baru</b>.</li><li>Isi tiga langkah: data perumahan, rencana PSU, dan perizinan &amp; dokumen.</li><li>Periksa ringkasan, lalu klik <b>Kirim Permohonan</b>.</li></ol>
+        <h4>Dokumen yang perlu disiapkan</h4>
+        <ul><li>KKPR atau izin lokasi</li><li>IMB atau PBG</li><li>Sertifikat tanah</li></ul>
+        <p>Format PDF atau foto (JPG/PNG), maksimal 20 MB per file.</p>
+        <h4>Arti status</h4>
+        <ul><li><b>Menunggu pemeriksaan</b>: permohonan diterima, Anda masih bisa mengubah data.</li><li><b>Sedang diproses</b>: Dinas sedang memproses, data dikunci.</li><li><b>Selesai</b>: penyerahan PSU selesai.</li></ul>
+        <h4>Bantuan</h4>
+        <p>Lupa sandi? Pakai <b>Lupa sandi?</b> di halaman masuk. Anda mendapat email setiap kali status permohonan berubah.</p>
+      </div>
+      <div id="helpAdmin">
       <h4>1. Menandai lokasi perumahan</h4>
       <ul>
         <li>Klik <b>📍 Tandai Titik</b> atau <b>⬡ Tandai Area</b>, lalu klik di peta (untuk area: klik beberapa titik di sekeliling kawasan, lalu <b>✓ Selesai Area</b>).</li>
@@ -350,6 +598,7 @@
         <li>Isi <b>Nama petugas</b> di ⚙ Pengaturan supaya tercatat siapa yang mengubah data. Klik <b>🔄 Muat Ulang</b> untuk melihat perubahan rekan (otomatis juga tiap beberapa menit).</li>
         <li>Kalau dua orang mengubah perumahan yang sama, aplikasi memberi peringatan sebelum menimpa. Data yang dihapus disimpan di sheet <b>Sampah</b> pada Google Sheet.</li>
       </ul>
+      </div>
     </div>
     <div class="modal-actions"><button id="helpClose" class="primary">Tutup</button></div>
   </div>
@@ -439,7 +688,7 @@ let map,entryLayer,mode=null,tempPoints=[],tempPolyline=null,pendingGeo=null,edi
 let KODE=localStorage.getItem('GIS_KODE')||'',PETUGAS=localStorage.getItem('GIS_PETUGAS')||'';
 let TOKEN=localStorage.getItem('GIS_TOKEN')||'',ME=null;try{ME=JSON.parse(localStorage.getItem('GIS_ME')||'null');}catch(e){ME=null;}
 let sedangKerja=false,formBase='',formSnapshot='',lastLoad=0,lastSig='',layerById={},sortKey='',sortDir='asc';
-const VERSI_APP='3.2';
+const VERSI_APP='4.3';
 function fmtWaktu(iso){const d=new Date(iso);return isNaN(d)?String(iso||''):d.toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});}
 function escapeHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function uid(){return 'p_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);}
@@ -644,7 +893,7 @@ document.getElementById('btnLocate').addEventListener('click',()=>{
     const ll=[pos.coords.latitude,pos.coords.longitude];
     map.setView(ll,15);
     if(meMarker)map.removeLayer(meMarker);
-    meMarker=L.circleMarker(ll,{radius:8,color:'#0E6660',fillColor:'#0E6660',fillOpacity:.6}).addTo(map).bindPopup('Lokasi Anda').openPopup();
+    meMarker=L.circleMarker(ll,{radius:8,color:'#1F5FBF',fillColor:'#1F5FBF',fillOpacity:.6}).addTo(map).bindPopup('Lokasi Anda').openPopup();
   },()=>alert('Tidak bisa mengambil lokasi. Pastikan izin lokasi diaktifkan.'));
 });
 async function attachLocation(id,tipe,geometri){
@@ -747,9 +996,10 @@ document.getElementById('setupTest').addEventListener('click',async()=>{
     const parts=['✓ Terhubung ke Google Sheets'+(j.spreadsheet?' "'+escapeHtml(j.spreadsheet)+'"':'')+' · versi script '+escapeHtml(j.versi)];
     if(j.folder&&j.folder.ok)parts.push('✓ Folder dokumen: "'+escapeHtml(j.folder.nama)+'" ('+escapeHtml(j.folder.mode)+') — bisa ditulisi. <a href="'+escapeHtml(j.folder.url)+'" target="_blank" rel="noopener">Buka folder</a>');
     else parts.push('✗ Folder dokumen BELUM bisa dipakai ('+escapeHtml((j.folder&&j.folder.mode)||'')+'):<br>'+escapeHtml((j.folder&&j.folder.error)||'penyebab tidak diketahui'));
-    if(Number(j.versi)<12)parts.push('⚠ Script Anda masih versi '+escapeHtml(j.versi)+'. Fitur baru (daftar akun & unggah dokumen pengembang, notifikasi email) butuh Code.gs versi 12: tempel Code.gs terbaru lalu Deploy > Manage deployments > New version.');
+    if(j.emailOk!==undefined)parts.push(j.emailOk?'✓ Email siap dipakai (sisa kuota hari ini: '+escapeHtml(j.emailSisa)+')':'✗ Izin kirim email BELUM diberikan, jadi pendaftaran pengembang & notifikasi belum bisa jalan. Di editor Apps Script jalankan fungsi izinkanAkses, setujui izinnya (Advanced > Go to ... > Allow), lalu Deploy > Manage deployments > New version.');
+    if(Number(j.versi)<13)parts.push('⚠ Script Anda masih versi '+escapeHtml(j.versi)+'. Fitur baru (daftar akun & unggah dokumen pengembang, notifikasi email) butuh Code.gs versi 13: tempel Code.gs terbaru lalu Deploy > Manage deployments > New version.');
     if(j.aksesKode!==undefined){
-      parts.push(j.aksesKode?'🔒 Kode akses aktif: hanya perangkat yang mengisi kode yang benar yang bisa membaca/mengubah data.':'⚠ Kode akses belum dipakai: siapa pun yang tahu URL Web App bisa membaca dan mengubah data. Disarankan mengisi KODE_AKSES di Code.gs (opsional).');
+      if(j.loginWajib)parts.push('🔐 Login aktif: data hanya bisa dibuka setelah masuk.'+(j.adaAdmin===false?' ⚠ Belum ada akun admin: di editor Apps Script jalankan fungsi buatAdminPertama sekali.':''));else parts.push(j.aksesKode?'🔒 Kode akses aktif: hanya perangkat yang mengisi kode yang benar yang bisa membaca/mengubah data.':'⚠ Kode akses belum dipakai: siapa pun yang tahu URL Web App bisa membaca dan mengubah data. Disarankan mengisi KODE_AKSES di Code.gs (opsional).');
       parts.push(j.berbagiPublik?'ℹ File yang diunggah bisa dibuka siapa saja yang memegang link-nya (ubah di Code.gs: FILE_BISA_DIBUKA_DENGAN_LINK).':'🔒 File yang diunggah hanya bisa dibuka orang yang punya akses ke folder Drive.');
     }
     out.innerHTML=parts.join('<br>');
@@ -1201,7 +1451,7 @@ document.getElementById('summary').addEventListener('click',e=>{
 function rowHtml(id,d,no){
   const hasGeo=d.geometri&&d.geometri.length;
   const locBtn=hasGeo
-    ?`<button data-id="${id}" data-act="goto" title="Tampilkan lokasinya di peta">🎯 Lihat</button><button data-id="${id}" data-act="loc" class="ghost">📍 Ubah lokasi</button>`
+    ?`<button data-id="${id}" data-act="goto" title="Tampilkan lokasinya di peta">🎯</button><button data-id="${id}" data-act="loc" class="ghost">📍</button>`
     :`<button data-id="${id}" data-act="loc">📍 Tandai</button>`;
   const fu=folderUrlOf(d);
   const folderBtn=fu?` <a class="folderlink" href="${escapeHtml(safeUrl(fu))}" target="_blank" rel="noopener" title="Buka folder Google Drive perumahan ini (semua file dokumennya)">📁</a>`:'';
@@ -1239,7 +1489,7 @@ function renderAll(){
   const noOf={};allIds.forEach((id,i)=>{noOf[id]=i+1;});
   ids.forEach(id=>{
     const tr=document.createElement('tr');
-    tr.innerHTML=rowHtml(id,entries[id],noOf[id]);
+    tr.innerHTML=rowHtml(id,entries[id],noOf[id]);if(entries[id].pemilik&&entries[id].status_penyerahan==='Masuk Permohonan')tr.className='newreq';
     tbody.appendChild(tr);
   });
 }
@@ -1306,10 +1556,10 @@ async function autoRefresh(){
 }
 setInterval(autoRefresh,30000);
 if(document.addEventListener)document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')autoRefresh();});
-document.getElementById('appFooter').textContent='Peta Pendataan Perumahan · aplikasi v'+VERSI_APP+' · Dinas PERKIM Kabupaten Karimun';
+document.getElementById('appFooter').textContent='ASET PSU DISPERKIM · aplikasi v'+VERSI_APP+' · Dinas Perumahan Rakyat dan Kawasan Permukiman Kabupaten Karimun';
 // ===== Ekspor Excel / cetak PDF dengan kolom pilihan =====
 let exportPrefs=null,exportFmt='xlsx',searchRaw='';
-const INSTANSI='Dinas Perumahan Rakyat, Kawasan Permukiman dan Pertamanan — Kabupaten Karimun';
+const INSTANSI='DINAS PERUMAHAN RAKYAT DAN KAWASAN PERMUKIMAN KABUPATEN KARIMUN';
 const lokasiTxt=d=>(d.geometri&&d.geometri.length)?(d.tipe==='poligon'?'Area':'Titik'):'Belum';
 const luasPeta=d=>(d.tipe==='poligon'&&d.geometri&&d.geometri.length>=3)?Math.round(polygonAreaM2(d.geometri)):'';
 function dokumenLines(d){
@@ -1650,7 +1900,7 @@ function terapkanPeran(){
   document.querySelectorAll('.docfile-input').forEach(i=>{i.accept=dev?'application/pdf,image/*':'';});
   EXPORT_COLS.length=0;EXPORT_COLS_ALL.filter(c=>!dev||ADM_COLS.indexOf(c.k)<0).forEach(c=>EXPORT_COLS.push(c));
 }
-function tampilLogin(msg,baik){const le=document.getElementById('loginErr');le.style.color=baik?'#0F6B5C':'#C0392B';le.textContent=msg||'';document.getElementById('loginModal').style.display='flex';setTimeout(()=>document.getElementById('loginUser').focus(),50);}
+function tampilLogin(msg,baik){const le=document.getElementById('loginErr');le.style.color=baik?'#2F7D51':'#C0392B';le.textContent=msg||'';document.getElementById('loginModal').style.display='flex';setTimeout(()=>document.getElementById('loginUser').focus(),50);}
 function sesiBerakhir(msg){
   TOKEN='';ME=null;localStorage.removeItem('GIS_TOKEN');localStorage.removeItem('GIS_ME');entries={};lastSig='';
   ['formModal','pickModal','exportModal','userModal','pwModal'].forEach(id=>{document.getElementById(id).style.display='none';});
@@ -1663,7 +1913,7 @@ async function prosesLogin(){
   try{
     const r=await apiCall('login',{username:u,sandi:p});
     if(r.belumVerifikasi){err.textContent='';kodeSandi=p;bukaKode('verifikasi',r.email,'Email Anda belum diverifikasi. Klik "Kirim kode" bila belum menerima kodenya, lalu masukkan kodenya di bawah.');return;}
-    if(!r.ok){err.textContent=/Aksi tidak dikenal/.test(r.error||'')?'Script Apps Script Anda belum diperbarui ke versi 12. Tempel Code.gs terbaru lalu Deploy > Manage deployments > New version.':(r.error||'Gagal masuk.');return;}
+    if(!r.ok){err.textContent=/Aksi tidak dikenal/.test(r.error||'')?'Script Apps Script Anda belum diperbarui ke versi 13. Tempel Code.gs terbaru lalu Deploy > Manage deployments > New version.':(r.error||'Gagal masuk.');return;}
     TOKEN=r.token;ME={username:r.username,nama:r.nama,peran:r.peran};
     localStorage.setItem('GIS_TOKEN',TOKEN);localStorage.setItem('GIS_ME',JSON.stringify(ME));
     document.getElementById('loginPass').value='';document.getElementById('loginModal').style.display='none';
@@ -1737,7 +1987,7 @@ document.getElementById('regGo').addEventListener('click',async()=>{
   if(g('reg_sandi')!==g('reg_sandi2')){m.textContent='Sandi dan pengulangannya tidak sama.';return;}
   btn.disabled=true;m.textContent='⏳ Mendaftar…';
   try{const r=await apiCall('daftar',{nama:g('reg_nama').trim(),email:g('reg_email').trim(),telepon:g('reg_telp').trim(),sandi:g('reg_sandi')});
-    if(!r.ok){m.textContent=/Aksi tidak dikenal/.test(r.error||'')?'Script Apps Script belum diperbarui ke versi 12.':(r.error||'Gagal mendaftar.');return;}
+    if(!r.ok){m.textContent=/Aksi tidak dikenal/.test(r.error||'')?'Script Apps Script belum diperbarui ke versi 13.':(r.error||'Gagal mendaftar.');return;}
     kodeSandi=g('reg_sandi');bukaKode('verifikasi',g('reg_email').trim().toLowerCase(),'Kode verifikasi 6 digit sudah dikirim ke email Anda (cek juga folder Spam). Masukkan kodenya di bawah.');
   }catch(e){m.textContent=e.message;}finally{btn.disabled=false;}
 });
@@ -1776,7 +2026,179 @@ function perbaruiNotif(){
 document.getElementById('btnNotif').addEventListener('click',()=>{filterStatus='Masuk Permohonan';document.getElementById('filterStatus').value=filterStatus;renderAll();document.getElementById('dataSection').scrollIntoView();});
 const _renderAll=renderAll;renderAll=function(){_renderAll();perbaruiNotif();};
 document.getElementById('btnAddNew').addEventListener('click',()=>{editId=null;pendingGeo=null;openForm();});
-initMap();buildFormFields();terapkanPeran();
+// ===== Tampilan baru (v4): menu pengguna, layar masuk, portal & wizard pengembang =====
+const PSU_OPSI=['Jalan','Drainase','RTH / Taman','PJU (lampu jalan)','Air bersih','Sanitasi / IPAL','Persampahan','Sarana ibadah','Sarana olahraga','Pemakaman'];
+const HINTS={tipe_rumah:'Contoh: Tipe 36 (50 unit), Tipe 45 (40 unit).',timeline_penyerahan:'Isi rencana tahap penyerahan. Contoh: Tahap I, 1 Maret 2027, jalan dan drainase. Bisa lebih dari satu tahap.',nib:'Nomor Induk Berusaha dari OSS. Boleh dikosongkan bila belum ada.',alamat:'Tulis selengkap mungkin: jalan, desa/kelurahan, kecamatan.',jumlah_unit:'Total seluruh unit rumah yang akan dibangun.',luas:'Luas seluruh area perumahan dalam meter persegi (m²). 1 hektar = 10.000 m².',jenis_perumahan:'Pilih Subsidi bila termasuk program rumah bersubsidi, selain itu Non Subsidi.',luas_psu:'Luas total lahan PSU yang akan diserahkan ke Pemerintah Daerah, dalam m².',jenis_psu:'Pilih semua jenis PSU yang akan diserahkan.',no_kkpr:'Nomor KKPR atau izin lokasi. Lalu unggah filenya (PDF/foto).',imb_pbg:'Nomor IMB atau PBG. Lalu unggah filenya (PDF/foto).',status_sertifikat:'Status sertifikat tanah kawasan. Unggah salinannya bila ada.'};
+const STEP_OF={developer:1,nib:1,alamat:1,tipe_rumah:1,jumlah_unit:1,luas:1,jenis_perumahan:1,luas_psu:2,jenis_psu:2,timeline_penyerahan:2,no_kkpr:3,imb_pbg:3,status_sertifikat:3};
+const STATUS_KET={'':['Draf','st-other',0,'Permohonan belum dikirim.'],'Masuk Permohonan':['Menunggu pemeriksaan','st-wait',1,'Permohonan Anda sudah diterima Dinas dan menunggu pemeriksaan. Anda masih bisa melengkapi data.'],'Proses Penyerahan':['Sedang diproses','st-proc',2,'Dinas sedang memproses permohonan Anda. Data tidak dapat diubah lagi; hubungi petugas bila ada perubahan.'],'Sudah Penyerahan':['Selesai','st-done',3,'Penyerahan PSU telah selesai. Terima kasih.'],'Tahap Pembangunan':['Tahap pembangunan','st-other',0,'Perumahan Anda tercatat dalam tahap pembangunan.'],'Belum Penyerahan':['Belum diserahkan','st-other',0,'Penyerahan PSU tercatat belum dilakukan.']};
+const isDevNow=()=>useRemote&&!!ME&&ME.peran==='pengembang';
+const editableDev=d=>!d||['','Masuk Permohonan'].indexOf(d.status_penyerahan||'')>=0;
+const $=id=>document.getElementById(id);
+
+// --- menu pengguna & peran
+function hideMenu(){$('userMenu').style.display='none';}
+function uiRole(){
+  const dev=isDevNow(),adm=!useRemote||(!!ME&&ME.peran==='admin'),logged=!useRemote||!!ME;
+  $('userMenuBtn').style.display=logged?'':'none';
+  const nm=(useRemote&&ME)?ME.nama:'Mode lokal';
+  $('umName').textContent=nm;$('umRole').textContent=(useRemote&&ME)?(dev?'Pengembang':'Admin Dinas'):'Tanpa login';
+  $('umAvatar').textContent=(String(nm||'?').trim().charAt(0)||'?').toUpperCase();
+  $('helpDev').style.display=dev?'':'none';$('helpAdmin').style.display=dev?'none':'';
+  if(adm)setTimeout(()=>{try{map.invalidateSize();}catch(e){}},60);
+  if(!logged)hideMenu();
+}
+const _terapkanPeran=terapkanPeran;terapkanPeran=function(){_terapkanPeran();uiRole();};
+
+// --- jenis PSU sebagai pilihan (chip)
+function psuParse(){const v=$('f_jenis_psu').value.split(',').map(s=>s.trim()).filter(Boolean);return{pilih:v.filter(x=>PSU_OPSI.indexOf(x)>=0),lain:v.filter(x=>PSU_OPSI.indexOf(x)<0).join(', ')};}
+function psuRender(){
+  const p=psuParse();
+  $('psuChips').innerHTML=PSU_OPSI.map(o=>`<button type="button" class="chip${p.pilih.indexOf(o)>=0?' on':''}" data-psu="${escapeHtml(o)}">${escapeHtml(o)}</button>`).join('')+`<input id="psuLain" type="text" placeholder="Lainnya (sebutkan)…" value="${escapeHtml(p.lain)}" style="flex:1 1 180px;min-width:150px;padding:8px 12px;border:1.5px solid var(--input-border);border-radius:99px;background:var(--input-bg);color:var(--text);font:inherit">`;
+}
+function psuSync(){const pilih=[...document.querySelectorAll('#psuChips .chip.on')].map(b=>b.dataset.psu),lain=($('psuLain')||{value:''}).value.trim();$('f_jenis_psu').value=pilih.concat(lain?[lain]:[]).join(', ');}
+
+// --- wizard pengembang
+let wizCur=1;
+function wizCheck(n){
+  const v=id=>$(id).value.trim(),e=[];
+  if(n===1){
+    if(v('f_nama').length<3)e.push(['f_nama','Isi nama perumahan (minimal 3 huruf).']);
+    if(v('f_developer').length<3)e.push(['f_developer','Isi nama pengembang / perusahaan.']);
+    if(v('f_alamat').length<5)e.push(['f_alamat','Isi alamat atau lokasi perumahan.']);
+    if(!(Number(v('f_jumlah_unit'))>0))e.push(['f_jumlah_unit','Isi jumlah unit (angka lebih dari 0).']);
+    if(!v('f_jenis_perumahan'))e.push(['f_jenis_perumahan','Pilih jenis perumahan.']);
+  }
+  if(n===2){
+    if(!(Number(v('f_luas_psu'))>0))e.push(['f_luas_psu','Isi luas PSU yang akan diserahkan (m²).']);
+    if(!v('f_jenis_psu'))e.push(['f_jenis_psu','Pilih minimal satu jenis PSU.']);
+  }
+  return e;
+}
+function wizClearErr(){document.querySelectorAll('#formCard .ferr').forEach(x=>x.remove());document.querySelectorAll('#formCard .invalid').forEach(x=>x.classList.remove('invalid'));}
+function wizShowErr(er){
+  wizClearErr();
+  er.forEach(([id,m],i)=>{
+    const el=$(id),psu=id==='f_jenis_psu',anchor=psu?$('psuChips'):el.closest('label');
+    if(!psu)el.classList.add('invalid');
+    anchor.insertAdjacentHTML(psu?'afterend':'beforeend','<small class="ferr">'+m+'</small>');
+    if(i===0){(psu?anchor:el).scrollIntoView({block:'center'});if(!psu)el.focus({preventScroll:true});}
+  });
+}
+function docRingkas(){return[['kkpr','KKPR'],['imb_pbg','IMB/PBG'],['sertifikat','Sertifikat']].map(([c,l])=>l+': '+((pendingDocs[c]||[]).length)+' file').join(' · ');}
+function wizRenderSummary(){
+  const g=id=>$(id).value.trim(),nz=(v,u)=>v?fmtNum(v)+(u||''):'';
+  const grup=[[1,'Data perumahan',[['Nama perumahan',g('f_nama')],['Pengembang',g('f_developer')],['Alamat',g('f_alamat')],['Jumlah unit',nz(g('f_jumlah_unit'),' unit')],['Luas area',nz(g('f_luas'),' m²')],['Jenis',g('f_jenis_perumahan')]]],[2,'Rencana PSU',[['Luas PSU',nz(g('f_luas_psu'),' m²')],['Jenis PSU',g('f_jenis_psu')],['Time line',tlText(g('f_timeline_penyerahan'))]]],[3,'Perizinan & dokumen',[['No. KKPR',g('f_no_kkpr')],['No. IMB/PBG',g('f_imb_pbg')],['File terunggah',docRingkas()]]]];
+  $('wizSumBody').innerHTML=grup.map(([n,t,rows])=>`<div class="sumbox"><div class="sumrow" style="background:var(--bg)"><b style="text-align:left">${t}</b><button type="button" class="ghost" data-goto="${n}">Ubah</button></div>`+rows.map(([k,v])=>`<div class="sumrow"><span>${k}</span><b>${v?escapeHtml(v):'<i class="muted" style="font-weight:400">belum diisi</i>'}</b></div>`).join('')+'</div>').join('');
+  const kurang=[];if(!tlParse(g('f_timeline_penyerahan')).length)kurang.push('time line penyerahan');if(!(pendingDocs.kkpr||[]).length)kurang.push('file KKPR');if(!(pendingDocs.imb_pbg||[]).length)kurang.push('file IMB/PBG');
+  $('wizSumNote').innerHTML=kurang.length?'💡 Belum diisi: <b>'+kurang.join(', ')+'</b>. Boleh dilengkapi nanti selama permohonan belum diproses Dinas.':'✅ Data Anda sudah lengkap.';
+}
+function wizGo(n){
+  wizCur=Math.max(1,Math.min(4,n));wizClearErr();
+  $('formCard').dataset.cur=wizCur;
+  [...document.querySelectorAll('#wizBar li')].forEach((li,i)=>{li.className=i+1===wizCur?'on':(i+1<wizCur?'done':'');});
+  $('wizFill').style.width=((wizCur-1)/3*100)+'%';
+  $('wizBack').style.display=wizCur>1?'':'none';
+  $('wizNext').style.display=wizCur<4?'':'none';
+  $('formSave').style.display=wizCur===4?'':'none';
+  $('wizSummary').style.display=wizCur===4?'block':'none';
+  if(wizCur===4)wizRenderSummary();
+  $('formCard').scrollTop=0;
+}
+function wizOpen(){
+  const c=$('formCard'),dev=isDevNow(),d=editId?entries[editId]:null;
+  psuRender();
+  const ro=dev&&!!d&&!editableDev(d);
+  c.classList.toggle('ro',ro);
+  c.querySelectorAll('input,select,textarea').forEach(x=>{x.disabled=ro;});
+  $('roBanner').style.display=ro?'':'none';
+  if(ro)$('roBanner').textContent='Permohonan ini '+((STATUS_KET[d.status_penyerahan]||[''])[0]).toLowerCase()+'. Data tidak dapat diubah lagi; hubungi petugas Dinas bila ada perubahan.';
+  $('formCancel').textContent=ro?'Tutup':'Batal';
+  if(dev)$('formTitle').textContent=ro?'Detail Permohonan':(editId?'Lengkapi Permohonan':'Ajukan Permohonan Baru');
+  const wiz=dev&&!ro;
+  $('wizBar').style.display=wiz?'':'none';
+  if(wiz){wizGo(1);}
+  else{delete c.dataset.cur;['wizBack','wizNext'].forEach(i=>{$(i).style.display='none';});$('formSave').style.display=ro?'none':'';$('wizSummary').style.display='none';}
+  updateSaveBtn();
+}
+const _openForm=openForm;openForm=function(){_openForm.apply(this,arguments);wizOpen();};
+const _updateSaveBtn=updateSaveBtn;updateSaveBtn=function(){_updateSaveBtn();if(isDevNow()&&!sedangKerja&&!(uploadsInProgress>0))$('formSave').textContent=editId?'Simpan Perubahan':'Kirim Permohonan';};
+const _simpanKeServer=simpanKeServer;simpanKeServer=async function(){const r=await _simpanKeServer.apply(this,arguments);if(r===true&&isDevNow())toast('✅ Permohonan Anda tersimpan.');return r;};
+
+// --- portal pengembang
+function devSkor(d){
+  const ada=v=>String(v==null?'':v).trim()!=='',fl=c=>(docFiles(d,c)||[]).length;
+  const it=[[ada(d.alamat),'Alamat lengkap'],[ada(d.jumlah_unit),'Jumlah unit'],[ada(d.luas),'Luas area perumahan'],[ada(d.jenis_perumahan),'Jenis perumahan (subsidi / non subsidi)'],[ada(d.luas_psu),'Luas PSU yang diserahkan'],[ada(d.jenis_psu),'Jenis PSU yang diserahkan'],[tlParse(d.timeline_penyerahan).length>0,'Time line penyerahan'],[fl('kkpr')>0,'File KKPR'],[fl('imb_pbg')>0,'File IMB/PBG']];
+  return{pct:Math.round(it.filter(x=>x[0]).length/it.length*100),kurang:it.filter(x=>!x[0]).map(x=>x[1])};
+}
+function devKartu(d){
+  const st=STATUS_KET[d.status_penyerahan||'']||[d.status_penyerahan,'st-other',0,''],sk=devSkor(d),lock=!editableDev(d);
+  const stp=st[2]>0?'<div class="stepper">'+['Diajukan','Diproses','Selesai'].map((t,i)=>{const done=i+1<st[2]||st[2]===3,on=i+1===st[2];return`<div class="s ${done?'done':(on?'on':'')}"><i>${done?'✓':i+1}</i>${t}</div>`;}).join('')+'</div>':'';
+  const meta=[d.alamat,d.jumlah_unit?fmtNum(d.jumlah_unit)+' unit':'',d.jenis_perumahan].filter(Boolean).map(escapeHtml).join(' · ')||'Data belum lengkap';
+  const todo=(!lock&&sk.kurang.length)?'<ul class="dc-todo">'+sk.kurang.slice(0,3).map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+(sk.kurang.length>3?'<li>dan '+(sk.kurang.length-3)+' lainnya</li>':'')+'</ul>':'';
+  return`<article class="dcard" data-id="${escapeHtml(d.id)}"><div class="dc-top"><div><h3>${escapeHtml(d.nama)}</h3><p>${meta}</p></div><span class="stbadge ${st[1]}">${escapeHtml(st[0])}</span></div>${stp}<p class="dc-note">${escapeHtml(st[3])}</p><div class="dc-prog"><span>Kelengkapan data</span><div class="bar"><i style="width:${sk.pct}%"></i></div><b>${sk.pct}%</b></div>${todo}<div class="dc-actions"><button class="${lock?'ghost':'primary'}" data-dev="open" data-id="${escapeHtml(d.id)}">${lock?'Lihat Detail':'Lengkapi / Ubah'}</button></div></article>`;
+}
+let devStPrev=null;
+const DH_LOADING='<div class="dc-empty">Memuat data…</div>';
+function renderDev(){
+  if(!isDevNow()){devStPrev=null;$('dhCards').innerHTML=DH_LOADING;$('dhStats').innerHTML='';return;}
+  const list=Object.values(entries).sort((a,b)=>String(b.updated_at||'').localeCompare(String(a.updated_at||'')));
+  $('dhHello').textContent='Selamat datang, '+(ME.nama||'Pengembang');
+  const n=s=>list.filter(d=>(d.status_penyerahan||'')===s).length;
+  $('dhStats').innerHTML=[['📋',list.length,'Total permohonan'],['⏳',n('Masuk Permohonan'),'Menunggu pemeriksaan'],['⚙️',n('Proses Penyerahan'),'Sedang diproses'],['✅',n('Sudah Penyerahan'),'Selesai']].map(x=>`<div class="stat"><i>${x[0]}</i><div><b>${x[1]}</b><small>${x[2]}</small></div></div>`).join('');
+  $('dhGuide').style.display=list.length?'none':'';
+  $('dhCards').innerHTML=list.length?list.map(devKartu).join(''):'<div class="dc-empty"><div style="font-size:2rem">🏘️</div><b>Belum ada permohonan</b><p>Klik <b>Ajukan Permohonan Baru</b> untuk memulai. Prosesnya hanya beberapa menit.</p></div>';
+  const now={};list.forEach(d=>{now[d.id]=d.status_penyerahan||'';});
+  if(devStPrev)list.forEach(d=>{if(devStPrev[d.id]!==undefined&&devStPrev[d.id]!==now[d.id])toast('🔔 Status "'+d.nama+'" berubah: '+(STATUS_KET[now[d.id]]||[now[d.id]])[0]);});
+  devStPrev=now;
+}
+const _renderAll2=renderAll;renderAll=function(){_renderAll2();renderDev();document.querySelectorAll('#tbody [data-act="loc"]').forEach(b=>{if(!b.title)b.title=b.textContent.trim()==='📍'?'Ubah lokasi di peta':'Tandai lokasi di peta';});};
+
+// --- inisialisasi tampilan (setelah form dibangun)
+function uiInit(){
+  const lj=$('f_jenis_psu').closest('label');lj.firstChild.textContent='Jenis PSU yang Diserahkan *';$('f_jenis_psu').type='hidden';
+  lj.insertAdjacentHTML('afterend','<div class="chips" id="psuChips"></div>');
+  Object.keys(HINTS).forEach(id=>{const el=$('f_'+id),l=el&&el.closest('label');if(l)l.insertAdjacentHTML('beforeend','<small class="fhint">'+HINTS[id]+'</small>');});
+  ['developer','alamat','jumlah_unit','jenis_perumahan','luas_psu'].forEach(id=>{const l=$('f_'+id).closest('label');if(l&&l.firstChild&&l.firstChild.nodeType===3&&l.firstChild.textContent.indexOf('*')<0)l.firstChild.textContent=l.firstChild.textContent.trim()+' *';});
+  let cur=0;[...$('dynamicFields').children].forEach(el=>{const inp=el.tagName==='LABEL'?el.querySelector('[id^="f_"]'):null;if(inp)cur=STEP_OF[inp.id.slice(2)]||0;el.dataset.step=cur;});
+  $('f_nama').closest('label').dataset.step=1;
+  $('wizNext').addEventListener('click',()=>{const er=wizCheck(wizCur);if(er.length){wizShowErr(er);return;}wizGo(wizCur+1);});
+  $('wizBack').addEventListener('click',()=>wizGo(wizCur-1));
+  document.querySelectorAll('#wizBar li').forEach((li,i)=>li.addEventListener('click',()=>{if(i+1<wizCur)wizGo(i+1);}));
+  $('wizSummary').addEventListener('click',e=>{const b=e.target.closest?e.target.closest('[data-goto]'):null;if(b)wizGo(+b.dataset.goto);});
+  $('formCard').addEventListener('input',()=>{if($('formCard').querySelector('.ferr'))wizClearErr();});
+  $('psuChips').addEventListener('click',e=>{const b=e.target.closest?e.target.closest('.chip'):null;if(!b)return;b.classList.toggle('on');psuSync();wizClearErr();});
+  $('psuChips').addEventListener('input',e=>{e.stopPropagation();psuSync();});
+  $('dhNew').addEventListener('click',()=>{editId=null;pendingGeo=null;openForm();});
+  $('dhRefresh').addEventListener('click',()=>loadEntries());
+  $('dhCards').addEventListener('click',e=>{const b=e.target.closest?e.target.closest('[data-dev="open"]'):null;if(!b)return;editId=b.dataset.id;pendingGeo=null;openForm();});
+  // menu pengguna
+  $('userMenuBtn').addEventListener('click',e=>{e.stopPropagation();const m=$('userMenu');m.style.display=m.style.display==='none'?'block':'none';});
+  document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('.usermenu'))hideMenu();});
+  $('userMenu').addEventListener('click',()=>setTimeout(hideMenu,0));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')hideMenu();});
+  // tombol Enter
+  const enter=(a,fn)=>$(a).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fn();}});
+  enter('loginUser',()=>$('loginPass').focus());enter('reg_sandi2',()=>$('regGo').click());enter('kode_in',()=>$('kodeOk').click());
+  // layar masuk
+  document.querySelectorAll('[data-eye]').forEach(b=>b.addEventListener('click',()=>{const i=$(b.dataset.eye);i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'👁':'🙈';}));
+  $('tabDaftar').addEventListener('click',()=>$('goDaftar').click());
+  $('tabMasuk').addEventListener('click',()=>$('regCancel').click());
+  const panels=['loginModal','regModal','kodeModal'].map($),syncAuth=()=>{$('authScreen').style.display=panels.some(p=>p.style.display==='flex')?'flex':'none';};
+  panels.forEach(p=>new MutationObserver(syncAuth).observe(p,{attributes:true,attributeFilter:['style']}));syncAuth();
+}
+
+// --- bila tata letak halaman lebih lebar dari area yang terlihat (mis. mode "situs desktop" di ponsel), pas-kan ke area terlihat
+function fitVisible(){
+  const vv=window.visualViewport,iw=window.innerWidth,el=document.documentElement;
+  const touch=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
+  const wide=!!vv&&touch&&iw>860&&vv.width<iw*0.8;
+  const w=Math.round(wide?vv.width:iw);
+  el.style.setProperty('--vw',w+'px');
+  el.classList.toggle('zoomvis',wide);
+}
+fitVisible();window.addEventListener('resize',fitVisible);if(window.visualViewport)window.visualViewport.addEventListener('resize',fitVisible);
+
+initMap();buildFormFields();uiInit();terapkanPeran();
 document.getElementById('tlBox').addEventListener('input',tlSync);
 document.getElementById('tlBox').addEventListener('click',e=>{const b=e.target.closest?e.target.closest('[data-tldel]'):null;if(!b)return;b.parentNode.remove();tlSync();});
 document.getElementById('tlAdd').addEventListener('click',()=>{tlSync();const a=tlParse(document.getElementById('f_timeline_penyerahan').value);a.push({tahap:'Tahap '+(a.length+1),tanggal:'',ket:''});document.getElementById('f_timeline_penyerahan').value=JSON.stringify(a);tlRender();});
