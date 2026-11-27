@@ -344,6 +344,10 @@ html.zoomvis,html.zoomvis body{max-width:var(--vw);overflow-x:hidden;}
 html.zoomvis #authScreen,html.zoomvis .overlay{right:auto;width:var(--vw);}
 html.zoomvis .topbar{max-width:var(--vw);}
 
+.authstatus{margin-top:14px;text-align:center;}
+.authstatus a{font-size:.78rem;color:var(--text-soft);cursor:pointer;text-decoration:underline;}
+.statusbox{margin-top:10px;text-align:left;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:.82rem;background:var(--bg);line-height:1.5;}
+.statusbox ul{margin:0;padding:0;}.statusbox li{list-style:none;margin:3px 0;}.statusbox .ok{color:var(--good);}.statusbox .no{color:var(--bad);}
 </style>
 </head>
 <body>
@@ -475,6 +479,7 @@ html.zoomvis .topbar{max-width:var(--vw);}
     <div id="setupTestResult"></div>
     <div class="modal-actions">
       <button id="setupTest" class="ghost">Tes Koneksi & Folder Drive</button>
+      <button id="setupEmail" class="ghost">Kirim Email Uji</button>
       <button id="setupRapikan" class="ghost">Rapikan Folder Dokumen</button>
       <button id="setupSkip" class="ghost">Lewati (mode lokal)</button>
       <button id="setupSave" class="primary">Simpan & Sambungkan</button>
@@ -505,6 +510,7 @@ html.zoomvis .topbar{max-width:var(--vw);}
       <div id="loginErr" class="aerr"></div>
       <button id="loginGo" class="primary block">Masuk</button>
       <div class="authlinks"><a id="goDaftar">Belum punya akun? Daftar</a><a id="goLupa">Lupa sandi?</a></div>
+      <div class="authstatus"><a id="goStatus">Cek status layanan</a><div id="statusBox" class="statusbox" style="display:none"></div></div>
     </div>
     <div id="regModal" class="authpanel">
       <div class="atabs"><button type="button" id="tabMasuk">Masuk</button><button type="button" class="on">Daftar</button></div>
@@ -652,7 +658,7 @@ html.zoomvis .topbar{max-width:var(--vw);}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 const STORAGE_KEY='gis_perumahan_karimun_v1';
-const DEFAULT_API_URL='https://script.google.com/macros/s/AKfycbyLii8k23Ec0Ic9OLVAajjTv3eLLfX4JJxCz9wItIlvr0_3TSEjaNLu17IaP9SqFk07yQ/exec';  // URL Web App Apps Script (otomatis dipakai; pengguna tidak perlu mengisi apa pun)
+const DEFAULT_API_URL='https://script.google.com/macros/s/AKfycbxXKnlop1_VyVF32cDBStVbUi3qpA5yxNoBJ7fuN_y7CDK45A_E52T3nrr2EnzF3s31uw/exec';  // URL Web App Apps Script (otomatis dipakai; pengguna tidak perlu mengisi apa pun)
 let API_URL=localStorage.getItem('API_URL')||DEFAULT_API_URL;
 let useRemote=!!API_URL;
 const FIELDS=[
@@ -688,7 +694,7 @@ let map,entryLayer,mode=null,tempPoints=[],tempPolyline=null,pendingGeo=null,edi
 let KODE=localStorage.getItem('GIS_KODE')||'',PETUGAS=localStorage.getItem('GIS_PETUGAS')||'';
 let TOKEN=localStorage.getItem('GIS_TOKEN')||'',ME=null;try{ME=JSON.parse(localStorage.getItem('GIS_ME')||'null');}catch(e){ME=null;}
 let sedangKerja=false,formBase='',formSnapshot='',lastLoad=0,lastSig='',layerById={},sortKey='',sortDir='asc';
-const VERSI_APP='4.3';
+const VERSI_APP='4.4';
 function fmtWaktu(iso){const d=new Date(iso);return isNaN(d)?String(iso||''):d.toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});}
 function escapeHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function uid(){return 'p_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);}
@@ -2198,6 +2204,28 @@ function fitVisible(){
 }
 fitVisible();window.addEventListener('resize',fitVisible);if(window.visualViewport)window.visualViewport.addEventListener('resize',fitVisible);
 
+// ===== status layanan & email uji =====
+async function cekStatusLayanan(){
+  const box=document.getElementById('statusBox');box.style.display='block';box.textContent='⏳ Memeriksa…';
+  try{
+    const res=await fetch(API_URL+(API_URL.indexOf('?')>=0?'&':'?')+'cek=1'),j=await res.json();
+    const li=(ok,t)=>'<li class="'+(ok?'ok':'no')+'">'+(ok?'✓ ':'✗ ')+t+'</li>';
+    let s='<ul>'+li(true,'Server tersambung (script versi '+escapeHtml(j.versi)+')');
+    s+=li(!!j.adaAdmin,j.adaAdmin?'Akun admin sudah ada':'Belum ada akun admin. Pemilik script: buka Apps Script, pilih fungsi <b>buatAdminPertama</b>, klik Run, lalu baca sandinya di Execution log.');
+    s+=li(!!j.emailOk,j.emailOk?'Email siap dipakai (sisa kuota hari ini: '+escapeHtml(j.emailSisa)+')':'Izin kirim email belum diberikan. Pemilik script: jalankan fungsi <b>izinkanAkses</b>, setujui izinnya, lalu Deploy &gt; Manage deployments &gt; New version.');
+    s+=li(!!j.loginWajib,j.loginWajib?'Login aktif (data terlindungi)':'Login belum aktif: perbarui Code.gs ke versi terbaru.');
+    if((Number(j.versi)||0)<15)s+=li(false,'Script masih versi '+escapeHtml(j.versi)+'. Tempel Code.gs terbaru lalu Deploy &gt; Manage deployments &gt; New version.');
+    box.innerHTML=s+'</ul>';
+  }catch(e){box.innerHTML='<ul><li class="no">✗ Tidak bisa menghubungi server: '+escapeHtml(e.message)+'</li></ul>';}
+}
+document.getElementById('goStatus').addEventListener('click',cekStatusLayanan);
+document.getElementById('setupEmail').addEventListener('click',async()=>{
+  const out=document.getElementById('setupTestResult');out.innerHTML='⏳ Mengirim email uji…';
+  try{
+    const r=await apiCall('ujiEmail');
+    out.innerHTML=r.ok?'<span style="color:#2F7D51">✓ Email uji terkirim ke <b>'+escapeHtml(r.to)+'</b>. Periksa kotak masuk (dan folder Spam).</span>':'<span style="color:#C0392B">✗ '+escapeHtml(/Aksi tidak dikenal/.test(r.error||'')?'Script belum versi 15. Tempel Code.gs terbaru lalu Deploy > Manage deployments > New version.':(r.error||'Gagal mengirim email.'))+'</span>';
+  }catch(e){out.innerHTML='<span style="color:#C0392B">✗ '+escapeHtml(e.message)+'</span>';}
+});
 initMap();buildFormFields();uiInit();terapkanPeran();
 document.getElementById('tlBox').addEventListener('input',tlSync);
 document.getElementById('tlBox').addEventListener('click',e=>{const b=e.target.closest?e.target.closest('[data-tldel]'):null;if(!b)return;b.parentNode.remove();tlSync();});
