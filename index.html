@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ASET PSU DISPERKIM</title>
 <meta name="theme-color" content="#1F5FBF">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231F5FBF%27/%3E%3Cpath d=%27M7 15 16 7l9 8M10 14v10h12V14M14 24v-6h4v6%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
@@ -348,22 +349,150 @@ html.zoomvis .topbar{max-width:var(--vw);}
 .authstatus a{font-size:.78rem;color:var(--text-soft);cursor:pointer;text-decoration:underline;}
 .statusbox{margin-top:10px;text-align:left;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:.82rem;background:var(--bg);line-height:1.5;}
 .statusbox ul{margin:0;padding:0;}.statusbox li{list-style:none;margin:3px 0;}.statusbox .ok{color:var(--good);}.statusbox .no{color:var(--bad);}
+:root{--kontur:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 820' preserveAspectRatio='xMidYMid slice' fill='none' stroke='white' stroke-opacity='.10' stroke-width='1.2'%3E%3Cpath d='M-40 40 C15 40 15 85 70 85 C125 85 125 65 180 65 C235 65 235 57 290 57 C345 57 345 36 400 36 C455 36 455 -13 510 -13 C565 -13 565 10 620 10 C675 10 675 54 730 54'/%3E%3Cpath d='M-40 129 C15 129 15 129 70 129 C125 129 125 113 180 113 C235 113 235 107 290 107 C345 107 345 57 400 57 C455 57 455 45 510 45 C565 45 565 95 620 95 C675 95 675 109 730 109'/%3E%3Cpath d='M-40 190 C15 190 15 170 70 170 C125 170 125 169 180 169 C235 169 235 135 290 135 C345 135 345 92 400 92 C455 92 455 128 510 128 C565 128 565 160 620 160 C675 160 675 166 730 166'/%3E%3Cpath d='M-40 231 C15 231 15 225 70 225 C125 225 125 211 180 211 C235 211 235 156 290 156 C345 156 345 161 400 161 C455 161 455 206 510 206 C565 206 565 214 620 214 C675 214 675 238 730 238'/%3E%3Cpath d='M-40 278 C15 278 15 279 70 279 C125 279 125 232 180 232 C235 232 235 202 290 202 C345 202 345 244 400 244 C455 244 455 265 510 265 C565 265 565 278 620 278 C675 278 675 306 730 306'/%3E%3Cpath d='M-40 337 C15 337 15 312 70 312 C125 312 125 258 180 258 C235 258 235 278 290 278 C345 278 345 314 400 314 C455 314 455 321 510 321 C565 321 565 354 620 354 C675 354 675 345 730 345'/%3E%3Cpath d='M-40 386 C15 386 15 329 70 329 C125 329 125 316 180 316 C235 316 235 358 290 358 C345 358 345 369 400 369 C455 369 455 393 510 393 C565 393 565 414 620 414 C675 414 675 361 730 361'/%3E%3Cpath d='M-40 409 C15 409 15 364 70 364 C125 364 125 395 180 395 C235 395 235 420 290 420 C345 420 345 432 400 432 C455 432 455 468 510 468 C565 468 565 443 620 443 C675 443 675 388 730 388'/%3E%3Cpath d='M-40 428 C15 428 15 432 70 432 C125 432 125 468 180 468 C235 468 235 475 290 475 C345 475 345 510 400 510 C455 510 455 518 510 518 C565 518 565 459 620 459 C675 459 675 441 730 441'/%3E%3Cpath d='M-40 475 C15 475 15 510 70 510 C125 510 125 524 180 524 C235 524 235 546 290 546 C345 546 345 580 400 580 C455 580 455 539 510 539 C565 539 565 496 620 496 C675 496 675 502 730 502'/%3E%3Cpath d='M-40 548 C15 548 15 574 70 574 C125 574 125 584 180 584 C235 584 235 626 290 626 C345 626 345 618 400 618 C455 618 455 561 510 561 C565 561 565 554 620 554 C675 554 675 551 730 551'/%3E%3Cpath d='M-40 622 C15 622 15 628 70 628 C125 628 125 663 180 663 C235 663 235 687 290 687 C345 687 345 636 400 636 C455 636 455 607 510 607 C565 607 565 610 620 610 C675 610 675 596 730 596'/%3E%3Cpath d='M-40 679 C15 679 15 697 70 697 C125 697 125 741 180 741 C235 741 235 716 290 716 C345 716 345 667 400 667 C455 667 455 666 510 666 C565 666 565 652 620 652 C675 652 675 663 730 663'/%3E%3Cpath d='M-40 736 C15 736 15 780 70 780 C125 780 125 791 180 791 C235 791 235 736 290 736 C345 736 345 720 400 720 C455 720 455 714 510 714 C565 714 565 702 620 702 C675 702 675 754 730 754'/%3E%3Cpath d='M-40 813 C15 813 15 852 70 852 C125 852 125 813 180 813 C235 813 235 776 290 776 C345 776 345 775 400 775 C455 775 455 754 510 754 C565 754 565 780 620 780 C675 780 675 839 730 839'/%3E%3C/svg%3E");}
+/* ===== v5: tampilan profesional & tenang ===== */
+:root{--bg:#F4F5F7;--surface:#FFFFFF;--text:#101828;--text-soft:#5B6678;--border:#E3E6EB;--input-border:#C9D0DA;--primary:#1F5FBF;--primary-dark:#174A96;--primary-soft:#EAF1FC;--r:8px;--r-lg:10px;--shadow:0 1px 2px rgba(16,24,40,.05);}
+body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.003em;color:var(--text);background:var(--bg);}
+.ic{display:block;flex:none;}[data-ic]{display:inline-flex;align-items:center;}
+button{border-radius:6px;font-weight:500;font-size:.86rem;box-shadow:none;transition:background .12s,border-color .12s,color .12s;}
+button:not(.primary):not(.icb):not(.tool):not(.tab):not(.linkbtn):not(.iconbtn):not(.menuitem):not(.chip):not(.eye):not(.userbtn):not(.pickitem){background:#fff;border:1px solid var(--input-border);color:var(--text);}
+button:not(.primary):not(.icb):not(.tool):not(.tab):not(.linkbtn):not(.iconbtn):not(.menuitem):not(.chip):not(.eye):not(.userbtn):hover:not(:disabled){background:#F9FAFB;border-color:#B6BFCC;}
+button.primary{background:var(--primary);border:1px solid var(--primary);color:#fff;}
+button.primary:hover:not(:disabled){background:var(--primary-dark);border-color:var(--primary-dark);filter:none;transform:none;box-shadow:none;}
+button:active:not(:disabled){transform:none;}
+.linkbtn{background:none;border:none;color:var(--primary);padding:4px 6px;font-weight:500;}.linkbtn:hover{text-decoration:underline;}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:36px;height:36px;padding:0 8px;border:none;background:transparent;color:var(--text-soft);border-radius:8px;}
+.iconbtn:hover:not(:disabled){background:var(--bg);color:var(--text);}
+.icb{width:30px;height:30px;padding:0;display:inline-grid;place-items:center;border:none;background:transparent;color:var(--text-soft);border-radius:6px;}
+.icb:hover{background:var(--bg);color:var(--text);}.icb.danger:hover{background:#FEF3F2;color:#B42318;}
+.menuitem{display:flex;align-items:center;gap:10px;}.menuitem .ic{opacity:.7;}
+.topbar{height:56px;padding:0 20px;background:#fff;border-bottom:1px solid var(--border);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;}
+.logo{width:32px;height:32px;border-radius:8px;background:var(--primary);box-shadow:none;}
+.brand-t b{font-size:.95rem;font-weight:700;letter-spacing:.01em;}
+.brand-t small{font-size:.64rem;letter-spacing:.05em;color:var(--text-soft);max-width:none;}
+.bellbtn{position:relative;}.bellbtn .cnt{position:absolute;top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--primary);color:#fff;font-size:.66rem;font-weight:700;line-height:16px;text-align:center;}
+.userbtn{border:1px solid var(--border);background:#fff;padding:3px 10px 3px 3px;border-radius:20px;}
+.avatar{width:30px;height:30px;background:var(--primary-soft);color:var(--primary);font-size:.8rem;}
+.um-txt b{font-size:.82rem;}.um-txt small{font-size:.68rem;}
+.menu{border-radius:10px;box-shadow:0 8px 24px rgba(16,24,40,.12);border:1px solid var(--border);}
+@media (max-width:900px){.brand-t small{display:none;}}
+#adminArea{max-width:1440px;margin:0 auto;}
+.mapcard{padding:16px 24px 0;}
+.mapwrap{position:relative;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff;}
+#map{height:min(50vh,520px);min-height:300px;border:0;}
+.maptools{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:1001;display:flex;align-items:center;gap:2px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:3px;box-shadow:0 2px 8px rgba(16,24,40,.12);}
+.tool{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:none;background:transparent;color:var(--text);border-radius:6px;font-size:.82rem;white-space:nowrap;}
+.tool:hover{background:var(--bg);}.tool.active{background:var(--primary-soft);color:var(--primary);}.tool.done{background:var(--primary);color:#fff;}
+.tsep{width:1px;height:20px;background:var(--border);margin:0 4px;}
+.mapstatus{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:1001;max-width:92%;background:rgba(16,24,40,.88);color:#fff;padding:7px 12px;border-radius:6px;font-size:.8rem;text-align:center;}
+.mapstatus:empty{display:none;}
+@media (max-width:620px){.tool .lbl{display:none;}.tool{padding:0 9px;}.mapcard{padding:0;}.mapwrap{border-radius:0;border-left:0;border-right:0;}}
+.maplegend{background:#fff;border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:.72rem;box-shadow:none;line-height:1.5;}
+.maplegend summary{cursor:pointer;font-weight:600;list-style:none;}.maplegend summary::-webkit-details-marker{display:none;}
+.maplegend div{display:flex;align-items:center;gap:6px;margin-top:2px;}.maplegend i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none;}
+#dataSection{max-width:1440px;margin:0 auto;padding:22px 24px 56px;}
+.data-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px;}
+.data-head h2{margin:0 0 2px;font-size:1.2rem;font-weight:700;letter-spacing:-.01em;}
+.data-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.data-actions button{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;}
+.menuwrap{position:relative;}.menuwrap .menu{right:0;left:auto;}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--border);border-radius:8px;}
+.kpi{padding:14px 18px;border-left:1px solid var(--border);}.kpi:first-child{border-left:none;}
+.kpi b{display:block;font-size:1.4rem;font-weight:700;letter-spacing:-.02em;line-height:1.15;}
+.kpi span{font-size:.76rem;color:var(--text-soft);}
+.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--border);margin:14px 0 14px;scrollbar-width:none;}.tabs::-webkit-scrollbar{display:none;}
+.tab{display:inline-flex;align-items:center;gap:7px;border:none;border-bottom:2px solid transparent;border-radius:0;background:none;padding:10px 12px;font-size:.84rem;color:var(--text-soft);white-space:nowrap;margin-bottom:-1px;}
+.tab:hover{color:var(--text);}.tab.on{color:var(--primary);border-bottom-color:var(--primary);font-weight:600;}
+.tab *{pointer-events:none;}.tab em{font-style:normal;font-size:.72rem;color:var(--text-soft);background:#EEF0F3;padding:1px 7px;border-radius:10px;}.tab.on em{background:var(--primary-soft);color:var(--primary);}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none;}
+.filterbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;}
+.searchbox{position:relative;flex:1 1 280px;max-width:460px;}.searchbox .ic{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text-soft);pointer-events:none;}
+.searchbox input{width:100%;height:36px;padding:0 12px 0 34px;border:1px solid var(--input-border);border-radius:6px;background:#fff;font-size:.86rem;}
+.filterbar select{height:36px;border:1px solid var(--input-border);border-radius:6px;background:#fff;padding:0 10px;font-size:.84rem;max-width:300px;}
+#btnAllCols{display:none;}
+@media (max-width:1100px){#btnAllCols{display:inline-block;}}
+.note{margin:0 0 12px;font-size:.78rem;color:var(--text-soft);}.note summary{cursor:pointer;width:max-content;}.note p{margin:6px 0 0;max-width:80ch;line-height:1.5;}
+.table-wrap{border:1px solid var(--border);border-radius:8px;box-shadow:none;background:#fff;}
+th{background:#F9FAFB;color:var(--text-soft);font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--border);padding:10px 14px;}
+th.sticky-col{background:#F9FAFB;}
+td{padding:12px 14px;font-size:.85rem;border-bottom:1px solid #EEF0F3;vertical-align:top;}
+tbody tr:hover td{background:#F9FAFB;}tbody tr:hover td.sticky-col{background:#F9FAFB;}
+td.acts{white-space:nowrap;min-width:130px;}
+.badge{background:transparent!important;padding:0!important;border-radius:0!important;color:var(--text)!important;font-weight:500;display:inline-flex;align-items:center;gap:7px;}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bd,#98A2B3);flex:none;}
+.filelink{border:1px solid #D5DCE6;background:#fff;color:var(--primary);border-radius:4px;padding:2px 8px;font-size:.74rem;}
+.filelink::before{content:"";display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.6 8.6a2 2 0 0 1-2.8-2.8L15 7.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.6 8.6a2 2 0 0 1-2.8-2.8L15 7.5'/%3E%3C/svg%3E") center/contain no-repeat;}
+.folderlink{display:inline-flex;vertical-align:middle;margin-left:6px;color:var(--text-soft);}.folderlink:hover{color:var(--primary);}
+@media (max-width:1100px){#dataTable:not(.allcols) :is(th,td):is(:nth-child(3),:nth-child(9),:nth-child(n+11):nth-child(-n+15)){display:none;}}
+@media (max-width:700px){#dataTable:not(.allcols) :is(th,td):is(:nth-child(5),:nth-child(6),:nth-child(7),:nth-child(8)){display:none;}.kpis{grid-template-columns:1fr 1fr;}.kpi:nth-child(3){border-left:none;}.kpi:nth-child(n+3){border-top:1px solid var(--border);}#dataSection{padding:18px 14px 48px;}}
+.auth-brand{background:#0E2A57 var(--kontur) center/cover no-repeat;}
+.auth-brand::before,.auth-brand::after{display:none;}
+.logo.big{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);box-shadow:none;}
+.ab-list li>span{background:transparent;border:1px solid rgba(255,255,255,.3);box-shadow:none;}
+.auth-brand h1{font-weight:700;letter-spacing:.005em;}
+.authpanel button.block{background:var(--primary);}
+.atabs{background:#F2F4F7;}.atabs button{background:transparent;}.atabs button.on{box-shadow:0 1px 2px rgba(16,24,40,.1);}
+.eye{color:var(--text-soft);}
+.dh-hero{background:#fff;color:var(--text);border:1px solid var(--border);box-shadow:none;border-radius:10px;}
+.dh-hero h1{color:var(--text);}.dh-hero p{color:var(--text-soft);opacity:1;}
+.dh-hero button.big{background:var(--primary)!important;color:#fff!important;border:1px solid var(--primary)!important;box-shadow:none;}
+.dh-hero button.big:hover:not(:disabled){background:var(--primary-dark)!important;border-color:var(--primary-dark)!important;}
+.dh-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border:1px solid var(--border);border-radius:8px;margin:14px 0;}
+.stat{border:none;border-left:1px solid var(--border);border-radius:0;box-shadow:none;padding:14px 18px;background:transparent;}.stat:first-child{border-left:none;}
+.stat i{display:none;}.stat b{font-size:1.4rem;font-weight:700;letter-spacing:-.02em;}
+@media (max-width:700px){.dh-stats{grid-template-columns:1fr 1fr;}.stat:nth-child(3){border-left:none;}.stat:nth-child(n+3){border-top:1px solid var(--border);}}
+.dcard{border-radius:10px;box-shadow:none;border:1px solid var(--border);transition:border-color .15s;}.dcard:hover{border-color:#B6BFCC;transform:none;box-shadow:none;}
+.stbadge{border-radius:4px;font-weight:600;}
+.bar i{background:var(--primary);}
+.dh-guide>div{border-radius:10px;}
+.empty-ic{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 10px;border-radius:10px;background:var(--primary-soft);color:var(--primary);}
+.dc-empty b{display:block;color:var(--text);margin-bottom:4px;}
+.dh-help{background:#F9FAFB;border:1px solid var(--border);color:var(--text-soft);border-radius:8px;}.dh-help a{color:var(--primary);}
+.modal{border-radius:12px;box-shadow:0 20px 50px rgba(16,24,40,.22);}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(31,95,191,.18);border-color:var(--primary);outline:none;}
+.wizbar li.on i{background:var(--primary);border-color:var(--primary);}
+.chip.on{background:var(--primary);border-color:var(--primary);}
+.statusbox{background:#F9FAFB;}
+@media print{.maptools,.mapstatus,.data-actions,.filterbar,.kpis,.tabs,.note{display:none!important;}}
+@media (max-width:700px){
+ .iconbtn [data-ic],.iconbtn .ic{display:inline-flex!important;}
+ .brand-t b{white-space:nowrap;font-size:.88rem;}
+ .data-actions{width:100%;display:grid;grid-template-columns:1fr 1fr auto;gap:8px;}
+ .data-actions #btnAddNew{grid-column:1/-1;grid-row:1;justify-content:center;height:40px;}
+ .data-actions #btnImport{grid-row:2;grid-column:1;justify-content:center;white-space:nowrap;}
+ .data-actions .menuwrap{grid-row:2;grid-column:2;}.data-actions .menuwrap>button{width:100%;justify-content:center;}
+ .data-actions #btnRefresh{grid-row:2;grid-column:3;}
+ .filterbar .searchbox{flex:1 1 100%;max-width:none;}.filterbar select{flex:1 1 auto;max-width:none;}
+ #dataTable:not(.allcols){display:block;min-width:0!important;width:100%!important;}
+ #dataTable:not(.allcols) thead{display:none;}
+ #dataTable:not(.allcols) tbody{display:block;}
+ #dataTable:not(.allcols) tr{display:grid;grid-template-columns:1fr auto;grid-template-areas:"nama aksi" "dev aksi" "unit stat";gap:3px 10px;padding:12px 14px;border-bottom:1px solid #EEF0F3;width:100%;box-sizing:border-box;}
+ #dataTable:not(.allcols) td{display:block;padding:0;border:none;background:transparent!important;}
+ #dataTable:not(.allcols) td:nth-child(1){grid-area:nama;position:static;}
+ #dataTable:not(.allcols) td:nth-child(2){grid-area:dev;color:var(--text-soft);font-size:.8rem;}
+ #dataTable:not(.allcols) td:nth-child(4){grid-area:unit;font-size:.8rem;color:var(--text-soft);}
+ #dataTable:not(.allcols) td:nth-child(4)::after{content:" unit";}
+ #dataTable:not(.allcols) td:nth-child(10){grid-area:stat;justify-self:end;font-size:.8rem;}
+ #dataTable:not(.allcols) td:nth-child(16){grid-area:aksi;align-self:start;min-width:0;}
+ .table-wrap{border-left:0;border-right:0;border-radius:0;}
+}
+@media (max-width:700px){#dataTable:not(.allcols) td:nth-child(1){border-right:none!important;box-shadow:none!important;}}
 </style>
 </head>
 <body>
 <div id="appShell">
 <header class="topbar">
-  <div class="brand"><span class="logo"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M6 14.5 16 6l10 8.5M9 13v13h14V13M13.5 26v-7h5v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="brand-t"><b>ASET PSU DISPERKIM</b><small>DINAS PERUMAHAN RAKYAT DAN KAWASAN PERMUKIMAN KABUPATEN KARIMUN</small></div></div>
+  <div class="brand"><span class="logo"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M6 14.5 16 6l10 8.5M9 13v13h14V13M13.5 26v-7h5v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="brand-t"><b>ASET PSU DISPERKIM</b><small>DINAS PERUMAHAN RAKYAT DAN KAWASAN PERMUKIMAN KABUPATEN KARIMUN</small></div></div>
   <div class="top-actions">
-    <button id="btnNotif" class="notifpill" style="display:none"></button>
-    <button id="btnHelp" class="iconbtn" title="Panduan">❓<span>Panduan</span></button>
+    <button id="btnNotif" class="iconbtn bellbtn" style="display:none" title="Permohonan masuk" aria-label="Permohonan masuk"></button>
+    <button id="btnHelp" class="iconbtn" title="Panduan" aria-label="Panduan"><span data-ic="help" data-sz="19"></span></button>
     <div class="usermenu">
-      <button id="userMenuBtn" class="userbtn" style="display:none"><span id="umAvatar" class="avatar">?</span><span class="um-txt"><b id="umName">—</b><small id="umRole"></small></span><span class="chev">▾</span></button>
+      <button id="userMenuBtn" class="userbtn" style="display:none"><span id="umAvatar" class="avatar">?</span><span class="um-txt"><b id="umName">—</b><small id="umRole"></small></span><span class="chev" data-ic="chev" data-sz="14"></span></button>
       <div id="userMenu" class="menu" style="display:none">
-        <button id="btnUsers" class="menuitem" style="display:none">👥 Kelola Pengguna</button>
-        <button id="btnSettings" class="menuitem">⚙ Pengaturan</button>
-        <button id="btnPass" class="menuitem" style="display:none">🔑 Ganti Sandi</button>
-        <button id="btnLogout" class="menuitem danger" style="display:none">🚪 Keluar</button>
+        <button id="btnUsers" class="menuitem" style="display:none"><span data-ic="users" data-sz="17"></span>Kelola Pengguna</button>
+        <button id="btnSettings" class="menuitem"><span data-ic="gear" data-sz="17"></span>Pengaturan</button>
+        <button id="btnPass" class="menuitem" style="display:none"><span data-ic="key" data-sz="17"></span>Ganti Sandi</button>
+        <button id="btnLogout" class="menuitem danger" style="display:none"><span data-ic="logout" data-sz="17"></span>Keluar</button>
       </div>
     </div>
   </div>
@@ -373,7 +502,7 @@ html.zoomvis .topbar{max-width:var(--vw);}
 <section id="devHome" style="display:none">
   <div class="dh-hero">
     <div><h1 id="dhHello">Selamat datang</h1><p>Ajukan permohonan penyerahan PSU perumahan Anda dan pantau prosesnya di sini.</p></div>
-    <button id="dhNew" class="big">➕ Ajukan Permohonan Baru</button>
+    <button id="dhNew" class="big">Ajukan Permohonan Baru</button>
   </div>
   <div id="dhStats" class="dh-stats"></div>
   <div id="dhGuide" class="dh-guide">
@@ -381,52 +510,44 @@ html.zoomvis .topbar{max-width:var(--vw);}
     <div><span>2</span><b>Unggah dokumen</b><p>KKPR, IMB/PBG, dan sertifikat dalam bentuk PDF atau foto.</p></div>
     <div><span>3</span><b>Pantau statusnya</b><p>Anda mendapat email setiap kali status permohonan berubah.</p></div>
   </div>
-  <div class="dh-sec"><h2>Permohonan Anda</h2><button id="dhRefresh" class="ghost">🔄 Muat ulang</button></div>
+  <div class="dh-sec"><h2>Permohonan Anda</h2><button id="dhRefresh" class="ghost">Muat ulang</button></div>
   <div id="dhCards" class="dh-cards"><div class="dc-empty">Memuat data…</div></div>
   <div class="dh-help">Butuh bantuan? Hubungi Bidang PSU &amp; Pertanahan Dinas Perumahan Rakyat dan Kawasan Permukiman Kabupaten Karimun di <a href="mailto:bidangpsupertanahan@gmail.com">bidangpsupertanahan@gmail.com</a>.</div>
 </section>
 <div id="adminArea">
-<div id="toolbar" class="actionbar">
-  <div class="agroup"><span class="glabel">Tandai di peta</span>
-    <button id="btnPoint">📍 Tandai Titik</button>
-    <button id="btnPolygon">⬡ Tandai Area</button>
-    <button id="btnFinish" class="primary" style="display:none">✓ Selesai Area</button>
-    <button id="btnCancelMode" class="ghost" style="display:none">✕ Batal</button>
-    <button id="btnLocate" class="ghost">🧭 Lokasi Saya</button>
-    <button id="btnGpsMark" class="ghost">📌 Tandai Posisi Saya</button>
+<section class="mapcard"><div class="mapwrap">
+  <div id="map"></div>
+  <div class="maptools" id="maptools">
+    <button id="btnPoint" class="tool" title="Tandai titik lokasi"><span data-ic="pin" data-sz="17"></span><span class="lbl">Titik</span></button>
+    <button id="btnPolygon" class="tool" title="Gambar area perumahan"><span data-ic="poly" data-sz="17"></span><span class="lbl">Area</span></button>
+    <button id="btnFinish" class="tool done" style="display:none"><span data-ic="check" data-sz="17"></span><span class="lbl">Selesai</span></button>
+    <button id="btnCancelMode" class="tool" style="display:none"><span data-ic="x" data-sz="17"></span><span class="lbl">Batal</span></button>
+    <i class="tsep"></i>
+    <button id="btnLocate" class="tool" title="Pusatkan peta ke lokasi saya"><span data-ic="locate" data-sz="17"></span><span class="lbl">Lokasi saya</span></button>
+    <button id="btnGpsMark" class="tool" title="Tandai posisi saya sebagai lokasi perumahan"><span data-ic="target" data-sz="17"></span><span class="lbl">Tandai posisi saya</span></button>
   </div>
-  <div class="agroup"><span class="glabel">Data</span>
-    <button id="btnAddNew" class="primary">➕ Perumahan Baru</button>
-    <button id="btnImport" class="ghost">📥 Impor Excel</button>
-    <button id="btnRefresh" class="ghost">🔄 Muat Ulang</button>
-  </div>
-  <input id="importFile" type="file" accept=".xlsx,.xls" style="display:none">
-  <div id="mapStatus"></div>
-</div>
-<div id="map"></div>
+  <div id="mapStatus" class="mapstatus"></div>
+</div></section>
 <div id="dataSection">
   <div class="data-head">
-    <div>
-      <h2>Daftar Perumahan</h2>
-      <p id="countText" style="margin:0;color:var(--text-soft);font-size:.85rem;"></p>
-    </div>
-    <div class="export-btns">
-      <button id="btnExportExcel">⬇ Excel…</button>
-      <button id="btnExportPdf">🖨 PDF / Cetak…</button>
+    <div><h2>Daftar Perumahan</h2><p id="countText" class="muted" style="margin:0;font-size:.84rem"></p></div>
+    <div class="data-actions">
+      <button id="btnRefresh" class="iconbtn" title="Muat ulang data" aria-label="Muat ulang data"><span data-ic="refresh" data-sz="18"></span></button>
+      <button id="btnImport"><span data-ic="upload" data-sz="16"></span>Impor Excel</button>
+      <div class="menuwrap">
+        <button id="btnExportMenu"><span data-ic="download" data-sz="16"></span>Ekspor<span data-ic="chev" data-sz="14"></span></button>
+        <div id="exportMenu" class="menu" style="display:none">
+          <button id="btnExportExcel" class="menuitem">Excel (.xlsx)…</button>
+          <button id="btnExportPdf" class="menuitem">PDF / Cetak…</button>
+        </div>
+      </div>
+      <button id="btnAddNew" class="primary"><span data-ic="plus" data-sz="16"></span>Perumahan Baru</button>
     </div>
   </div>
-  <div id="summary" class="summary"></div>
+  <input id="importFile" type="file" accept=".xlsx,.xls" style="display:none">
+  <div id="summary"></div>
   <div class="filterbar">
-    <input id="searchInput" type="text" placeholder="🔍 Cari nama perumahan, pengembang, atau nomor dokumen...">
-    <select id="filterStatus">
-      <option value="">Semua keterangan penyerahan</option>
-      <option>Sudah Penyerahan</option>
-      <option>Proses Penyerahan</option>
-      <option>Masuk Permohonan</option>
-      <option>Tahap Pembangunan</option>
-      <option>Belum Penyerahan</option>
-      <option value="(kosong)">Keterangan belum diisi</option>
-    </select>
+    <div class="searchbox"><span data-ic="search" data-sz="16"></span><input id="searchInput" type="search" placeholder="Cari perumahan, pengembang, atau nomor" autocomplete="off"></div>
     <select id="filterCek">
       <option value="">Semua kelengkapan</option>
       <option value="nofile_any">Ada nomor dokumen tapi file belum diunggah</option>
@@ -438,8 +559,19 @@ html.zoomvis .topbar{max-width:var(--vw);}
       <option value="sudah_no_bast">Sudah Penyerahan tetapi nomor BAST kosong</option>
       <option value="noloc">Belum ditandai di peta</option>
     </select>
+    <select id="filterStatus" style="display:none">
+      <option value="">Semua keterangan penyerahan</option>
+      <option>Sudah Penyerahan</option>
+      <option>Proses Penyerahan</option>
+      <option>Masuk Permohonan</option>
+      <option>Tahap Pembangunan</option>
+      <option>Belum Penyerahan</option>
+      <option value="(kosong)">Keterangan belum diisi</option>
+    </select>
+    <button id="btnResetFilter" class="linkbtn" style="display:none">Reset filter</button>
+    <button id="btnAllCols" class="linkbtn">Semua kolom</button>
   </div>
-  <p class="legend">📎 = file dokumen yang sudah diunggah (arahkan kursor untuk melihat nomor, tanggal, dan perihalnya). "belum ada file" = nomornya sudah tercatat tapi filenya belum diunggah. Tanda ~ pada Luas = dihitung otomatis dari gambar area di peta.</p>
+  <details class="note"><summary>Keterangan tabel</summary><p>Tulisan “belum ada file” berarti nomor dokumen sudah tercatat tetapi filenya belum diunggah. Tanda ~ pada Luas berarti angka dihitung otomatis dari gambar area di peta. Arahkan kursor ke tautan file untuk melihat nomor, tanggal, dan perihalnya.</p></details>
   <div class="table-wrap" id="tableWrap">
   <table id="dataTable">
     <thead id="theadMain"><tr><th class="sticky-col" id="th_nama" data-sort="nama">Nama Perumahan</th><th id="th_developer" data-sort="developer">Nama Pengembang</th><th>Tipe Rumah</th><th id="th_jumlah_unit" data-sort="jumlah_unit">Unit</th><th>NPHD</th><th>BAST</th><th>IMB / PBG</th><th>No. KKPR / Izin Lokasi</th><th>Sertifikat Tanah</th><th id="th_status_penyerahan" data-sort="status_penyerahan">Keterangan</th><th id="th_luas" data-sort="luas">Luas Area (m²)</th><th>Jenis</th><th>Luas PSU (m²)</th><th>Jenis PSU</th><th>Time Line Penyerahan</th><th class="no-print">Aksi</th></tr></thead>
@@ -493,9 +625,9 @@ html.zoomvis .topbar{max-width:var(--vw);}
     <h1>ASET PSU DISPERKIM</h1>
     <p>APLIKASI LAYANAN SERAH TERIMA PRASARANA, SARANA DAN UTILITAS UMUM DISPERKIM</p>
     <ul class="ab-list">
-      <li><span>📝</span><div><b>Ajukan penyerahan PSU secara online</b></div></li>
-      <li><span>📎</span><div><b>Unggah dokumen perizinan tanpa ribet</b></div></li>
-      <li><span>🔔</span><div><b>Pantau status dan terima notifikasi</b></div></li>
+      <li><span data-ic="doc" data-sz="20"></span><div><b>Ajukan penyerahan PSU secara online</b></div></li>
+      <li><span data-ic="upload" data-sz="20"></span><div><b>Unggah dokumen perizinan tanpa ribet</b></div></li>
+      <li><span data-ic="bell" data-sz="20"></span><div><b>Pantau status dan terima notifikasi</b></div></li>
     </ul>
     <div class="ab-foot">© ASET PSU DISPERKIM</div>
   </div>
@@ -506,7 +638,7 @@ html.zoomvis .topbar{max-width:var(--vw);}
       <h2>Selamat datang</h2>
       <p class="asub">Masuk untuk mengelola permohonan penyerahan PSU perumahan.</p>
       <label>Email atau username<input id="loginUser" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="nama@perusahaan.com"></label>
-      <label>Sandi<div class="pwrow"><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan sandi"><button type="button" class="eye" data-eye="loginPass" aria-label="Tampilkan sandi">👁</button></div></label>
+      <label>Sandi<div class="pwrow"><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan sandi"><button type="button" class="eye" data-eye="loginPass" aria-label="Tampilkan sandi"><span data-ic="eye" data-sz="18"></span></button></div></label>
       <div id="loginErr" class="aerr"></div>
       <button id="loginGo" class="primary block">Masuk</button>
       <div class="authlinks"><a id="goDaftar">Belum punya akun? Daftar</a><a id="goLupa">Lupa sandi?</a></div>
@@ -519,8 +651,8 @@ html.zoomvis .topbar{max-width:var(--vw);}
       <label>Nama perusahaan / pengembang<input id="reg_nama" type="text" placeholder="PT Contoh Jaya Propertindo"></label>
       <label>Email<input id="reg_email" type="email" autocomplete="email" placeholder="nama@perusahaan.com"></label>
       <label>No. telepon / WhatsApp<input id="reg_telp" type="tel" placeholder="08xxxxxxxxxx"></label>
-      <label>Sandi (minimal 8 karakter)<div class="pwrow"><input id="reg_sandi" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="reg_sandi" aria-label="Tampilkan sandi">👁</button></div></label>
-      <label>Ulangi sandi<div class="pwrow"><input id="reg_sandi2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="reg_sandi2" aria-label="Tampilkan sandi">👁</button></div></label>
+      <label>Sandi (minimal 8 karakter)<div class="pwrow"><input id="reg_sandi" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="reg_sandi" aria-label="Tampilkan sandi"><span data-ic="eye" data-sz="18"></span></button></div></label>
+      <label>Ulangi sandi<div class="pwrow"><input id="reg_sandi2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="reg_sandi2" aria-label="Tampilkan sandi"><span data-ic="eye" data-sz="18"></span></button></div></label>
       <div id="regMsg" class="aerr"></div>
       <button id="regGo" class="primary block">Daftar</button>
       <div class="authlinks"><a id="regCancel">Sudah punya akun? Masuk</a></div>
@@ -530,7 +662,7 @@ html.zoomvis .topbar{max-width:var(--vw);}
       <p id="kodeInfo" class="asub"></p>
       <label>Email<input id="kode_email" type="email"></label>
       <label>Kode 6 digit dari email<input id="kode_in" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="123456" style="letter-spacing:.35em;font-size:1.25rem;text-align:center"></label>
-      <label id="kodeBaruRow">Sandi baru (minimal 8 karakter)<div class="pwrow"><input id="kode_baru" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="kode_baru" aria-label="Tampilkan sandi">👁</button></div></label>
+      <label id="kodeBaruRow">Sandi baru (minimal 8 karakter)<div class="pwrow"><input id="kode_baru" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="kode_baru" aria-label="Tampilkan sandi"><span data-ic="eye" data-sz="18"></span></button></div></label>
       <div id="kodeMsg" class="aerr"></div>
       <div class="arow"><button id="kodeSend" class="ghost">Kirim kode</button><button id="kodeOk" class="primary">Konfirmasi</button></div>
       <div class="authlinks"><a id="kodeCancel">← Kembali ke halaman masuk</a></div>
@@ -583,14 +715,14 @@ html.zoomvis .topbar{max-width:var(--vw);}
       <div id="helpAdmin">
       <h4>1. Menandai lokasi perumahan</h4>
       <ul>
-        <li>Klik <b>📍 Tandai Titik</b> atau <b>⬡ Tandai Area</b>, lalu klik di peta (untuk area: klik beberapa titik di sekeliling kawasan, lalu <b>✓ Selesai Area</b>).</li>
-        <li>Akan ditanya <b>"Lokasi ini untuk perumahan apa?"</b>: pilih perumahan yang sudah ada di data, atau <b>➕ Perumahan baru</b>. Perumahan yang lokasinya berdekatan atau bertumpuk diberi tanda ⭐ supaya tidak terjadi data ganda.</li>
-        <li>Dari tabel: <b>📍 Tandai</b> (belum punya lokasi) atau <b>📍 Ubah lokasi</b>; <b>🎯 Lihat</b> membawa peta ke lokasinya. <b>📌 Tandai Posisi Saya</b> memakai GPS (untuk survei di lapangan).</li>
+        <li>Klik <b>Tandai Titik</b> atau <b>Tandai Area</b>, lalu klik di peta (untuk area: klik beberapa titik di sekeliling kawasan, lalu <b>✓ Selesai Area</b>).</li>
+        <li>Akan ditanya <b>"Lokasi ini untuk perumahan apa?"</b>: pilih perumahan yang sudah ada di data, atau <b>Perumahan baru</b>. Perumahan yang lokasinya berdekatan atau bertumpuk diberi tanda supaya tidak terjadi data ganda.</li>
+        <li>Dari tabel: <b>Tandai</b> (belum punya lokasi) atau <b>Ubah lokasi</b>; <b>Lihat</b> membawa peta ke lokasinya. <b>Tandai Posisi Saya</b> memakai GPS (untuk survei di lapangan).</li>
       </ul>
       <h4>2. Mengisi data dan dokumen</h4>
       <ul>
         <li>Tiap kolom dokumen (KKPR, IMB/PBG, NPHD, BAST, Sertifikat) punya tombol unggah. Setelah file terunggah, isi <i>dokumen ini tentang apa</i>, nomor, dan tanggalnya, lalu klik <b>Simpan</b> (file baru tercatat setelah Simpan).</li>
-        <li>File masuk ke Google Drive, satu folder per perumahan. Tombol 📁 di tabel membuka foldernya.</li>
+        <li>File masuk ke Google Drive, satu folder per perumahan. Tombol di tabel membuka foldernya.</li>
       </ul>
       <h4>3. Mencari dan memeriksa data</h4>
       <ul>
@@ -598,10 +730,10 @@ html.zoomvis .topbar{max-width:var(--vw);}
         <li>Warna di peta mengikuti <i>keterangan penyerahan</i>. Peta ikut menampilkan hasil pencarian/filter.</li>
       </ul>
       <h4>4. Ekspor dan cetak</h4>
-      <ul><li><b>⬇ Excel…</b> dan <b>🖨 PDF / Cetak…</b>: pilih kolom yang diinginkan (mis. hanya Nama, NPHD, BAST). Yang dimuat = yang tampil di tabel.</li></ul>
+      <ul><li><b>Excel…</b> dan <b>PDF / Cetak…</b>: pilih kolom yang diinginkan (mis. hanya Nama, NPHD, BAST). Yang dimuat = yang tampil di tabel.</li></ul>
       <h4>5. Bekerja bersama</h4>
       <ul>
-        <li>Isi <b>Nama petugas</b> di ⚙ Pengaturan supaya tercatat siapa yang mengubah data. Klik <b>🔄 Muat Ulang</b> untuk melihat perubahan rekan (otomatis juga tiap beberapa menit).</li>
+        <li>Isi <b>Nama petugas</b> di Pengaturan supaya tercatat siapa yang mengubah data. Klik <b>Muat Ulang</b> untuk melihat perubahan rekan (otomatis juga tiap beberapa menit).</li>
         <li>Kalau dua orang mengubah perumahan yang sama, aplikasi memberi peringatan sebelum menimpa. Data yang dihapus disimpan di sheet <b>Sampah</b> pada Google Sheet.</li>
       </ul>
       </div>
@@ -617,8 +749,8 @@ html.zoomvis .topbar{max-width:var(--vw);}
     <h3>Pilih yang ingin diekspor / dicetak</h3>
     <p id="exportInfo" class="hint" style="margin:0 0 10px;"></p>
     <div class="exp-row" id="exportFmtBox">
-      <label class="chk"><input type="radio" name="exportFmt" id="exportFmt_xlsx" value="xlsx"> ⬇ Excel (.xlsx)</label>
-      <label class="chk"><input type="radio" name="exportFmt" id="exportFmt_pdf" value="pdf"> 🖨 Cetak / PDF</label>
+      <label class="chk"><input type="radio" name="exportFmt" id="exportFmt_xlsx" value="xlsx"> Excel (.xlsx)</label>
+      <label class="chk"><input type="radio" name="exportFmt" id="exportFmt_pdf" value="pdf"> Cetak / PDF</label>
     </div>
     <div class="exp-row" id="exportPresets">
       <button type="button" class="ghost" data-preset="all">Semua kolom</button>
@@ -635,7 +767,7 @@ html.zoomvis .topbar{max-width:var(--vw);}
     <label id="exportDocSheetRow" class="chk"><input type="checkbox" id="exportDocSheet" checked> Tambahkan lembar "Dokumen": daftar semua file yang diunggah beserta perihal, nomor, tanggal, dan link</label>
     <div class="modal-actions">
       <button id="exportCancel" class="ghost">Batal</button>
-      <button id="exportGo" class="primary">⬇ Unduh Excel</button>
+      <button id="exportGo" class="primary">Unduh Excel</button>
     </div>
   </div>
 </div>
@@ -644,12 +776,12 @@ html.zoomvis .topbar{max-width:var(--vw);}
   <div class="modal">
     <h3>Lokasi ini untuk perumahan apa?</h3>
     <p id="pickGeoInfo" class="hint" style="margin:0 0 10px;"></p>
-    <input id="pickSearch" type="text" placeholder="🔍 Cari perumahan yang sudah ada (nama atau pengembang)…">
+    <input id="pickSearch" type="text" placeholder="Cari perumahan yang sudah ada (nama atau pengembang)…">
     <div id="pickList" class="picklist"></div>
     <p class="hint" style="margin:6px 0 0;">Pilih perumahan yang sudah ada di data, atau tambahkan sebagai perumahan baru.</p>
     <div class="modal-actions">
       <button id="pickCancel" class="ghost">Batal</button>
-      <button id="pickNew" class="primary">➕ Perumahan baru</button>
+      <button id="pickNew" class="primary">Perumahan baru</button>
     </div>
   </div>
 </div>
@@ -694,7 +826,7 @@ let map,entryLayer,mode=null,tempPoints=[],tempPolyline=null,pendingGeo=null,edi
 let KODE=localStorage.getItem('GIS_KODE')||'',PETUGAS=localStorage.getItem('GIS_PETUGAS')||'';
 let TOKEN=localStorage.getItem('GIS_TOKEN')||'',ME=null;try{ME=JSON.parse(localStorage.getItem('GIS_ME')||'null');}catch(e){ME=null;}
 let sedangKerja=false,formBase='',formSnapshot='',lastLoad=0,lastSig='',layerById={},sortKey='',sortDir='asc';
-const VERSI_APP='4.4';
+const VERSI_APP='5.0';
 function fmtWaktu(iso){const d=new Date(iso);return isNaN(d)?String(iso||''):d.toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});}
 function escapeHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function uid(){return 'p_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);}
@@ -703,7 +835,7 @@ function setStatus(t){document.getElementById('mapStatus').textContent=t;}
 function persistLocal(){localStorage.setItem(STORAGE_KEY,JSON.stringify(entries));}
 function statusBadge(s){
   const cls=s==='Sudah Penyerahan'?'badge-good':s==='Belum Penyerahan'?'badge-bad':(s==='Proses Penyerahan'||s==='Masuk Permohonan'||s==='Tahap Pembangunan')?'badge-warn':'badge-neutral';
-  return s?`<span class="badge ${cls}">${escapeHtml(s)}</span>`:'-';
+  return s?`<span class="badge ${cls}" style="--bd:${warnaStatus(s)}">${escapeHtml(s)}</span>`:'-';
 }
 function docTotalCount(dok){
   if(!dok)return 0;
@@ -741,7 +873,7 @@ function docCell(d,cat){
   else if(t)h+=`<div class="muted">${escapeHtml(t)}</div>`;
   files.forEach(f=>{
     const tip=[f.name,f.nomor&&('No. '+f.nomor),f.tanggal&&fmtTanggal(f.tanggal),f.tentang].filter(Boolean).join(' • ');
-    h+=`<a class="filelink" href="${escapeHtml(safeUrl(f.url))}" target="_blank" rel="noopener" title="${escapeHtml(tip)}">📎 ${escapeHtml(truncate(f.tentang||f.name,26))}</a>`;
+    h+=`<a class="filelink" href="${escapeHtml(safeUrl(f.url))}" target="_blank" rel="noopener" title="${escapeHtml(tip)}">${escapeHtml(truncate(f.tentang||f.name,26))}</a>`;
   });
   if(needsFile(d,cat)&&!files.length)h+='<div class="nofile">belum ada file</div>';
   return h||'-';
@@ -845,7 +977,7 @@ function initMap(){
     L.tileLayer(ESRI+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,zIndex:3})
   ]);
   streetLayer.addTo(map);
-  L.control.layers({'🗺️ Jalan':streetLayer,'🛰️ Satelit':satelliteLayer,'🛰️ Hybrid (Satelit+Jalan)':hybridLayer},null,{position:'topright'}).addTo(map);
+  L.control.layers({'Jalan':streetLayer,'Satelit':satelliteLayer,'Hybrid (Satelit+Jalan)':hybridLayer},null,{position:'topright'}).addTo(map);
   entryLayer=L.layerGroup().addTo(map);
   agregarLegenda();
   map.on('zoomend',perbaruiLabelPeta);perbaruiLabelPeta();
@@ -954,7 +1086,7 @@ async function loadEntries(opts){
     (json.data||[]).forEach(d=>{entries[d.id]=d;});
     lastLoad=Date.now();
   }catch(err){
-    if(silent){setStatus('Gagal memuat ulang otomatis — coba tombol 🔄 Muat Ulang.');return;}
+    if(silent){setStatus('Gagal memuat ulang otomatis — coba tombol Muat Ulang.');return;}
     alert('Gagal memuat data dari Google Sheets. Periksa koneksi internet, URL Apps Script, dan kode akses di Pengaturan.\n\n'+err.message);
   }
   if(!silent)setStatus('');
@@ -990,7 +1122,7 @@ document.getElementById('setupTest').addEventListener('click',async()=>{
   const out=document.getElementById('setupTestResult');
   const base=document.getElementById('apiUrlInput').value.trim()||API_URL;
   if(!base){out.textContent='Isi URL Web App dulu, baru klik Tes Koneksi.';return;}
-  out.textContent='⏳ Menguji koneksi ke Google Sheets & Drive…';
+  out.textContent='Menguji koneksi ke Google Sheets & Drive…';
   try{
     const kd=document.getElementById('kodeInput').value.trim();
     const res=await fetch(base+(base.includes('?')?'&':'?')+'cek=1'+(kd?'&kode='+encodeURIComponent(kd):''));
@@ -1003,10 +1135,10 @@ document.getElementById('setupTest').addEventListener('click',async()=>{
     if(j.folder&&j.folder.ok)parts.push('✓ Folder dokumen: "'+escapeHtml(j.folder.nama)+'" ('+escapeHtml(j.folder.mode)+') — bisa ditulisi. <a href="'+escapeHtml(j.folder.url)+'" target="_blank" rel="noopener">Buka folder</a>');
     else parts.push('✗ Folder dokumen BELUM bisa dipakai ('+escapeHtml((j.folder&&j.folder.mode)||'')+'):<br>'+escapeHtml((j.folder&&j.folder.error)||'penyebab tidak diketahui'));
     if(j.emailOk!==undefined)parts.push(j.emailOk?'✓ Email siap dipakai (sisa kuota hari ini: '+escapeHtml(j.emailSisa)+')':'✗ Izin kirim email BELUM diberikan, jadi pendaftaran pengembang & notifikasi belum bisa jalan. Di editor Apps Script jalankan fungsi izinkanAkses, setujui izinnya (Advanced > Go to ... > Allow), lalu Deploy > Manage deployments > New version.');
-    if(Number(j.versi)<13)parts.push('⚠ Script Anda masih versi '+escapeHtml(j.versi)+'. Fitur baru (daftar akun & unggah dokumen pengembang, notifikasi email) butuh Code.gs versi 13: tempel Code.gs terbaru lalu Deploy > Manage deployments > New version.');
+    if(Number(j.versi)<13)parts.push('Script Anda masih versi '+escapeHtml(j.versi)+'. Fitur baru (daftar akun & unggah dokumen pengembang, notifikasi email) butuh Code.gs versi 13: tempel Code.gs terbaru lalu Deploy > Manage deployments > New version.');
     if(j.aksesKode!==undefined){
-      if(j.loginWajib)parts.push('🔐 Login aktif: data hanya bisa dibuka setelah masuk.'+(j.adaAdmin===false?' ⚠ Belum ada akun admin: di editor Apps Script jalankan fungsi buatAdminPertama sekali.':''));else parts.push(j.aksesKode?'🔒 Kode akses aktif: hanya perangkat yang mengisi kode yang benar yang bisa membaca/mengubah data.':'⚠ Kode akses belum dipakai: siapa pun yang tahu URL Web App bisa membaca dan mengubah data. Disarankan mengisi KODE_AKSES di Code.gs (opsional).');
-      parts.push(j.berbagiPublik?'ℹ File yang diunggah bisa dibuka siapa saja yang memegang link-nya (ubah di Code.gs: FILE_BISA_DIBUKA_DENGAN_LINK).':'🔒 File yang diunggah hanya bisa dibuka orang yang punya akses ke folder Drive.');
+      if(j.loginWajib)parts.push('Login aktif: data hanya bisa dibuka setelah masuk.'+(j.adaAdmin===false?' Belum ada akun admin: di editor Apps Script jalankan fungsi buatAdminPertama sekali.':''));else parts.push(j.aksesKode?'Kode akses aktif: hanya perangkat yang mengisi kode yang benar yang bisa membaca/mengubah data.':'Kode akses belum dipakai: siapa pun yang tahu URL Web App bisa membaca dan mengubah data. Disarankan mengisi KODE_AKSES di Code.gs (opsional).');
+      parts.push(j.berbagiPublik?'ℹ File yang diunggah bisa dibuka siapa saja yang memegang link-nya (ubah di Code.gs: FILE_BISA_DIBUKA_DENGAN_LINK).':'File yang diunggah hanya bisa dibuka orang yang punya akses ke folder Drive.');
     }
     out.innerHTML=parts.join('<br>');
   }catch(err){out.textContent='✗ '+err.message;}
@@ -1016,14 +1148,14 @@ document.getElementById('setupRapikan').addEventListener('click',async()=>{
   const out=document.getElementById('setupTestResult');
   if(!API_URL){out.textContent='Sambungkan ke Google Sheets dulu (isi URL Web App, klik Simpan & Sambungkan), baru rapikan folder.';return;}
   if(!confirm('Semua file dokumen yang tercatat di aplikasi akan DIPINDAHKAN ke subfolder per perumahan di Google Drive (satu folder untuk satu perumahan).\n\nLink dokumen di aplikasi tidak berubah dan tidak ada file yang dihapus. Boleh dijalankan berulang kali.\n\nLanjutkan?'))return;
-  out.textContent='⏳ Merapikan folder Drive… bisa beberapa menit kalau filenya banyak. Jangan tutup halaman ini.';
+  out.textContent='Merapikan folder Drive… bisa beberapa menit kalau filenya banyak. Jangan tutup halaman ini.';
   try{
     const res=await apiCall('rapikanFolder');
     if(!res.ok)throw new Error(res.error||'gagal');
     await loadEntries();
     const parts=['✓ '+(res.selesai?'Selesai':'Sebagian selesai')+': '+res.dipindah+' file dipindahkan ke folder perumahan, '+res.sudahRapi+' sudah rapi sebelumnya, '+res.gagal+' gagal (dari '+res.perumahan+' perumahan yang punya dokumen).'];
-    if(!res.selesai)parts.push('⚠ Waktu kerja Google habis sebelum semua file terproses. Klik "Rapikan Folder Dokumen" sekali lagi untuk melanjutkan.');
-    if(res.dipindah+res.sudahRapi>0)parts.push('📁 Tombol folder per perumahan sekarang tampil di tabel, di sebelah nama perumahan.');
+    if(!res.selesai)parts.push('Waktu kerja Google habis sebelum semua file terproses. Klik "Rapikan Folder Dokumen" sekali lagi untuk melanjutkan.');
+    if(res.dipindah+res.sudahRapi>0)parts.push('Tombol folder per perumahan sekarang tampil di tabel, di sebelah nama perumahan.');
     (res.galat||[]).forEach(g=>parts.push('✗ '+escapeHtml(g)));
     out.innerHTML=parts.join('<br>');
   }catch(err){
@@ -1063,11 +1195,11 @@ function renderPickList(){
   const chip=d=>(d.geometri&&d.geometri.length)?'<span class="badge badge-neutral">sudah ada lokasi</span>':'<span class="badge badge-warn">belum ada lokasi</span>';
   const item=(id,why)=>{
     const d=entries[id];
-    return `<button type="button" class="pickitem" data-id="${escapeHtml(id)}"><span><span class="pickname">${noOf[id]}. ${escapeHtml(d.nama)}</span><span class="pickmeta">${escapeHtml([d.developer,d.status_penyerahan].filter(Boolean).join(' · ')||'—')}</span>${why?`<span class="pickwhy">⚠ ${escapeHtml(why)}</span>`:''}</span>${chip(d)}</button>`;
+    return `<button type="button" class="pickitem" data-id="${escapeHtml(id)}"><span><span class="pickname">${noOf[id]}. ${escapeHtml(d.nama)}</span><span class="pickmeta">${escapeHtml([d.developer,d.status_penyerahan].filter(Boolean).join(' · ')||'—')}</span>${why?`<span class="pickwhy">${escapeHtml(why)}</span>`:''}</span>${chip(d)}</button>`;
   };
   const group=(title,arr,withWhy)=>arr.length?`<div class="pickgroup">${title} (${arr.length})</div>`+arr.map(x=>item(x.id,withWhy?x.rel.text:'')).join(''):'';
-  const html=group('⭐ Kemungkinan cocok — lokasinya berdekatan / bertumpuk',suggest,true)+group('Belum ada lokasi di peta',noLoc,false)+group('Sudah ada lokasi di peta',hasLoc,false);
-  document.getElementById('pickList').innerHTML=html||'<div class="pickempty">Tidak ada perumahan yang cocok. Kalau memang belum ada di data, pakai tombol ➕ Perumahan baru.</div>';
+  const html=group('Kemungkinan cocok — lokasinya berdekatan / bertumpuk',suggest,true)+group('Belum ada lokasi di peta',noLoc,false)+group('Sudah ada lokasi di peta',hasLoc,false);
+  document.getElementById('pickList').innerHTML=html||'<div class="pickempty">Tidak ada perumahan yang cocok. Kalau memang belum ada di data, pakai tombol Perumahan baru.</div>';
 }
 function choosePerumahan(id){
   const d=entries[id];
@@ -1099,7 +1231,7 @@ function buildFormFields(){
     else if(f.type==='textarea')html=`<label>${f.label}<textarea id="f_${f.id}" rows="2"></textarea></label>`;
     else html=`<label>${f.label}<input id="f_${f.id}" type="${f.type}"${f.type==='number'?' step="any" min="0"':''}></label>`;
     if(f.doc){
-      html+=`<div class="docfield"><div class="doclist" id="doclist_${f.doc}"></div><label class="doc-upload-label">📎 Unggah dokumen ${f.docLabel||f.doc} (PDF/foto, maks ${MAX_UPLOAD_MB} MB)<input type="file" data-doccat="${f.doc}" class="docfile-input"></label><div class="docstatus" id="docstatus_${f.doc}"></div></div>`;
+      html+=`<div class="docfield"><div class="doclist" id="doclist_${f.doc}"></div><label class="doc-upload-label">Unggah dokumen ${f.docLabel||f.doc} (PDF/foto, maks ${MAX_UPLOAD_MB} MB)<input type="file" data-doccat="${f.doc}" class="docfile-input"></label><div class="docstatus" id="docstatus_${f.doc}"></div></div>`;
     }
     if(f.id==='luas')html+='<div class="hint" id="luasHint"></div>';
     return html;
@@ -1132,7 +1264,7 @@ document.getElementById('dynamicFields').addEventListener('change',async e=>{
   if(!file)return;
   const st=document.getElementById('docstatus_'+cat);
   const show=(msg,cls)=>{st.textContent=msg;st.className='docstatus'+(cls?' '+cls:'');};
-  if(!useRemote){show('Unggah dokumen hanya aktif saat tersambung ke Google Sheets/Drive. Buka ⚙ Pengaturan untuk menyambungkan.','err');input.value='';return;}
+  if(!useRemote){show('Unggah dokumen hanya aktif saat tersambung ke Google Sheets/Drive. Buka Pengaturan untuk menyambungkan.','err');input.value='';return;}
   const mb=file.size/1048576;
   if(mb>MAX_UPLOAD_MB){show('File terlalu besar ('+mb.toFixed(1)+' MB). Maksimal '+MAX_UPLOAD_MB+' MB — kompres dulu file-nya.','err');input.value='';return;}
   const nama=document.getElementById('f_nama').value.trim();
@@ -1143,7 +1275,7 @@ document.getElementById('dynamicFields').addEventListener('change',async e=>{
   let timer=null;
   const tick=()=>{
     if(sess!==formSession){clearInterval(timer);return;}
-    show('⏳ Mengunggah "'+file.name+'" ('+mb.toFixed(1)+' MB)… '+Math.round((Date.now()-t0)/1000)+' dtk. Jangan tutup form ini.');
+    show('Mengunggah "'+file.name+'" ('+mb.toFixed(1)+' MB)… '+Math.round((Date.now()-t0)/1000)+' dtk. Jangan tutup form ini.');
   };
   tick();
   timer=setInterval(tick,1000);
@@ -1181,10 +1313,10 @@ document.getElementById('dynamicFields').addEventListener('input',e=>{
   if(el)el.innerHTML=docSummaryHtml(doc);
 });
 function docSummary(d){return [d.nomor&&('No. '+d.nomor),d.tanggal&&fmtTanggal(d.tanggal),d.tentang].filter(Boolean).join(' · ');}
-function docSummaryHtml(d){const s=docSummary(d);return s?escapeHtml(s):'<i>Detail dokumen belum diisi — klik ✎ Detail</i>';}
+function docSummaryHtml(d){const s=docSummary(d);return s?escapeHtml(s):'<i>Detail dokumen belum diisi — klik Detail</i>';}
 function docItemHtml(cat,d,i){
   const a=`data-cat="${cat}" data-i="${i}"`;
-  return `<div class="docitem"><div class="docrow"><a href="${escapeHtml(safeUrl(d.url))}" target="_blank" rel="noopener">📎 ${escapeHtml(d.name)}</a><span class="docbtns"><button type="button" class="ghost doc-toggle" ${a}>${d._open?'▲ Tutup':'✎ Detail'}</button><button type="button" class="danger doc-remove" ${a}>✕</button></span></div>`
+  return `<div class="docitem"><div class="docrow"><a href="${escapeHtml(safeUrl(d.url))}" target="_blank" rel="noopener">${escapeHtml(d.name)}</a><span class="docbtns"><button type="button" class="ghost doc-toggle" ${a}>${d._open?'▲ Tutup':'Detail'}</button><button type="button" class="danger doc-remove" ${a}>✕</button></span></div>`
     +`<div class="docsummary" id="docsum_${cat}_${i}">${docSummaryHtml(d)}</div>`
     +(d._open?`<div class="docdetail"><label>Dokumen ini tentang apa (perihal)<input type="text" data-k="tentang" ${a} value="${escapeHtml(d.tentang||'')}" placeholder="Contoh: Berita Acara Serah Terima Hibah PSU Tahap I"></label><div class="grid2"><label>Nomor dokumen<input type="text" data-k="nomor" ${a} value="${escapeHtml(d.nomor||'')}"></label><label>Tanggal dokumen<input type="date" data-k="tanggal" ${a} value="${escapeHtml(d.tanggal||'')}"></label></div></div>`:'')
     +`</div>`;
@@ -1304,7 +1436,7 @@ document.getElementById('formSave').addEventListener('click',async()=>{
     entries[id]=data;persistLocal();renderAll();
   }
   closeForm();
-  if(namaLama&&namaLama!==nama&&adaDok)alert('Nama perumahan diubah ("'+namaLama+'" → "'+nama+'").\n\nFile dokumennya di Google Drive masih ada di folder dengan nama lama. Buka ⚙ Pengaturan > Rapikan Folder Dokumen supaya file dipindahkan ke folder dengan nama baru.');
+  if(namaLama&&namaLama!==nama&&adaDok)alert('Nama perumahan diubah ("'+namaLama+'" → "'+nama+'").\n\nFile dokumennya di Google Drive masih ada di folder dengan nama lama. Buka Pengaturan > Rapikan Folder Dokumen supaya file dipindahkan ke folder dengan nama baru.');
 });
 
 document.getElementById('searchInput').addEventListener('input',e=>{searchTerm=e.target.value.toLowerCase().trim();searchRaw=e.target.value.trim();renderAll();});
@@ -1378,8 +1510,8 @@ function popupHtml(id){
     +(d.developer?'<div class="popmeta">'+escapeHtml(d.developer)+'</div>':'')
     +'<div class="popmeta">'+statusBadge(d.status_penyerahan)+(d.jumlah_unit?' · '+escapeHtml(d.jumlah_unit)+' unit':'')+'</div>'
     +'<div class="popmeta">'+escapeHtml(kelengkapanText(d))+'</div>'
-    +'<div class="popbtns"><button type="button" data-pop="edit">✏ Edit data</button><button type="button" class="ghost" data-pop="loc">📍 Ubah lokasi</button>'
-    +(fu?'<a class="folderlink" href="'+escapeHtml(safeUrl(fu))+'" target="_blank" rel="noopener" title="Buka folder Google Drive perumahan ini">📁</a>':'')+'</div></div>';
+    +'<div class="popbtns"><button type="button" data-pop="edit">Edit data</button><button type="button" class="ghost" data-pop="loc">Ubah lokasi</button>'
+    +(fu?'<a class="folderlink" href="'+escapeHtml(safeUrl(fu))+'" target="_blank" rel="noopener" title="Buka folder Google Drive perumahan ini"></a>':'')+'</div></div>';
 }
 function sambungPopup(popup,id){
   const el=popup&&popup.getElement?popup.getElement():null;
@@ -1396,7 +1528,7 @@ function mulaiUbahLokasi(id){
   if(!d)return;
   if(d.geometri&&d.geometri.length&&!confirm('Perumahan "'+d.nama+'" sudah punya lokasi di peta ('+(d.tipe==='poligon'?'area':'titik')+').\n\nTandai lokasi baru di peta? Lokasi lamanya akan diganti setelah Anda menandai.'))return;
   attachToId=id;
-  setStatus('Pilih "📍 Tandai Titik" atau "⬡ Tandai Area" di atas, lalu klik di peta untuk menandai lokasi "'+d.nama+'".');
+  setStatus('Pilih "Tandai Titik" atau "Tandai Area" di atas, lalu klik di peta untuk menandai lokasi "'+d.nama+'".');
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function lihatDiPeta(id){
@@ -1437,9 +1569,9 @@ function renderSummary(){
   let h=`<span class="sumtotal"><b>${fmtNum(all.length)}</b> perumahan · <b>${fmtNum(unit)}</b> unit rumah</span>`;
   Object.keys(WARNA_STATUS).forEach(s=>{if(cnt[s])h+=chip('data-fs',s,s,cnt[s],WARNA_STATUS[s],filterStatus===s);});
   if(cnt[''])h+=chip('data-fs','(kosong)','Keterangan belum diisi',cnt[''],WARNA_KOSONG,filterStatus==='(kosong)');
-  if(tanpaLokasi)h+=chip('data-fc','noloc','📍 Belum ada lokasi',tanpaLokasi,'',filterCek==='noloc');
-  if(fileBelum)h+=chip('data-fc','nofile_any','📎 Nomor ada, file belum diunggah',fileBelum,'',filterCek==='nofile_any');
-  if(sudahTanpaBast&&!(ME&&ME.peran==='pengembang'))h+=chip('data-fc','sudah_no_bast','⚠ Sudah Penyerahan, nomor BAST kosong',sudahTanpaBast,'',filterCek==='sudah_no_bast');
+  if(tanpaLokasi)h+=chip('data-fc','noloc','Belum ada lokasi',tanpaLokasi,'',filterCek==='noloc');
+  if(fileBelum)h+=chip('data-fc','nofile_any','Nomor ada, file belum diunggah',fileBelum,'',filterCek==='nofile_any');
+  if(sudahTanpaBast&&!(ME&&ME.peran==='pengembang'))h+=chip('data-fc','sudah_no_bast','Sudah Penyerahan, nomor BAST kosong',sudahTanpaBast,'',filterCek==='sudah_no_bast');
   if(searchTerm||filterStatus||filterCek)h+='<button type="button" class="sumchip clear" data-clear="1">✕ Hapus semua filter</button>';
   el.innerHTML=h;
 }
@@ -1457,10 +1589,10 @@ document.getElementById('summary').addEventListener('click',e=>{
 function rowHtml(id,d,no){
   const hasGeo=d.geometri&&d.geometri.length;
   const locBtn=hasGeo
-    ?`<button data-id="${id}" data-act="goto" title="Tampilkan lokasinya di peta">🎯</button><button data-id="${id}" data-act="loc" class="ghost">📍</button>`
-    :`<button data-id="${id}" data-act="loc">📍 Tandai</button>`;
+    ?`<button class="icb" data-id="${id}" data-act="goto" title="Lihat di peta" aria-label="Lihat di peta">${ic('target',16)}</button><button class="icb" data-id="${id}" data-act="loc" title="Ubah lokasi" aria-label="Ubah lokasi">${ic('pin',16)}</button>`
+    :`<button class="icb" data-id="${id}" data-act="loc" title="Tandai lokasi di peta" aria-label="Tandai lokasi di peta">${ic('pinplus',16)}</button>`;
   const fu=folderUrlOf(d);
-  const folderBtn=fu?` <a class="folderlink" href="${escapeHtml(safeUrl(fu))}" target="_blank" rel="noopener" title="Buka folder Google Drive perumahan ini (semua file dokumennya)">📁</a>`:'';
+  const folderBtn=fu?`<a class="folderlink" href="${escapeHtml(safeUrl(fu))}" target="_blank" rel="noopener" title="Buka folder Google Drive perumahan ini">${ic('folder',15)}</a>`:'';
   return `<td class="sticky-col"><span class="muted">${no}.</span> <b>${escapeHtml(d.nama)}</b>${folderBtn}</td>`
     +`<td>${escapeHtml(d.developer)||'-'}</td>`
     +`<td class="doctext">${escapeHtml(d.tipe_rumah)||'-'}</td>`
@@ -1476,7 +1608,7 @@ function rowHtml(id,d,no){
     +`<td>${d.luas_psu?fmtNum(d.luas_psu):'-'}</td>`
     +`<td class="doctext">${escapeHtml(d.jenis_psu)||'-'}</td>`
     +`<td class="doctext">${escapeHtml(tlText(d.timeline_penyerahan))||'-'}</td>`
-    +`<td class="no-print">${locBtn}<button data-id="${id}" data-act="edit">Edit</button><button data-id="${id}" data-act="del" class="danger">Hapus</button></td>`;
+    +`<td class="no-print acts">${locBtn}<button class="icb" data-id="${id}" data-act="edit" title="Edit data" aria-label="Edit data">${ic('edit',16)}</button><button class="icb danger" data-id="${id}" data-act="del" title="Hapus" aria-label="Hapus">${ic('trash',16)}</button></td>`;
 }
 function renderAll(){
   entryLayer.clearLayers();layerById={};
@@ -1500,7 +1632,7 @@ function renderAll(){
   });
 }
 document.getElementById('tbody').addEventListener('click',async e=>{
-  const id=e.target.dataset&&e.target.dataset.id,act=e.target.dataset&&e.target.dataset.act;
+  const bt=e.target.closest?e.target.closest('[data-act]'):null,id=bt&&bt.dataset.id,act=bt&&bt.dataset.act;
   if(!id||!entries[id])return;
   if(act==='edit'){editId=id;pendingGeo=null;openForm();}
   else if(act==='loc')mulaiUbahLokasi(id);
@@ -1666,7 +1798,7 @@ function openExport(fmt){
 }
 function updateExportWarn(){
   const n=exportPrefs[exportFmt].filter(k=>EXPORT_COLS.some(c=>c.k===k&&!(exportFmt==='pdf'&&c.excelOnly))).length;
-  document.getElementById('exportWarn').textContent=(exportFmt==='pdf'&&n>KOLOM_CETAK_MAKS)?'⚠ '+n+' kolom dipilih — di kertas A4 cetakannya akan sangat padat dengan huruf kecil. Sebaiknya pilih sekitar '+KOLOM_CETAK_MAKS+' kolom atau kurang; selebihnya lebih enak dilihat di Excel.':'';
+  document.getElementById('exportWarn').textContent=(exportFmt==='pdf'&&n>KOLOM_CETAK_MAKS)?''+n+' kolom dipilih — di kertas A4 cetakannya akan sangat padat dengan huruf kecil. Sebaiknya pilih sekitar '+KOLOM_CETAK_MAKS+' kolom atau kurang; selebihnya lebih enak dilihat di Excel.':'';
 }
 function renderExportModal(){
   const fmt=exportFmt,sel=new Set(exportPrefs[fmt]);
@@ -1678,7 +1810,7 @@ function renderExportModal(){
     '<div class="exp-grp">Kolom tambahan</div><div class="exp-cols">'+cols.filter(c=>c.grp==='tambahan').map(box).join('')+'</div>';
   document.getElementById('exportPdfOpts').style.display=fmt==='pdf'?'block':'none';
   document.getElementById('exportDocSheetRow').style.display=fmt==='xlsx'?'flex':'none';
-  document.getElementById('exportGo').textContent=fmt==='xlsx'?'⬇ Unduh Excel':'🖨 Cetak / Simpan PDF';
+  document.getElementById('exportGo').textContent=fmt==='xlsx'?'Unduh Excel':'Cetak / Simpan PDF';
   updateExportWarn();
   const total=Object.keys(entries).length,n=filteredIds().length,fd=filterDesc();
   document.getElementById('exportInfo').textContent=!total?'Belum ada data.':(fd?`Akan memuat ${n} dari ${total} perumahan sesuai pencarian/filter di tabel (${fd}). Kosongkan pencarian/filter di tabel kalau ingin semuanya.`:`Akan memuat semua ${total} perumahan. Mau sebagian saja? Gunakan pencarian/filter di atas tabel dulu.`);
@@ -1849,7 +1981,7 @@ document.getElementById('importFile').addEventListener('change',async e=>{
     setStatus('');
     const existingNames=new Set(Object.values(entries).map(x=>normName(x.nama)));
     const dupCount=records.filter(r=>existingNames.has(normName(r.nama))).length;
-    if(!confirm(`Ditemukan ${records.length} data perumahan di file ini (${records.length-dupCount} baru, ${dupCount} namanya sudah ada di daftar).\n\nData baru ditambahkan TANPA lokasi peta — tandai belakangan lewat tombol "📍 Tandai" di tabel.\n\nLanjutkan impor?`))return;
+    if(!confirm(`Ditemukan ${records.length} data perumahan di file ini (${records.length-dupCount} baru, ${dupCount} namanya sudah ada di daftar).\n\nData baru ditambahkan TANPA lokasi peta — tandai belakangan lewat tombol "Tandai" di tabel.\n\nLanjutkan impor?`))return;
     let importMode='skip';
     if(dupCount>0&&confirm(`${dupCount} perumahan di Excel namanya sudah ada di daftar.\n\nOK = PERBARUI isinya dari Excel: pengembang, tipe rumah, unit, NPHD, BAST, IMB/PBG, KKPR, dan keterangan. Lokasi peta, dokumen yang sudah diunggah, NIB, alamat, luas, kondisi PSU, dan catatan TIDAK ditimpa.\n\nBatal = lewati yang sudah ada (tidak diubah).`))importMode='update';
 
@@ -1894,7 +2026,7 @@ function terapkanPeran(){
   document.body.classList.toggle('peran-dev',dev);
   const tampil=(id,v)=>{const e=document.getElementById(id);if(e)e.style.display=v?'':'none';};
   tampil('btnImport',adm);tampil('setupRapikan',adm);tampil('btnSettings',!dev);tampil('btnUsers',useRemote&&adm&&!!ME);tampil('btnPass',useRemote&&!!ME);tampil('btnLogout',useRemote&&!!ME);
-  document.getElementById('whoami').textContent=(useRemote&&ME)?'👤 '+ME.nama+' ('+(ME.peran==='admin'?'Admin':'Pengembang')+')':'';
+  document.getElementById('whoami').textContent=(useRemote&&ME)?''+ME.nama+' ('+(ME.peran==='admin'?'Admin':'Pengembang')+')':'';
   ['bast','nphd','status_penyerahan','catatan','pemilik'].forEach(k=>{
     const el=document.getElementById('f_'+k);if(!el)return;
     const sembunyi=k==='pemilik'?!(useRemote&&adm):dev;
@@ -1915,7 +2047,7 @@ function sesiBerakhir(msg){
 async function prosesLogin(){
   const u=document.getElementById('loginUser').value.trim(),p=document.getElementById('loginPass').value,err=document.getElementById('loginErr'),btn=document.getElementById('loginGo');
   if(!u||!p){err.textContent='Isi username dan sandi.';return;}
-  btn.disabled=true;err.textContent='⏳ Memeriksa…';
+  btn.disabled=true;err.textContent='Memeriksa…';
   try{
     const r=await apiCall('login',{username:u,sandi:p});
     if(r.belumVerifikasi){err.textContent='';kodeSandi=p;bukaKode('verifikasi',r.email,'Email Anda belum diverifikasi. Klik "Kirim kode" bila belum menerima kodenya, lalu masukkan kodenya di bawah.');return;}
@@ -1939,7 +2071,7 @@ document.getElementById('pwCancel').addEventListener('click',()=>{document.getEl
 document.getElementById('pwSave').addEventListener('click',async()=>{
   const g=i=>document.getElementById(i).value,m=document.getElementById('pwMsg');
   if(g('pw_baru')!==g('pw_baru2')){m.textContent='Sandi baru dan pengulangannya tidak sama.';return;}
-  m.textContent='⏳ Menyimpan…';
+  m.textContent='Menyimpan…';
   try{const r=await apiCall('gantiSandi',{sandiLama:g('pw_lama'),sandiBaru:g('pw_baru')});
     if(!r.ok){m.textContent=r.error||'Gagal.';return;}
     document.getElementById('pwModal').style.display='none';alert('Sandi berhasil diganti.');
@@ -1947,7 +2079,7 @@ document.getElementById('pwSave').addEventListener('click',async()=>{
 });
 let daftarUser=[];
 async function muatUser(){
-  const el=document.getElementById('userList');el.textContent='⏳ Memuat…';
+  const el=document.getElementById('userList');el.textContent='Memuat…';
   try{const r=await apiCall('userList');if(!r.ok){el.textContent=r.error||'Gagal memuat.';return;}daftarUser=r.data;
     el.innerHTML='<table class="utable"><tr><th>Username</th><th>Nama / perusahaan</th><th>Peran</th><th>Status</th><th></th></tr>'+daftarUser.map(u=>`<tr><td>${escapeHtml(u.username)}</td><td>${escapeHtml(u.nama)}</td><td>${u.peran==='admin'?'Admin':'Pengembang'}</td><td>${u.aktif?'Aktif':'<b>Nonaktif</b>'}${u.terverifikasi===false?' · <i>belum verifikasi</i>':''}</td><td><button class="ghost" data-uact="edit" data-u="${escapeHtml(u.username)}">Edit</button> <button class="ghost" data-uact="toggle" data-u="${escapeHtml(u.username)}">${u.aktif?'Nonaktifkan':'Aktifkan'}</button></td></tr>`).join('')+'</table>';
   }catch(e){el.textContent=e.message;}
@@ -1956,7 +2088,7 @@ function kosongkanFormUser(){['u_username','u_nama','u_sandi'].forEach(i=>{docum
 document.getElementById('btnUsers').addEventListener('click',()=>{kosongkanFormUser();document.getElementById('userMsg').textContent='';document.getElementById('userModal').style.display='flex';muatUser();});
 document.getElementById('userClose').addEventListener('click',()=>{document.getElementById('userModal').style.display='none';});
 async function simpanUser(d){
-  const m=document.getElementById('userMsg');m.textContent='⏳ Menyimpan…';
+  const m=document.getElementById('userMsg');m.textContent='Menyimpan…';
   try{const r=await apiCall('userSave',{data:d});
     m.textContent=r.ok?(r.dibuat?'Akun dibuat. Berikan username & sandi awal itu ke penggunanya.':'Akun diperbarui.'):(r.error||'Gagal.');
     if(r.ok){kosongkanFormUser();muatUser();}
@@ -1991,20 +2123,20 @@ document.getElementById('kodeCancel').addEventListener('click',()=>{document.get
 document.getElementById('regGo').addEventListener('click',async()=>{
   const g=i=>document.getElementById(i).value,m=document.getElementById('regMsg'),btn=document.getElementById('regGo');
   if(g('reg_sandi')!==g('reg_sandi2')){m.textContent='Sandi dan pengulangannya tidak sama.';return;}
-  btn.disabled=true;m.textContent='⏳ Mendaftar…';
+  btn.disabled=true;m.textContent='Mendaftar…';
   try{const r=await apiCall('daftar',{nama:g('reg_nama').trim(),email:g('reg_email').trim(),telepon:g('reg_telp').trim(),sandi:g('reg_sandi')});
     if(!r.ok){m.textContent=/Aksi tidak dikenal/.test(r.error||'')?'Script Apps Script belum diperbarui ke versi 13.':(r.error||'Gagal mendaftar.');return;}
     kodeSandi=g('reg_sandi');bukaKode('verifikasi',g('reg_email').trim().toLowerCase(),'Kode verifikasi 6 digit sudah dikirim ke email Anda (cek juga folder Spam). Masukkan kodenya di bawah.');
   }catch(e){m.textContent=e.message;}finally{btn.disabled=false;}
 });
 document.getElementById('kodeSend').addEventListener('click',async()=>{
-  const m=document.getElementById('kodeMsg');m.style.color='';m.textContent='⏳ Mengirim…';
+  const m=document.getElementById('kodeMsg');m.style.color='';m.textContent='Mengirim…';
   try{const r=await apiCall('kirimKode',{email:document.getElementById('kode_email').value.trim(),tujuan:kodeMode});
     m.textContent=r.ok?'Jika email terdaftar, kode sudah dikirim (cek juga folder Spam).':(r.error||'Gagal.');
   }catch(e){m.textContent=e.message;}
 });
 document.getElementById('kodeOk').addEventListener('click',async()=>{
-  const g=i=>document.getElementById(i).value.trim(),m=document.getElementById('kodeMsg');m.style.color='#C0392B';m.textContent='⏳ Memeriksa…';
+  const g=i=>document.getElementById(i).value.trim(),m=document.getElementById('kodeMsg');m.style.color='#C0392B';m.textContent='Memeriksa…';
   try{
     if(kodeMode==='reset'){
       const r=await apiCall('resetSandi',{email:g('kode_email'),kode:g('kode_in'),sandiBaru:document.getElementById('kode_baru').value});
@@ -2025,8 +2157,8 @@ function perbaruiNotif(){
   const b=document.getElementById('btnNotif');
   if(!(useRemote&&ME&&ME.peran==='admin')){b.style.display='none';notifLihat=null;return;}
   const a=Object.values(entries).filter(d=>d.status_penyerahan==='Masuk Permohonan'&&d.pemilik);
-  b.style.display=a.length?'':'none';b.textContent='🔔 '+a.length+' permohonan masuk';
-  if(notifLihat){const baru=a.filter(d=>!notifLihat.has(d.id));if(baru.length)toast('🔔 Permohonan baru masuk: '+baru.slice(0,3).map(d=>d.nama).join(', '));}
+  b.style.display=a.length?'':'none';b.innerHTML=ic('bell',19)+'<span class="cnt">'+a.length+'</span>';b.title=a.length+' permohonan masuk';
+  if(notifLihat){const baru=a.filter(d=>!notifLihat.has(d.id));if(baru.length)toast('Permohonan baru masuk: '+baru.slice(0,3).map(d=>d.nama).join(', '));}
   notifLihat=new Set(a.map(d=>d.id));
 }
 document.getElementById('btnNotif').addEventListener('click',()=>{filterStatus='Masuk Permohonan';document.getElementById('filterStatus').value=filterStatus;renderAll();document.getElementById('dataSection').scrollIntoView();});
@@ -2096,7 +2228,7 @@ function wizRenderSummary(){
   const grup=[[1,'Data perumahan',[['Nama perumahan',g('f_nama')],['Pengembang',g('f_developer')],['Alamat',g('f_alamat')],['Jumlah unit',nz(g('f_jumlah_unit'),' unit')],['Luas area',nz(g('f_luas'),' m²')],['Jenis',g('f_jenis_perumahan')]]],[2,'Rencana PSU',[['Luas PSU',nz(g('f_luas_psu'),' m²')],['Jenis PSU',g('f_jenis_psu')],['Time line',tlText(g('f_timeline_penyerahan'))]]],[3,'Perizinan & dokumen',[['No. KKPR',g('f_no_kkpr')],['No. IMB/PBG',g('f_imb_pbg')],['File terunggah',docRingkas()]]]];
   $('wizSumBody').innerHTML=grup.map(([n,t,rows])=>`<div class="sumbox"><div class="sumrow" style="background:var(--bg)"><b style="text-align:left">${t}</b><button type="button" class="ghost" data-goto="${n}">Ubah</button></div>`+rows.map(([k,v])=>`<div class="sumrow"><span>${k}</span><b>${v?escapeHtml(v):'<i class="muted" style="font-weight:400">belum diisi</i>'}</b></div>`).join('')+'</div>').join('');
   const kurang=[];if(!tlParse(g('f_timeline_penyerahan')).length)kurang.push('time line penyerahan');if(!(pendingDocs.kkpr||[]).length)kurang.push('file KKPR');if(!(pendingDocs.imb_pbg||[]).length)kurang.push('file IMB/PBG');
-  $('wizSumNote').innerHTML=kurang.length?'💡 Belum diisi: <b>'+kurang.join(', ')+'</b>. Boleh dilengkapi nanti selama permohonan belum diproses Dinas.':'✅ Data Anda sudah lengkap.';
+  $('wizSumNote').innerHTML=kurang.length?'Belum diisi: <b>'+kurang.join(', ')+'</b>. Boleh dilengkapi nanti selama permohonan belum diproses Dinas.':'Data Anda sudah lengkap.';
 }
 function wizGo(n){
   wizCur=Math.max(1,Math.min(4,n));wizClearErr();
@@ -2128,7 +2260,7 @@ function wizOpen(){
 }
 const _openForm=openForm;openForm=function(){_openForm.apply(this,arguments);wizOpen();};
 const _updateSaveBtn=updateSaveBtn;updateSaveBtn=function(){_updateSaveBtn();if(isDevNow()&&!sedangKerja&&!(uploadsInProgress>0))$('formSave').textContent=editId?'Simpan Perubahan':'Kirim Permohonan';};
-const _simpanKeServer=simpanKeServer;simpanKeServer=async function(){const r=await _simpanKeServer.apply(this,arguments);if(r===true&&isDevNow())toast('✅ Permohonan Anda tersimpan.');return r;};
+const _simpanKeServer=simpanKeServer;simpanKeServer=async function(){const r=await _simpanKeServer.apply(this,arguments);if(r===true&&isDevNow())toast('Permohonan Anda tersimpan.');return r;};
 
 // --- portal pengembang
 function devSkor(d){
@@ -2150,14 +2282,14 @@ function renderDev(){
   const list=Object.values(entries).sort((a,b)=>String(b.updated_at||'').localeCompare(String(a.updated_at||'')));
   $('dhHello').textContent='Selamat datang, '+(ME.nama||'Pengembang');
   const n=s=>list.filter(d=>(d.status_penyerahan||'')===s).length;
-  $('dhStats').innerHTML=[['📋',list.length,'Total permohonan'],['⏳',n('Masuk Permohonan'),'Menunggu pemeriksaan'],['⚙️',n('Proses Penyerahan'),'Sedang diproses'],['✅',n('Sudah Penyerahan'),'Selesai']].map(x=>`<div class="stat"><i>${x[0]}</i><div><b>${x[1]}</b><small>${x[2]}</small></div></div>`).join('');
+  $('dhStats').innerHTML=[['',list.length,'Total permohonan'],['',n('Masuk Permohonan'),'Menunggu pemeriksaan'],['',n('Proses Penyerahan'),'Sedang diproses'],['',n('Sudah Penyerahan'),'Selesai']].map(x=>`<div class="stat"><i>${x[0]}</i><div><b>${x[1]}</b><small>${x[2]}</small></div></div>`).join('');
   $('dhGuide').style.display=list.length?'none':'';
-  $('dhCards').innerHTML=list.length?list.map(devKartu).join(''):'<div class="dc-empty"><div style="font-size:2rem">🏘️</div><b>Belum ada permohonan</b><p>Klik <b>Ajukan Permohonan Baru</b> untuk memulai. Prosesnya hanya beberapa menit.</p></div>';
+  $('dhCards').innerHTML=list.length?list.map(devKartu).join(''):'<div class="dc-empty"><div class="empty-ic">'+ic('home',24)+'</div><b>Belum ada permohonan</b><p>Klik <b>Ajukan Permohonan Baru</b> untuk memulai. Prosesnya hanya beberapa menit.</p></div>';
   const now={};list.forEach(d=>{now[d.id]=d.status_penyerahan||'';});
-  if(devStPrev)list.forEach(d=>{if(devStPrev[d.id]!==undefined&&devStPrev[d.id]!==now[d.id])toast('🔔 Status "'+d.nama+'" berubah: '+(STATUS_KET[now[d.id]]||[now[d.id]])[0]);});
+  if(devStPrev)list.forEach(d=>{if(devStPrev[d.id]!==undefined&&devStPrev[d.id]!==now[d.id])toast('Status "'+d.nama+'" berubah: '+(STATUS_KET[now[d.id]]||[now[d.id]])[0]);});
   devStPrev=now;
 }
-const _renderAll2=renderAll;renderAll=function(){_renderAll2();renderDev();document.querySelectorAll('#tbody [data-act="loc"]').forEach(b=>{if(!b.title)b.title=b.textContent.trim()==='📍'?'Ubah lokasi di peta':'Tandai lokasi di peta';});};
+const _renderAll2=renderAll;renderAll=function(){_renderAll2();renderDev();document.querySelectorAll('#tbody [data-act="loc"]').forEach(b=>{if(!b.title)b.title=b.textContent.trim()===''?'Ubah lokasi di peta':'Tandai lokasi di peta';});};
 
 // --- inisialisasi tampilan (setelah form dibangun)
 function uiInit(){
@@ -2186,7 +2318,7 @@ function uiInit(){
   const enter=(a,fn)=>$(a).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fn();}});
   enter('loginUser',()=>$('loginPass').focus());enter('reg_sandi2',()=>$('regGo').click());enter('kode_in',()=>$('kodeOk').click());
   // layar masuk
-  document.querySelectorAll('[data-eye]').forEach(b=>b.addEventListener('click',()=>{const i=$(b.dataset.eye);i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'👁':'🙈';}));
+  document.querySelectorAll('[data-eye]').forEach(b=>b.addEventListener('click',()=>{const i=$(b.dataset.eye);i.type=i.type==='password'?'text':'password';b.innerHTML=ic(i.type==='password'?'eye':'eyeoff',18);}));
   $('tabDaftar').addEventListener('click',()=>$('goDaftar').click());
   $('tabMasuk').addEventListener('click',()=>$('regCancel').click());
   const panels=['loginModal','regModal','kodeModal'].map($),syncAuth=()=>{$('authScreen').style.display=panels.some(p=>p.style.display==='flex')?'flex':'none';};
@@ -2206,7 +2338,7 @@ fitVisible();window.addEventListener('resize',fitVisible);if(window.visualViewpo
 
 // ===== status layanan & email uji =====
 async function cekStatusLayanan(){
-  const box=document.getElementById('statusBox');box.style.display='block';box.textContent='⏳ Memeriksa…';
+  const box=document.getElementById('statusBox');box.style.display='block';box.textContent='Memeriksa…';
   try{
     const res=await fetch(API_URL+(API_URL.indexOf('?')>=0?'&':'?')+'cek=1'),j=await res.json();
     const li=(ok,t)=>'<li class="'+(ok?'ok':'no')+'">'+(ok?'✓ ':'✗ ')+t+'</li>';
@@ -2220,12 +2352,74 @@ async function cekStatusLayanan(){
 }
 document.getElementById('goStatus').addEventListener('click',cekStatusLayanan);
 document.getElementById('setupEmail').addEventListener('click',async()=>{
-  const out=document.getElementById('setupTestResult');out.innerHTML='⏳ Mengirim email uji…';
+  const out=document.getElementById('setupTestResult');out.innerHTML='Mengirim email uji…';
   try{
     const r=await apiCall('ujiEmail');
     out.innerHTML=r.ok?'<span style="color:#2F7D51">✓ Email uji terkirim ke <b>'+escapeHtml(r.to)+'</b>. Periksa kotak masuk (dan folder Spam).</span>':'<span style="color:#C0392B">✗ '+escapeHtml(/Aksi tidak dikenal/.test(r.error||'')?'Script belum versi 15. Tempel Code.gs terbaru lalu Deploy > Manage deployments > New version.':(r.error||'Gagal mengirim email.'))+'</span>';
   }catch(e){out.innerHTML='<span style="color:#C0392B">✗ '+escapeHtml(e.message)+'</span>';}
 });
+// ===== v5: tampilan profesional =====
+const IC={
+ home:'<path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/>',
+ bell:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.5c2.3.2 4 1.6 4.5 4.5"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+ key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/>',
+ logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ refresh:'<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>',
+ upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>',
+ download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+ pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ pinplus:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 12.5-4.3"/><path d="M19 14v6M16 17h6"/><circle cx="12" cy="10" r="2.5"/>',
+ target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+ locate:'<path d="m3 11 19-9-9 19-2-8z"/>',
+ poly:'<path d="M12 3 21 9l-3.5 11h-11L3 9z"/>',
+ edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+ trash:'<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/>',
+ folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ chev:'<path d="m6 9 6 6 6-6"/>',
+ x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ check:'<path d="m5 12 5 5 9-10"/>',
+ doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ eyeoff:'<path d="M3 3l18 18"/><path d="M10.6 6.2A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.7A17 17 0 0 0 2 12s3.5 7 10 7a9.6 9.6 0 0 0 4.2-1"/>'
+};
+const ic=(n,s)=>'<svg class="ic" viewBox="0 0 24 24" width="'+(s||18)+'" height="'+(s||18)+'" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[n]||'')+'</svg>';
+function isiIkon(root){(root||document).querySelectorAll('[data-ic]').forEach(el=>{el.innerHTML=ic(el.dataset.ic,+el.dataset.sz||18);});}
+function hitungFilter(v){const a=[searchTerm,filterStatus,filterCek];searchTerm='';filterStatus='';filterCek=v;let n=0;try{n=filteredIds().length;}finally{searchTerm=a[0];filterStatus=a[1];filterCek=a[2];}return n;}
+function renderSummary(){
+  const el=document.getElementById('summary'),L2=Object.values(entries),cnt={};let unit=0;
+  L2.forEach(d=>{const s=d.status_penyerahan||'(kosong)';cnt[s]=(cnt[s]||0)+1;unit+=Number(d.jumlah_unit)||0;});
+  const masuk=L2.filter(d=>d.status_penyerahan==='Masuk Permohonan'&&d.pemilik).length;
+  const kpi=(n,l)=>'<div class="kpi"><b>'+n+'</b><span>'+l+'</span></div>';
+  const tab=(fs,lab,n,col)=>'<button type="button" class="tab'+(filterStatus===fs?' on':'')+'" data-fs="'+escapeHtml(fs)+'">'+(col?'<i class="dot" style="background:'+col+'"></i>':'')+lab+'<em>'+n+'</em></button>';
+  let tabs=tab('','Semua',L2.length);
+  ['Sudah Penyerahan','Proses Penyerahan','Masuk Permohonan','Tahap Pembangunan','Belum Penyerahan'].forEach(s=>{tabs+=tab(s,s,cnt[s]||0,warnaStatus(s));});
+  if(cnt['(kosong)'])tabs+=tab('(kosong)','Belum diisi',cnt['(kosong)'],warnaStatus(''));
+  el.innerHTML='<div class="kpis">'+kpi(fmtNum(L2.length),'Perumahan')+kpi(fmtNum(unit),'Unit rumah')+kpi(fmtNum(masuk),'Permohonan masuk')+kpi(fmtNum(cnt['Sudah Penyerahan']||0),'Sudah penyerahan')+'</div><div class="tabs">'+tabs+'</div>';
+  document.querySelectorAll('#filterCek option').forEach(o=>{if(!o.value)return;o.dataset.base=o.dataset.base||o.textContent;o.textContent=o.dataset.base+' ('+hitungFilter(o.value)+')';});
+  const rb=document.getElementById('btnResetFilter');if(rb)rb.style.display=(filterStatus||filterCek||searchTerm)?'':'none';
+  const fsel=document.getElementById('filterStatus');if(fsel)fsel.value=filterStatus;
+}
+function agregarLegenda(){
+  const c=L.control({position:'bottomleft'});
+  c.onAdd=()=>{
+    const div=L.DomUtil.create('div','maplegend');
+    div.innerHTML='<details'+(window.innerWidth>=900?' open':'')+'><summary>Keterangan</summary>'+['Sudah Penyerahan','Proses Penyerahan','Masuk Permohonan','Tahap Pembangunan','Belum Penyerahan',''].map(s=>'<div><i style="background:'+warnaStatus(s)+'"></i>'+(s||'Belum diisi')+'</div>').join('')+'</details>';
+    if(L.DomEvent&&L.DomEvent.disableClickPropagation)L.DomEvent.disableClickPropagation(div);
+    return div;
+  };
+  c.addTo(map);
+}
+document.getElementById('btnResetFilter').addEventListener('click',()=>{filterStatus='';filterCek='';searchTerm='';searchRaw='';document.getElementById('searchInput').value='';document.getElementById('filterCek').value='';document.getElementById('filterStatus').value='';renderAll();});
+document.getElementById('btnExportMenu').addEventListener('click',e=>{e.stopPropagation();const m=document.getElementById('exportMenu');m.style.display=m.style.display==='none'?'block':'none';});
+document.getElementById('exportMenu').addEventListener('click',()=>setTimeout(()=>{document.getElementById('exportMenu').style.display='none';},0));
+document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('.menuwrap'))document.getElementById('exportMenu').style.display='none';});
+document.getElementById('btnAllCols').addEventListener('click',()=>{const t=document.getElementById('dataTable');t.classList.toggle('allcols');document.getElementById('btnAllCols').textContent=t.classList.contains('allcols')?'Kolom ringkas':'Semua kolom';});
+isiIkon();
 initMap();buildFormFields();uiInit();terapkanPeran();
 document.getElementById('tlBox').addEventListener('input',tlSync);
 document.getElementById('tlBox').addEventListener('click',e=>{const b=e.target.closest?e.target.closest('[data-tldel]'):null;if(!b)return;b.parentNode.remove();tlSync();});
